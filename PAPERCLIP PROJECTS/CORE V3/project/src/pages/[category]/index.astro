@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import { CATEGORY_HERO_IMAGE, SERVICE_HERO_IMAGE } from '../../data/site-config';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories');
+  const services = await getCollection('services');
+
+  return categories.map((cat) => ({
+    params: { category: cat.data.slug },
+    props: {
+      category: cat,
+      services: services
+        .filter((s) => s.data.categorySlug === cat.data.slug)
+        .map((s) => ({
+          title: s.data.title,
+          slug: s.data.slug,
+          categorySlug: s.data.categorySlug,
+          description: s.data.metaDescription,
+          image: SERVICE_HERO_IMAGE[s.data.slug],
+        })),
+    },
+  }));
+}
+
+const { category, services } = Astro.props;
+const { Content } = await render(category);
+const heroImage = CATEGORY_HERO_IMAGE[category.data.slug];
+---
+
+<CategoryLayout
+  title={category.data.title}
+  slug={category.data.slug}
+  metaTitle={category.data.metaTitle}
+  metaDescription={category.data.metaDescription}
+  heroHeading={category.data.heroHeading}
+  heroSubheading={category.data.heroSubheading}
+  heroImage={heroImage}
+  faqs={category.data.faqs || []}
+  services={services}
+  publishDate={category.data.publishDate}
+  lastEdited={category.data.lastEdited}
+>
+  <Content />
+</CategoryLayout>

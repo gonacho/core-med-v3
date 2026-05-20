@@ -1,0 +1,57 @@
+---
+interface Props {
+  name: string;
+  credentials: string;
+  specialty: string;
+  slug: string;
+  image?: string;
+}
+
+const { name, credentials, specialty, slug, image } = Astro.props;
+const imgSrc = image || `/images/providers/${slug}.jpg`;
+---
+
+<a
+  href={`/providers/${slug}/`}
+  class="provider-card group relative overflow-hidden block aspect-[3/4] bg-[#111827]"
+  style="will-change: transform;"
+>
+  <!-- Headshot -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src={imgSrc}
+      alt={`${name}, ${credentials}`}
+      class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+      loading="lazy"
+      width="400"
+      height="533"
+    />
+  </div>
+
+  <!-- Overlay — slides up on hover -->
+  <div class="provider-overlay absolute bottom-0 left-0 right-0 z-[1] p-5 translate-y-0 bg-gradient-to-t from-[#0A0F1E]/95 to-transparent">
+    <p class="font-display font-800 text-white text-lg leading-tight">{name}</p>
+    <p class="text-[#14D4EE] text-sm">{credentials}</p>
+    <p class="text-white/60 text-xs mt-1">{specialty}</p>
+  </div>
+
+  <!-- Electric border on hover -->
+  <div class="absolute inset-0 border-2 border-transparent group-hover:border-[#14D4EE]/60 transition-all duration-300 pointer-events-none z-[2]"></div>
+</a>
+
+<script>
+  import { gsap } from 'gsap';
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('.provider-card').forEach((card) => {
+      const overlay = card.querySelector('.provider-overlay') as HTMLElement;
+      card.addEventListener('mouseenter', () => {
+        gsap.to(card, { scale: 1.02, duration: 0.3, ease: 'power2.out' });
+        if (overlay) gsap.to(overlay, { boxShadow: '0 0 0 2px rgba(20,212,238,0.5)', duration: 0.3 });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, { scale: 1.0, duration: 0.3, ease: 'power2.out' });
+        if (overlay) gsap.to(overlay, { boxShadow: 'none', duration: 0.3 });
+      });
+    });
+  });
+</script>

@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTA from '../../components/CTA.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import WebPageSchema from '../../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../../components/schemas/BreadcrumbSchema.astro';
+
+const allPrograms = await getCollection('programs');
+const publishDate = new Date('2026-05-12');
+const lastEdited = new Date('2026-05-19');
+const breadcrumbs = [{ label: 'Programs' }];
+---
+
+<BaseLayout
+  title="Specialty Programs | Core Medical Center Blue Springs"
+  description="Structured specialty programs at Core Medical Center — Headache & Migraine, Nonsurgical Knee, Chronic Back Pain, Balance & Fall Prevention, and more."
+>
+  <Fragment slot="head">
+    <WebPageSchema path="/programs/" title="Specialty Programs" description="Structured specialty programs at Core Medical Center." publishDate={publishDate} lastEdited={lastEdited} isMedical={true} />
+    <BreadcrumbSchema items={breadcrumbs} pageId="/programs/" />
+  </Fragment>
+
+  <div class="section-dark py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="container-lg relative z-[1]">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1 class="section-h2 text-white mt-4">Specialty Programs</h1>
+      <p class="text-white/70 mt-4 max-w-[600px]">Structured, evidence-based programs for complex conditions requiring multi-disciplinary care.</p>
+    </div>
+  </div>
+
+  <section class="section-dark py-16">
+    <div class="container-lg">
+      <div class="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {allPrograms.map((p) => (
+          <a href={`/programs/${p.data.slug}/`} class="card group p-8 border border-white/10 hover:border-[#14D4EE]/50 bg-white/5 hover:bg-white/10 transition-all section-reveal">
+            <h3 class="font-display font-800 text-white text-xl mb-3 group-hover:text-[#14D4EE] transition-colors">{p.data.title}</h3>
+            <p class="text-white/60 text-sm">{p.data.metaDescription}</p>
+            <span class="mt-4 text-[#14D4EE] text-sm font-medium inline-block">Learn More →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

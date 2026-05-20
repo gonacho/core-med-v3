@@ -1,0 +1,24 @@
+{
+  "name": "core-medical-center",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.0.0",
+    "@astrojs/sitemap": "^3.0.0",
+    "@astrojs/tailwind": "^5.0.0",
+    "astro": "^5.0.0",
+    "gsap": "^3.12.5",
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "@types/node": "^22.0.0"
+  }
+}

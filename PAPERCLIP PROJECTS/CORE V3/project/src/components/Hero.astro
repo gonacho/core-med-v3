@@ -1,0 +1,235 @@
+---
+// Hero.astro — Full-bleed video hero for Core Medical Center
+// DESIGN-SPEC Concept 3: Full-Bleed Immersive
+import { STATS } from '../data/site-config';
+
+interface Props {
+  heading: string;
+  subheading?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  eyebrow?: string;
+  showStats?: boolean;
+  posterImage?: string;
+}
+
+const {
+  heading,
+  subheading,
+  primaryCta = { label: 'Schedule Your Appointment', href: '/request-appointment/' },
+  secondaryCta,
+  eyebrow,
+  showStats = true,
+  posterImage = '/images/hero-poster.jpg',
+} = Astro.props;
+
+// Split heading into words for GSAP word-by-word reveal
+const words = heading.split(' ');
+---
+
+<section class="hero relative w-full overflow-hidden" style="height: 100svh; min-height: 600px;">
+  <!-- Video layer — DESIGN-SPEC: opacity 0.65, full-bleed -->
+  <div class="hero-video-wrap absolute inset-0 z-0 overflow-hidden">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      class="hero-video w-full h-full object-cover"
+      style="opacity: 0.65;"
+      aria-hidden="true"
+    >
+      <source src="https://clinicboom.co/wp-content/uploads/2025_CoreMedicalCenter_Video_Header_v7.mp4" type="video/mp4" />
+      <source src="/video/hero-background.mp4" type="video/mp4" />
+    </video>
+    <!-- Gradient overlay — stacks above video -->
+    <div
+      class="hero-overlay absolute inset-0 z-[1]"
+      style="background: linear-gradient(to top, #0A0F1E 30%, rgba(10,15,30,0.55) 65%, rgba(10,15,30,0.2) 100%);"
+      aria-hidden="true"
+    ></div>
+    <!-- Fallback for reduced motion / no video -->
+    <img
+      src={posterImage}
+      alt=""
+      class="hero-poster-fallback absolute inset-0 w-full h-full object-cover"
+      style="display: none;"
+      aria-hidden="true"
+      fetchpriority="high"
+      loading="eager"
+    />
+  </div>
+
+  <!-- Content layer — z-index 2 above video + overlay -->
+  <div class="hero-content relative z-[2] h-full flex flex-col items-center justify-center text-center px-6">
+    <div class="max-w-[900px] mx-auto">
+      {eyebrow && (
+        <p class="hero-eyebrow eyebrow mb-6 opacity-0">{eyebrow}</p>
+      )}
+
+      <h1 class="hero-h1 text-white mb-6 flex flex-wrap justify-center gap-x-4 gap-y-1">
+        {words.map((word) => (
+          <span class="hero-word inline-block" style="opacity: 0; transform: translateY(48px);">{word}</span>
+        ))}
+      </h1>
+
+      {subheading && (
+        <p class="hero-subheading text-white/70 text-lg md:text-xl max-w-[600px] mx-auto mb-10" style="opacity: 0; transform: translateY(24px);">
+          {subheading}
+        </p>
+      )}
+
+      <div class="hero-ctas flex flex-wrap items-center justify-center gap-4" style="opacity: 0; transform: translateY(24px);">
+        <a href={primaryCta.href} class="btn-primary btn-magnetic text-base px-8 py-4">
+          {primaryCta.label}
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </a>
+        {secondaryCta && (
+          <a href={secondaryCta.href} class="btn-secondary text-base px-8 py-4">
+            {secondaryCta.label}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats bar — fixed at hero bottom -->
+  {showStats && (
+    <div
+      class="hero-stats-bar stats-bar absolute bottom-0 left-0 right-0 z-[3] flex items-center justify-center gap-0"
+      style="opacity: 0; transform: translateY(40px);"
+    >
+      {STATS.map((stat, i) => (
+        <div class="flex-1 flex flex-col items-center justify-center h-full border-r border-white/10 last:border-r-0 px-4">
+          <span
+            class="font-display font-black text-3xl text-[#14D4EE] leading-none stat-number"
+            data-target={stat.value}
+            data-suffix={stat.suffix}
+          >
+            0{stat.suffix}
+          </span>
+          <span class="text-xs text-white/60 uppercase tracking-wider mt-1">{stat.label}</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-24 left-1/2 -translate-x-1/2 z-[3] flex flex-col items-center gap-2 opacity-60" aria-hidden="true">
+    <span class="text-xs text-white/50 uppercase tracking-widest">Scroll</span>
+    <div class="w-px h-8 bg-gradient-to-b from-white/50 to-transparent"></div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('astro:page-load', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Reduced motion: show everything immediately
+      document.querySelectorAll('.hero-word, .hero-eyebrow, .hero-subheading, .hero-ctas, .hero-stats-bar').forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+        (el as HTMLElement).style.transform = 'none';
+      });
+      // Pause video
+      const video = document.querySelector('.hero-video') as HTMLVideoElement;
+      if (video) video.pause();
+      const poster = document.querySelector('.hero-poster-fallback') as HTMLElement;
+      if (poster) poster.style.display = 'block';
+      return;
+    }
+
+    // Overlay fade-in
+    const overlay = document.querySelector('.hero-overlay') as HTMLElement;
+    if (overlay) {
+      gsap.from(overlay, { opacity: 0, duration: 0.6, ease: 'power2.out' });
+    }
+
+    // H1 word-by-word reveal — DESIGN-SPEC: stagger 0.07, power4.out, duration 0.8, delay 0.4
+    gsap.to('.hero-word', {
+      y: 0,
+      autoAlpha: 1,
+      stagger: 0.07,
+      ease: 'power4.out',
+      duration: 0.8,
+      delay: 0.4,
+    });
+
+    // Eyebrow
+    gsap.to('.hero-eyebrow', { autoAlpha: 1, y: 0, duration: 0.5, delay: 0.3, ease: 'power3.out' });
+
+    // Subheading
+    gsap.to('.hero-subheading', { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.85, ease: 'power3.out' });
+
+    // CTAs
+    gsap.to('.hero-ctas', { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.9, ease: 'power3.out' });
+
+    // Stats bar slide-up
+    gsap.to('.hero-stats-bar', { autoAlpha: 1, y: 0, duration: 0.6, delay: 1.1, ease: 'power3.out' });
+
+    // Stats counter animation
+    document.querySelectorAll('.stat-number').forEach((el) => {
+      const target = parseInt((el as HTMLElement).dataset.target || '0', 10);
+      const suffix = (el as HTMLElement).dataset.suffix || '';
+      gsap.to(el, {
+        textContent: target,
+        snap: { textContent: 1 },
+        duration: 2.0,
+        delay: 1.4,
+        ease: 'power2.out',
+        onUpdate: function () {
+          el.textContent = Math.round(parseFloat(el.textContent || '0')).toLocaleString() + suffix;
+        },
+      });
+    });
+
+    // Hero content gentle parallax on scroll
+    gsap.to('.hero-content', {
+      y: '15%',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    // Safety fallback: ensure hero content is visible if GSAP fails or is slow
+    setTimeout(() => {
+      document.querySelectorAll<HTMLElement>('.hero-word, .hero-eyebrow, .hero-subheading, .hero-ctas, .hero-stats-bar').forEach((el) => {
+        if (parseFloat(getComputedStyle(el).opacity) < 0.1) {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        }
+      });
+    }, 2000);
+
+    // Magnetic CTAs
+    document.querySelectorAll<HTMLElement>('.btn-magnetic').forEach((btn) => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3' });
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 80) {
+          xTo(dx * 0.35);
+          yTo(dy * 0.35);
+        }
+      });
+      btn.addEventListener('mouseleave', () => {
+        xTo(0);
+        yTo(0);
+      });
+    });
+  });
+</script>

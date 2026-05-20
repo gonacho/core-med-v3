@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTA from '../../components/CTA.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import WebPageSchema from '../../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../../components/schemas/BreadcrumbSchema.astro';
+
+const allPosts = await getCollection('blog');
+const sorted = allPosts.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const publishDate = new Date('2026-05-15');
+const lastEdited = new Date('2026-05-15');
+const breadcrumbs = [{ label: 'Blog' }];
+---
+
+<BaseLayout
+  title="Blog | Core Medical Center Blue Springs & Overland Park"
+  description="Health insights, treatment guides, and patient education from the specialists at Core Medical Center in Blue Springs, MO and Overland Park, KS."
+>
+  <Fragment slot="head">
+    <WebPageSchema path="/blog/" title="Blog — Core Medical Center" description="Health insights and patient education from Core Medical Center specialists." publishDate={publishDate} lastEdited={lastEdited} isMedical={false} />
+    <BreadcrumbSchema items={breadcrumbs} pageId="/blog/" />
+  </Fragment>
+
+  <div class="section-dark py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="container-lg relative z-[1]">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1 class="section-h2 text-white mt-4">Blog & Patient Resources</h1>
+      <p class="text-white/70 mt-4 max-w-[600px]">Expert health guidance from our specialists.</p>
+    </div>
+  </div>
+
+  <section class="section-light py-16">
+    <div class="container-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {sorted.map((post) => (
+          <a href={`/blog/${post.data.slug}/`} class="card group block border border-neutral-200 hover:border-[#0A7E9A]/40 hover:shadow-brand transition-all bg-white section-reveal">
+            <div class="h-48 img-placeholder"></div>
+            <div class="p-6">
+              <h3 class="font-display font-800 text-[#0A0F1E] text-lg leading-tight mb-2 group-hover:text-[#0A7E9A] transition-colors">
+                {post.data.title}
+              </h3>
+              <p class="text-neutral-500 text-sm">{post.data.metaDescription.slice(0, 100)}...</p>
+              <span class="mt-4 text-[#0A7E9A] text-sm font-medium inline-block">Read More →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

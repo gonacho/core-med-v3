@@ -1,0 +1,45 @@
+---
+// Block C — MedicalCondition (Condition Pages)
+import { SITE_URL } from '../../data/site-config';
+
+interface Props {
+  title: string;
+  slug: string;
+  description: string;
+  alternateName?: string;
+  sameAs?: string;
+  treatmentServices?: string[];
+  lastEdited: Date;
+  publishDate: Date;
+}
+
+const {
+  title,
+  slug,
+  description,
+  alternateName,
+  sameAs,
+  treatmentServices = [],
+  lastEdited,
+  publishDate,
+} = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalCondition',
+  '@id': `${SITE_URL}/#condition-${slug}`,
+  name: title,
+  description,
+  ...(alternateName && { alternateName }),
+  ...(sameAs && { sameAs }),
+  ...(treatmentServices.length > 0 && {
+    possibleTreatment: treatmentServices.map((svcKey) => {
+      const parts = svcKey.split('--');
+      const svcSlug = parts[1] || svcKey;
+      return { '@id': `${SITE_URL}/#service-${svcSlug}` };
+    }),
+  }),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

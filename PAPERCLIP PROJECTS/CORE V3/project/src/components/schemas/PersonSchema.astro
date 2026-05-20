@@ -1,0 +1,44 @@
+---
+// Block F — Person (Provider Pages)
+import { SITE_URL } from '../../data/site-config';
+
+interface Props {
+  fullName: string;
+  slug: string;
+  credentials: string;
+  jobTitle: string;
+  specialty: string;
+  image?: string;
+  npi?: string;
+  linkedIn?: string;
+  description?: string;
+}
+
+const { fullName, slug, credentials, jobTitle, specialty, image, npi, linkedIn, description } = Astro.props;
+
+const schemaType = jobTitle === 'Physician' ? ['Person', 'Physician'] : 'Person';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  '@id': `${SITE_URL}/providers/${slug}/#person`,
+  name: fullName,
+  honorificSuffix: credentials,
+  jobTitle,
+  description: description || `${fullName}, ${credentials} — ${specialty} specialist at Core Medical Center.`,
+  image: image || `${SITE_URL}/images/providers/${slug}.jpg`,
+  url: `${SITE_URL}/providers/${slug}/`,
+  worksFor: { '@id': `${SITE_URL}/#organization` },
+  medicalSpecialty: { '@type': 'MedicalSpecialty', name: specialty },
+  ...(npi && {
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'NPI',
+      value: npi,
+    },
+  }),
+  ...(linkedIn && { sameAs: [linkedIn] }),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

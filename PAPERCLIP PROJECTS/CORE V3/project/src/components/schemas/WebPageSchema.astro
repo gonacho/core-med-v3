@@ -1,0 +1,52 @@
+---
+// Block I — WebPage (All pages base layer)
+// Use MedicalWebPage for clinical YMYL pages; plain WebPage for Contact/Privacy/Terms
+import { SITE_URL } from '../../data/site-config';
+
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  publishDate: Date;
+  lastEdited: Date;
+  isMedical?: boolean;
+  mainEntityId?: string;
+}
+
+const {
+  path,
+  title,
+  description,
+  publishDate,
+  lastEdited,
+  isMedical = false,
+  mainEntityId,
+} = Astro.props;
+
+const pageUrl = `${SITE_URL}${path}`;
+const pageId = `${pageUrl}#webpage`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': isMedical ? 'MedicalWebPage' : 'WebPage',
+  '@id': pageId,
+  url: pageUrl,
+  name: title,
+  description,
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': `${SITE_URL}/#organization` },
+  datePublished: publishDate.toISOString(),
+  dateModified: lastEdited.toISOString(), // from lastEdited frontmatter — NEVER Date.now()
+  breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+  ...(mainEntityId && { mainEntity: { '@id': mainEntityId } }),
+  ...(isMedical && {
+    specialty: {
+      '@type': 'MedicalSpecialty',
+      name: 'Physical Medicine and Rehabilitation',
+      sameAs: 'https://en.wikipedia.org/wiki/Physical_medicine_and_rehabilitation',
+    },
+  }),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

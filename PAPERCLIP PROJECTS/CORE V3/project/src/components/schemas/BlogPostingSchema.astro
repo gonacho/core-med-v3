@@ -1,0 +1,40 @@
+---
+// Block G — BlogPosting
+import { SITE_URL } from '../../data/site-config';
+
+interface Props {
+  title: string;
+  slug: string;
+  description: string;
+  image?: string;
+  publishDate: Date;
+  lastEdited: Date;
+  author?: string;
+  authorSlug?: string;
+}
+
+const { title, slug, description, image, publishDate, lastEdited, author = 'Core Medical Center', authorSlug } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${SITE_URL}/blog/${slug}/#article`,
+  headline: title,
+  description,
+  image: image || `${SITE_URL}/images/blog/${slug}-og.jpg`,
+  datePublished: publishDate.toISOString(),
+  dateModified: lastEdited.toISOString(), // from lastEdited frontmatter — NEVER Date.now()
+  author: {
+    '@type': 'Person',
+    name: author,
+    ...(authorSlug && { url: `${SITE_URL}/providers/${authorSlug}/` }),
+  },
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}/blog/${slug}/`,
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,0 +1,74 @@
+---
+// Block B — MedicalTherapy (Service Pages)
+import { SITE_URL } from '../../data/site-config';
+
+interface Props {
+  title: string;
+  slug: string;
+  categorySlug: string;
+  description: string;
+  medicalSpecialty?: string;
+  schemaType?: string;
+  indications?: string[];
+  lastEdited: Date;
+  publishDate: Date;
+  testimonials?: Array<{
+    author: string;
+    date: Date;
+    rating: number;
+    text: string;
+    schemaBinding?: string;
+  }>;
+}
+
+const {
+  title,
+  slug,
+  categorySlug,
+  description,
+  medicalSpecialty = 'PhysicalMedicine',
+  schemaType = 'MedicalTherapy',
+  indications = [],
+  lastEdited,
+  publishDate,
+  testimonials = [],
+} = Astro.props;
+
+const serviceUrl = `${SITE_URL}/${categorySlug}/${slug}/`;
+const serviceId = `${SITE_URL}/#service-${slug}`;
+
+const serviceReviews = testimonials.filter(
+  (t) => t.schemaBinding === 'service-page' || t.schemaBinding === 'therapeuticprocedure'
+);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  '@id': serviceId,
+  name: title,
+  description,
+  url: serviceUrl,
+  medicalSpecialty,
+  provider: { '@id': `${SITE_URL}/#organization` },
+  ...(indications.length > 0 && {
+    indication: indications.map((condSlug) => ({
+      '@id': `${SITE_URL}/#condition-${condSlug}`,
+    })),
+  }),
+  ...(serviceReviews.length > 0 && {
+    review: serviceReviews.map((t) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: t.author },
+      datePublished: t.date.toISOString().split('T')[0],
+      reviewBody: t.text,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: String(t.rating),
+        bestRating: '5',
+      },
+    })),
+  }),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

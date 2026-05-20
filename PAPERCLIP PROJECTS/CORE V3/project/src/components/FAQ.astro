@@ -1,0 +1,102 @@
+---
+interface FAQItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  faqs: FAQItem[];
+  heading?: string;
+  dark?: boolean;
+}
+
+const { faqs, heading = 'Frequently Asked Questions', dark = false } = Astro.props;
+---
+
+{faqs && faqs.length > 0 && (
+  <section class:list={['faq-section section-py', dark ? 'section-dark' : 'section-light']}>
+    <div class="container-lg max-w-[800px]">
+      <div class="text-center mb-12 section-reveal">
+        <p class="eyebrow mb-3">FAQ</p>
+        <h2 class="section-h2">{heading}</h2>
+      </div>
+
+      <div class="space-y-3">
+        {faqs.map((item, i) => (
+          <div class:list={['faq-item border section-reveal', dark ? 'border-white/10 bg-white/5' : 'border-neutral-200 bg-white']} data-index={i}>
+            <button
+              class="faq-trigger w-full text-left flex items-start justify-between gap-4 px-6 py-5"
+              aria-expanded="false"
+              aria-controls={`faq-answer-${i}`}
+              type="button"
+            >
+              <span class:list={['font-display font-700 text-lg leading-snug', dark ? 'text-white' : 'text-[#0A0F1E]']}>
+                {item.q}
+              </span>
+              <span class="faq-icon flex-shrink-0 w-6 h-6 rounded-full border-2 border-current flex items-center justify-center transition-colors"
+                style={dark ? 'color: #0A7E9A;' : 'color: #0A7E9A;'}
+              >
+                <svg class="faq-plus w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <svg class="faq-minus w-3 h-3 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16" />
+                </svg>
+              </span>
+            </button>
+            <div
+              class="faq-answer overflow-hidden"
+              id={`faq-answer-${i}`}
+              style="height: 0;"
+            >
+              <div class:list={['px-6 pb-5 text-base leading-relaxed', dark ? 'text-white/70' : 'text-neutral-600']}>
+                <p set:html={item.a} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  import { gsap } from 'gsap';
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        if (!item) return;
+        const answer = item.querySelector('.faq-answer') as HTMLElement;
+        const plus = trigger.querySelector('.faq-plus') as HTMLElement;
+        const minus = trigger.querySelector('.faq-minus') as HTMLElement;
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+        if (isOpen) {
+          // Close
+          trigger.setAttribute('aria-expanded', 'false');
+          gsap.to(answer, { height: 0, duration: 0.3, ease: 'power2.inOut' });
+          gsap.to(plus, { autoAlpha: 1, duration: 0.2 });
+          gsap.to(minus, { autoAlpha: 0, duration: 0.2 });
+          plus.classList.remove('hidden');
+          minus.classList.add('hidden');
+          trigger.querySelector('.faq-icon')?.classList.remove('text-[#14D4EE]');
+        } else {
+          // Open — close any other open items
+          document.querySelectorAll('.faq-trigger[aria-expanded="true"]').forEach((openTrigger) => {
+            openTrigger.click();
+          });
+          trigger.setAttribute('aria-expanded', 'true');
+          const inner = answer.querySelector('div') as HTMLElement;
+          const targetH = inner?.offsetHeight || 0;
+          gsap.to(answer, { height: targetH, duration: 0.4, ease: 'power2.out' });
+          gsap.fromTo(inner, { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 0.2 });
+          plus.classList.add('hidden');
+          minus.classList.remove('hidden');
+          trigger.querySelector('.faq-icon')?.classList.add('border-[#14D4EE]');
+        }
+      });
+    });
+  });
+</script>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCATIONS } from '../../data/site-config';
+import CTA from '../../components/CTA.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import WebPageSchema from '../../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../../components/schemas/BreadcrumbSchema.astro';
+
+const publishDate = new Date('2026-05-13');
+const lastEdited = new Date('2026-05-13');
+const breadcrumbs = [{ label: 'Locations' }];
+const bs = LOCATIONS.blueSpringsMo;
+const op = LOCATIONS.overlandParkKs;
+---
+
+<BaseLayout title="Our Locations | Core Medical Center" description="Core Medical Center has two convenient locations in Blue Springs, MO and Overland Park, KS serving the Kansas City metro area.">
+  <Fragment slot="head">
+    <WebPageSchema path="/locations/" title="Our Locations" description="Core Medical Center locations in Blue Springs, MO and Overland Park, KS." publishDate={publishDate} lastEdited={lastEdited} isMedical={false} />
+    <BreadcrumbSchema items={breadcrumbs} pageId="/locations/" />
+  </Fragment>
+
+  <div class="section-dark py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="container-lg relative z-[1]">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1 class="section-h2 text-white mt-4">Our Locations</h1>
+      <p class="text-white/70 mt-4 max-w-[600px]">Two convenient Kansas City metro locations to serve you.</p>
+    </div>
+  </div>
+
+  <section class="section-dark py-16">
+    <div class="container-lg grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="glass-card p-8">
+        <p class="eyebrow mb-3">Primary Location</p>
+        <h2 class="font-display font-800 text-white text-2xl mb-4">Blue Springs, MO</h2>
+        <p class="text-white/70">{bs.address.street}</p>
+        <p class="text-white/70">{bs.address.city}, {bs.address.state} {bs.address.zip}</p>
+        <a href={`tel:${bs.phone}`} class="text-[#14D4EE] text-xl font-bold mt-3 block">{bs.phoneDisplay}</a>
+        <a href="/locations/blue-springs-mo/" class="btn-primary mt-6 inline-flex text-sm px-6 py-3">View Details →</a>
+      </div>
+      <div class="glass-card p-8">
+        <p class="eyebrow mb-3">Overland Park</p>
+        <h2 class="font-display font-800 text-white text-2xl mb-4">Overland Park, KS</h2>
+        <p class="text-white/70">{op.address.street}</p>
+        <p class="text-white/70">{op.address.city}, {op.address.state} {op.address.zip}</p>
+        <a href={`tel:${op.phone}`} class="text-[#14D4EE] text-xl font-bold mt-3 block">{op.phoneDisplay}</a>
+        <a href="/locations/overland-park-ks/" class="btn-primary mt-6 inline-flex text-sm px-6 py-3">View Details →</a>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

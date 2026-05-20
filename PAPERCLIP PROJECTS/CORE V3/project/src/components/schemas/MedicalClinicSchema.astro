@@ -1,0 +1,143 @@
+---
+// Block A — MedicalClinic (Main Organization)
+// Applied to: Homepage + Location pages
+import {
+  SITE_URL,
+  SITE_NAME,
+  LOCATIONS,
+  SAME_AS_URLS,
+  NAICS_CODE,
+  MEDICAL_SPECIALTIES,
+  AREA_SERVED,
+  LANDMARKS,
+  INSTITUTIONAL_ANCHORS,
+} from '../../data/site-config';
+
+interface Props {
+  includeLocations?: boolean;
+}
+const { includeLocations = true } = Astro.props;
+const bs = LOCATIONS.blueSpringsMo;
+const op = LOCATIONS.overlandParkKs;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalClinic', 'LocalBusiness'],
+  '@id': `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/images/core-medical-center-logo.svg`,
+    width: 300,
+    height: 80,
+  },
+  image: `${SITE_URL}/images/core-medical-center-exterior.jpg`,
+  description:
+    'Core Medical Center is an integrated multi-specialty clinic serving Blue Springs, MO and Overland Park, KS. Our team of physicians, chiropractors, physical therapists, and behavioral health specialists treats pain, injury, and chronic conditions using a comprehensive, coordinated care model.',
+  naics: NAICS_CODE,
+  medicalSpecialty: MEDICAL_SPECIALTIES.map((s) => ({
+    '@type': 'MedicalSpecialty',
+    name: s.name,
+    sameAs: s.sameAs,
+  })),
+  telephone: bs.phone,
+  priceRange: '$$',
+  currenciesAccepted: 'USD',
+  paymentAccepted: 'Cash, Check, Credit Card, Health Insurance',
+  sameAs: [
+    ...SAME_AS_URLS,
+    bs.gbpCidUrl,
+  ],
+  areaServed: [
+    ...AREA_SERVED.map((a) => ({
+      '@type': a.type,
+      name: a.name,
+      ...(a.sameAs ? { sameAs: a.sameAs } : {}),
+    })),
+    {
+      '@type': 'GeoCircle',
+      geoMidpoint: {
+        '@type': 'GeoCoordinates',
+        latitude: bs.geo.latitude,
+        longitude: bs.geo.longitude,
+      },
+      geoRadius: '40000',
+    },
+  ],
+  containsPlace: [
+    ...LANDMARKS.map((l) => ({ '@type': l.type, name: l.name, sameAs: l.sameAs })),
+    ...INSTITUTIONAL_ANCHORS.map((a) => ({ '@type': a.type, name: a.name, sameAs: a.sameAs })),
+  ],
+  location: includeLocations
+    ? [
+        { '@id': `${SITE_URL}/#location-blue-springs` },
+        { '@id': `${SITE_URL}/#location-overland-park` },
+      ]
+    : undefined,
+  founder: {
+    '@id': `${SITE_URL}/providers/dr-paul-doskey-md/#person`,
+  },
+  knowsAbout: MEDICAL_SPECIALTIES.map((s) => ({
+    '@type': 'MedicalSpecialty',
+    name: s.name,
+    sameAs: s.sameAs,
+  })),
+};
+
+// Blue Springs location schema
+const bsSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalClinic', 'LocalBusiness'],
+  '@id': `${SITE_URL}/#location-blue-springs`,
+  name: bs.name,
+  parentOrganization: { '@id': `${SITE_URL}/#organization` },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: bs.address.street,
+    addressLocality: bs.address.city,
+    addressRegion: bs.address.state,
+    postalCode: bs.address.zip,
+    addressCountry: bs.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: bs.geo.latitude,
+    longitude: bs.geo.longitude,
+  },
+  telephone: bs.phone,
+  hasMap: bs.hasMap,
+  sameAs: [bs.gbpShareUrl, bs.gbpCidUrl],
+  branchCode: bs.branchCode,
+};
+
+// Overland Park location schema
+const opSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalClinic', 'LocalBusiness'],
+  '@id': `${SITE_URL}/#location-overland-park`,
+  name: op.name,
+  parentOrganization: { '@id': `${SITE_URL}/#organization` },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: op.address.street,
+    addressLocality: op.address.city,
+    addressRegion: op.address.state,
+    postalCode: op.address.zip,
+    addressCountry: op.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: op.geo.latitude,
+    longitude: op.geo.longitude,
+  },
+  telephone: op.phone,
+  hasMap: op.hasMap,
+  sameAs: [op.gbpShareUrl, op.gbpCidUrl],
+  branchCode: op.branchCode,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+{includeLocations && <script type="application/ld+json" set:html={JSON.stringify(bsSchema)} />}
+{includeLocations && <script type="application/ld+json" set:html={JSON.stringify(opSchema)} />}

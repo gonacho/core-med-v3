@@ -1,0 +1,255 @@
+/* Google Fonts — must come first */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-height: 72px;
+  --brand-accent: #0A7E9A;
+  --color-primary-rgb: 10, 126, 154;
+  --color-accent-rgb: 20, 212, 238;
+  --stats-bar-height: 72px;
+  --transition-iris-duration: 500ms;
+}
+
+/* Core resets */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  overflow-x: clip; /* NOT hidden — preserves position:sticky in descendants */
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #0A0F1E;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hero typography */
+.font-display { font-family: 'Barlow Condensed', sans-serif; }
+
+.hero-h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 1.0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.section-h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #14D4EE;
+}
+
+/* Section sizing */
+.section-py { @apply py-32 md:py-20 sm:py-14; }
+.container-lg { @apply max-w-[1280px] mx-auto px-6 lg:px-8; }
+.container-prose { @apply max-w-[700px] mx-auto px-6; }
+
+/* Glass morphism on photo backgrounds */
+.glass-card {
+  background: rgba(10, 15, 30, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Primary CTA button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: linear-gradient(to right, #0A7E9A, #14D4EE);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+  transition: box-shadow 0.3s ease;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(20, 212, 238, 0.5);
+}
+
+/* Secondary button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 31px;
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Stats bar */
+.stats-bar {
+  background: rgba(10, 15, 30, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  height: var(--stats-bar-height);
+}
+
+/* Nav */
+#site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: 100;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+#site-header.scrolled {
+  background: rgba(10, 15, 30, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Page transition — cinematic iris */
+.page-transition-iris {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(to right, #0A7E9A, #14D4EE);
+  clip-path: circle(0% at 50% 50%);
+  pointer-events: none;
+}
+
+/* Scroll reveal initial state (JS progressively enhances) */
+.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+.js-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: none;
+}
+
+/* Section alternation */
+.section-dark  { background: #0A0F1E; color: #ffffff; }
+.section-light { background: #F5F8FA; color: #0A0F1E; }
+.section-mid   { background: #111827; color: #ffffff; }
+
+/* Provider card hover overlay */
+.provider-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,15,30,0.95) 0%, rgba(10,15,30,0.4) 60%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  transform: translateY(100%);
+  transition: none;
+}
+
+/* Grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* FAQ accordion */
+.faq-answer {
+  overflow: hidden;
+  height: 0;
+}
+
+/* Wave divider */
+.wave-divider svg {
+  display: block;
+  width: 100%;
+}
+
+/* Image placeholder during Phase 2 */
+.img-placeholder {
+  background: linear-gradient(135deg, #111827 0%, #1e2d3d 50%, #111827 100%);
+  background-size: 200% 200%;
+}
+
+/* Underline reveal on text links */
+.link-reveal {
+  position: relative;
+  text-decoration: none;
+}
+.link-reveal::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #14D4EE;
+  transition: width 0.3s ease;
+}
+.link-reveal:hover::after { width: 100%; }
+
+/* prefers-reduced-motion — disable all animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  video { display: none; }
+  .hero-poster-fallback { display: block !important; }
+  /* Ensure hero content is visible when motion is disabled */
+  .hero-word, .hero-content, [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* noscript / GSAP load failure safety — hero content must always be visible */
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .hero-eyebrow, .hero-subheading, .hero-ctas, .hero-stats-bar {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

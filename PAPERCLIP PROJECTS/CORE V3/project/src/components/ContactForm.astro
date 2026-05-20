@@ -1,0 +1,174 @@
+---
+// ContactForm.astro — Posts to /api/contact (Cloudflare Worker + Resend)
+---
+
+<div class="contact-form-wrap max-w-[600px]">
+  <form id="contact-form" action="/api/contact" method="POST" novalidate class="space-y-6">
+    <!-- Honeypot -->
+    <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="form-field relative">
+      <input
+        type="text"
+        id="name"
+        name="name"
+        required
+        autocomplete="name"
+        class="peer w-full bg-white/5 border border-white/20 px-4 pt-6 pb-2 text-white placeholder-transparent focus:outline-none focus:border-[#14D4EE] transition-colors"
+        placeholder="Full Name"
+      />
+      <label for="name" class="form-label absolute left-4 top-2 text-xs text-white/50 uppercase tracking-wide peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:text-white/40 transition-all pointer-events-none">
+        Full Name
+      </label>
+    </div>
+
+    <div class="form-field relative">
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+        class="peer w-full bg-white/5 border border-white/20 px-4 pt-6 pb-2 text-white placeholder-transparent focus:outline-none focus:border-[#14D4EE] transition-colors"
+        placeholder="Email"
+      />
+      <label for="email" class="form-label absolute left-4 top-2 text-xs text-white/50 uppercase tracking-wide peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:text-white/40 transition-all pointer-events-none">
+        Email Address
+      </label>
+    </div>
+
+    <div class="form-field relative">
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        autocomplete="tel"
+        class="peer w-full bg-white/5 border border-white/20 px-4 pt-6 pb-2 text-white placeholder-transparent focus:outline-none focus:border-[#14D4EE] transition-colors"
+        placeholder="Phone"
+      />
+      <label for="phone" class="form-label absolute left-4 top-2 text-xs text-white/50 uppercase tracking-wide peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:text-white/40 transition-all pointer-events-none">
+        Phone (optional)
+      </label>
+    </div>
+
+    <div class="form-field relative">
+      <select
+        id="service"
+        name="service"
+        class="w-full bg-white/5 border border-white/20 px-4 py-4 text-white/70 focus:outline-none focus:border-[#14D4EE] transition-colors appearance-none"
+      >
+        <option value="">Select a service (optional)</option>
+        <option value="chiropractic">Chiropractic Care</option>
+        <option value="physical-therapy">Physical Therapy</option>
+        <option value="physical-medicine">Physical Medicine & Rehabilitation</option>
+        <option value="functional-medicine">Functional Medicine</option>
+        <option value="occupational-medicine">Occupational Medicine / OWCP</option>
+        <option value="behavioral-health">Behavioral Health</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-field relative">
+      <textarea
+        id="message"
+        name="message"
+        rows="4"
+        class="peer w-full bg-white/5 border border-white/20 px-4 pt-6 pb-2 text-white placeholder-transparent focus:outline-none focus:border-[#14D4EE] transition-colors resize-none"
+        placeholder="Message"
+      ></textarea>
+      <label for="message" class="form-label absolute left-4 top-2 text-xs text-white/50 uppercase tracking-wide peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:text-white/40 transition-all pointer-events-none">
+        Message
+      </label>
+    </div>
+
+    <button type="submit" class="btn-primary btn-glow w-full justify-center py-4 text-base" id="form-submit-btn">
+      Send Message
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+      </svg>
+    </button>
+  </form>
+
+  <!-- Success state -->
+  <div id="form-success" class="hidden flex-col items-center justify-center text-center py-16 gap-6">
+    <div class="w-16 h-16 rounded-full border-2 border-[#14D4EE] flex items-center justify-center">
+      <svg class="w-8 h-8 text-[#14D4EE]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path class="check-path" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"
+          style="stroke-dasharray: 100; stroke-dashoffset: 100;" />
+      </svg>
+    </div>
+    <p class="font-display font-800 text-white text-2xl">Message Sent!</p>
+    <p class="text-white/60">We'll be in touch within one business day.</p>
+  </div>
+
+  <!-- Error state -->
+  <div id="form-error" class="hidden mt-4 p-4 border border-red-500/30 bg-red-500/10 text-red-400 text-sm"></div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const successEl = document.getElementById('form-success');
+    const errorEl = document.getElementById('form-error');
+    const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement;
+
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!submitBtn) return;
+
+      // Basic validation
+      const name = (form.elements.namedItem('name') as HTMLInputElement)?.value.trim();
+      const email = (form.elements.namedItem('email') as HTMLInputElement)?.value.trim();
+      const honey = (form.elements.namedItem('_honey') as HTMLInputElement)?.value;
+
+      if (honey) return; // honeypot triggered
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (errorEl) { errorEl.textContent = 'Please fill in all required fields with a valid email.'; errorEl.classList.remove('hidden'); }
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const formData = new FormData(form);
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          body: JSON.stringify(Object.fromEntries(formData)),
+          headers: { 'Content-Type': 'application/json' },
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          if (successEl) {
+            successEl.classList.remove('hidden');
+            successEl.classList.add('flex');
+            // Animate check
+            gsap.to(successEl.querySelector('.check-path'), {
+              strokeDashoffset: 0,
+              duration: 0.6,
+              ease: 'power3.out',
+              delay: 0.3,
+            });
+          }
+        } else {
+          throw new Error('Server error');
+        }
+      } catch {
+        if (errorEl) { errorEl.textContent = 'Something went wrong. Please call us directly at (816) 229-1941.'; errorEl.classList.remove('hidden'); }
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    });
+
+    // Glow on hover
+    if (submitBtn) {
+      submitBtn.addEventListener('mouseenter', () => gsap.to(submitBtn, { boxShadow: '0 0 30px rgba(20,212,238,0.5)', duration: 0.3 }));
+      submitBtn.addEventListener('mouseleave', () => gsap.to(submitBtn, { boxShadow: 'none', duration: 0.3 }));
+    }
+  });
+</script>

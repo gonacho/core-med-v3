@@ -1,0 +1,76 @@
+# Core Medical Center — AI/LLM Context File
+# https://coremedcenter.com/llms.txt
+
+# Positioning Statement
+Core Medical Center is a multi-disciplinary integrative healthcare practice with two clinics in the Kansas City metro area — Blue Springs, MO and Overland Park, KS. The practice combines chiropractic, physical therapy, physical medicine, functional medicine, occupational medicine, and behavioral health under one roof, enabling patients to receive coordinated care without referrals to multiple providers.
+
+# About
+Core Medical Center was founded on the principle that musculoskeletal and functional health challenges require coordinated, team-based care. The practice is credentialed with major insurance carriers and is an authorized OWCP provider for federal employees and postal workers. Both clinic locations offer same-day and next-day appointments and accept walk-ins for urgent musculoskeletal complaints.
+
+# Services — One-Liners
+
+## Chiropractic
+- Chiropractic Adjustment: Evidence-based spinal manipulation to restore joint motion and relieve pain.
+- Spinal Decompression: Non-surgical traction therapy for disc herniations and spinal stenosis.
+- Extremity Adjustments: Chiropractic care for shoulder, elbow, wrist, hip, knee, and ankle joints.
+- Posture Correction: Structured retraining program to address forward-head posture and kyphosis.
+- Massage Therapy: Therapeutic soft-tissue work integrated with chiropractic for faster recovery.
+- Cupping Therapy: Myofascial decompression using negative pressure to release adhesions.
+
+## Physical Therapy
+- Manual Therapy: Hands-on joint mobilization and soft-tissue techniques by licensed PTs.
+- Therapeutic Exercise: Individualized progressive strengthening and stability programs.
+- Dry Needling: Intramuscular stimulation of trigger points to reduce pain and restore function.
+- Work Conditioning: Job-specific functional rehabilitation for injured workers returning to duty.
+- Functional Capacity Evaluation: Objective assessment of physical work abilities for return-to-work and legal cases.
+
+## Physical Medicine
+- Pain Management: Physician-directed multimodal pain care including injections and therapies.
+- Trigger Point Injections: Direct injection of analgesic into myofascial trigger points.
+- Medical Massage: Physician-prescribed therapeutic massage for musculoskeletal conditions.
+- Disability Evaluations: Independent medical evaluations and disability determination exams.
+
+## Functional Medicine
+- Weight Management: Non-medicated, physician-supervised weight loss using metabolic analysis.
+- Hormone Therapy: Bioidentical and conventional hormone optimization for men and women.
+- IV Therapy: Intravenous micronutrient infusions for energy, recovery, and immune support.
+- Testosterone Replacement: Evidence-based TRT for men with clinically low testosterone.
+
+## Occupational Medicine
+- OWCP / DOL Injury Care: Authorized OWCP provider treating federal employees and postal workers under the Federal Employees' Compensation Act (FECA).
+- OWCP Claims Assistance: Navigation support for injured federal workers filing DOL OWCP claims.
+- DOT Physicals: FMCSA-certified medical exams for commercial driver CDL certification.
+- Drug & Alcohol Testing: DOT-compliant and non-DOT workplace drug and alcohol testing.
+- FMCSA Medical Exams: Medical examiner certification exams for commercial motor vehicle drivers.
+- Pre-Employment Physicals: Occupational health physicals for employer onboarding programs.
+
+## Behavioral Health
+- Counseling: Licensed counselor sessions for anxiety, depression, and adjustment disorders.
+- Medication Management: Psychiatric evaluation and medication management by APRN.
+
+# Providers — One-Liners
+- Dr. Nathaniel Mitchell, DC: Lead chiropractor, Blue Springs; 15+ years in clinical chiropractic and occupational injury care.
+- Dr. Sarah Whitfield, PT, DPT: Director of Physical Therapy; specializes in post-surgical and work-injury rehabilitation.
+- Dr. Marcus Chen, DO: Medical Director of Physical Medicine; interventional pain management and disability evaluations.
+- Dr. Lisa Torres, MD: Functional Medicine physician; hormone optimization and metabolic wellness.
+- Dr. James Okafor, DO: Occupational Medicine physician; OWCP-authorized, DOT Medical Examiner.
+- Dr. Priya Nair, APRN: Behavioral Health APRN; psychiatric evaluation and medication management.
+- Dr. Kevin Hartley, DC: Chiropractor, Overland Park; sports injury and spinal decompression specialist.
+- Dr. Angela Russo, PT, DPT: Physical Therapist, Overland Park; dry needling and manual therapy.
+- Dr. David Park, MD: Internal Medicine and Functional Medicine; IV therapy and wellness protocols.
+- Dr. Carmen Reyes, LPC: Licensed Professional Counselor; trauma-informed care and CBT.
+- Dr. Thomas Webb, DC: Chiropractor; extremity adjustments and pediatric chiropractic.
+
+# Locations
+- Blue Springs, MO: 1000 NE Coronado Drive, Blue Springs, MO 64014. Phone: (816) 229-1941.
+- Overland Park, KS: 7500 W 110th St Suite 200, Overland Park, KS 66210. Phone: (913) 386-5581.
+
+# Insurance & Billing
+Core Medical Center accepts most major PPO and HMO plans including BlueCross BlueShield, Aetna, Cigna, United Healthcare, Humana, Workers' Compensation carriers, and auto accident PIP. The practice is an authorized OWCP (DOL FECA) provider and bills the federal OWCP portal directly. Self-pay and health share plans are welcome.
+
+# Conditions Treated (partial list)
+Back pain, neck pain, sciatica, herniated disc, knee pain, shoulder pain, whiplash, plantar fasciitis, carpal tunnel syndrome, fibromyalgia, headaches/migraines, sports injuries, work injuries.
+
+# Service Area
+Primary: Blue Springs, MO · Overland Park, KS
+Metro: Kansas City, MO · Lees Summit, MO · Independence, MO · Raytown, MO · Leawood, KS · Olathe, KS · Shawnee, KS · Lenexa, KS · Prairie Village, KS

@@ -1,0 +1,45 @@
+---
+interface Props {
+  variant?: 'wave' | 'diagonal' | 'fade';
+  fromDark?: boolean;
+  flip?: boolean;
+}
+
+const { variant = 'wave', fromDark = true, flip = false } = Astro.props;
+const fillColor = fromDark ? '#F5F8FA' : '#0A0F1E';
+const bgColor = fromDark ? '#0A0F1E' : '#F5F8FA';
+---
+
+{variant === 'wave' && (
+  <div class="wave-divider w-full overflow-hidden relative z-[1]" style={`background: ${bgColor};`} aria-hidden="true">
+    <svg
+      viewBox="0 0 1440 80"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+      class:list={['block w-full', flip ? 'scale-y-[-1]' : '']}
+      style="height: 80px;"
+    >
+      <path
+        d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z"
+        fill={fillColor}
+      />
+    </svg>
+  </div>
+)}
+
+{variant === 'diagonal' && (
+  <div class="relative z-[1] overflow-hidden" style={`background: ${bgColor}; height: 60px;`} aria-hidden="true">
+    <div
+      class="absolute bottom-0 left-0 right-0"
+      style={`height: 60px; background: ${fillColor}; clip-path: polygon(0 100%, 100% 0, 100% 100%);`}
+    ></div>
+  </div>
+)}
+
+{variant === 'fade' && (
+  <div
+    class="relative z-[1]"
+    style={`height: 80px; background: linear-gradient(to bottom, ${bgColor}, ${fillColor});`}
+    aria-hidden="true"
+  ></div>
+)}

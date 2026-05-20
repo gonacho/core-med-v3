@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCATIONS } from '../../data/site-config';
+import CTA from '../../components/CTA.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import MedicalClinicSchema from '../../components/schemas/MedicalClinicSchema.astro';
+import WebPageSchema from '../../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../../components/schemas/BreadcrumbSchema.astro';
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  return locations.map((loc) => ({
+    params: { slug: loc.data.slug },
+    props: { location: loc },
+  }));
+}
+
+const { location } = Astro.props;
+const { Content } = await render(location);
+const locData = location.data.locationId === 'blue-springs'
+  ? LOCATIONS.blueSpringsMo
+  : LOCATIONS.overlandParkKs;
+
+const pagePath = `/locations/${location.data.slug}/`;
+const breadcrumbs = [{ label: 'Locations', href: '/locations/' }, { label: location.data.title }];
+---
+
+<BaseLayout title={`${location.data.title} | Core Medical Center`} description={location.data.metaDescription}>
+  <Fragment slot="head">
+    <MedicalClinicSchema includeLocations={true} />
+    <WebPageSchema path={pagePath} title={location.data.title} description={location.data.metaDescription} publishDate={location.data.publishDate} lastEdited={location.data.lastEdited} isMedical={false} />
+    <BreadcrumbSchema items={breadcrumbs} pageId={pagePath} />
+  </Fragment>
+
+  <div class="section-dark py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="container-lg relative z-[1]">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1 class="section-h2 text-white mt-4">{location.data.title}</h1>
+      <p class="text-white/70 mt-2 text-xl">{locData.address.street}, {locData.address.city}, {locData.address.state} {locData.address.zip}</p>
+      <a href={`tel:${locData.phone}`} class="text-[#14D4EE] text-2xl font-bold mt-3 block">{locData.phoneDisplay}</a>
+    </div>
+  </div>
+
+  <section class="section-light py-16">
+    <div class="container-lg max-w-[900px]">
+      <Content />
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

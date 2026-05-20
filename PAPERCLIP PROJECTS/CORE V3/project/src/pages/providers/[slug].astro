@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import ProviderLayout from '../../layouts/ProviderLayout.astro';
+
+export async function getStaticPaths() {
+  const providers = await getCollection('providers');
+  return providers.map((provider) => ({
+    params: { slug: provider.data.slug },
+    props: { provider },
+  }));
+}
+
+const { provider } = Astro.props;
+const { Content } = await render(provider);
+---
+
+<ProviderLayout
+  fullName={provider.data.fullName}
+  slug={provider.data.slug}
+  credentials={provider.data.credentials}
+  jobTitle={provider.data.jobTitle}
+  specialty={provider.data.specialty}
+  metaTitle={provider.data.metaTitle}
+  metaDescription={provider.data.metaDescription}
+  image={provider.data.image}
+  npi={provider.data.npi}
+  linkedIn={provider.data.linkedIn}
+  bio={provider.data.bio}
+  servicesPerformed={provider.data.servicesPerformed}
+  publishDate={provider.data.publishDate}
+  lastEdited={provider.data.lastEdited}
+>
+  <Content />
+</ProviderLayout>

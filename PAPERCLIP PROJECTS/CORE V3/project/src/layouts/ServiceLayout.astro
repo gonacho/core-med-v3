@@ -1,0 +1,363 @@
+---
+// ServiceLayout.astro — Full AIDA visual cascade per DESIGN-SPEC Concept 3
+// Phase 5: hero + benefits strip + content + related conditions + testimonials + CTA
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import MedicalTherapySchema from '../components/schemas/MedicalTherapySchema.astro';
+import WebPageSchema from '../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../components/schemas/BreadcrumbSchema.astro';
+import FAQPageSchema from '../components/schemas/FAQPageSchema.astro';
+
+interface Props {
+  title: string;
+  slug: string;
+  categorySlug: string;
+  categoryName: string;
+  metaTitle?: string;
+  metaDescription: string;
+  heroHeading?: string;
+  heroSubheading?: string;
+  medicalSpecialty?: string;
+  schemaType?: string;
+  indications?: string[];
+  faqs?: Array<{ q: string; a: string }>;
+  testimonials?: Array<{ author: string; date: Date; rating: number; text: string; schemaBinding?: string }>;
+  publishDate: Date;
+  lastEdited: Date;
+  heroImage?: string;
+  benefits?: string[];
+  phone?: string;
+}
+
+const {
+  title,
+  slug,
+  categorySlug,
+  categoryName,
+  metaTitle,
+  metaDescription,
+  heroHeading,
+  heroSubheading,
+  medicalSpecialty,
+  schemaType,
+  indications = [],
+  faqs = [],
+  testimonials = [],
+  publishDate,
+  lastEdited,
+  heroImage,
+  benefits = [],
+  phone = '(816) 229-1941',
+} = Astro.props;
+
+const pageTitle = metaTitle || title;
+const pagePath = `/${categorySlug}/${slug}/`;
+const breadcrumbs = [
+  { label: categoryName, href: `/${categorySlug}/` },
+  { label: title },
+];
+
+// Default benefits if none provided
+const displayBenefits = benefits.length > 0 ? benefits : [
+  'Integrated multi-specialty care team',
+  'Same-day and next-day appointments',
+  'Accepts insurance, workers comp & OWCP',
+  'Two Kansas City-area locations',
+];
+---
+
+<BaseLayout title={pageTitle} description={metaDescription}>
+  <Fragment slot="head">
+    <MedicalTherapySchema
+      title={title}
+      slug={slug}
+      categorySlug={categorySlug}
+      description={metaDescription}
+      medicalSpecialty={medicalSpecialty}
+      schemaType={schemaType}
+      indications={indications}
+      lastEdited={lastEdited}
+      publishDate={publishDate}
+      testimonials={testimonials}
+    />
+    <WebPageSchema
+      path={pagePath}
+      title={pageTitle}
+      description={metaDescription}
+      publishDate={publishDate}
+      lastEdited={lastEdited}
+      isMedical={true}
+      mainEntityId={`https://coremedcenter.com/#service-${slug}`}
+    />
+    <BreadcrumbSchema items={breadcrumbs} pageId={pagePath} />
+    {faqs.length > 0 && <FAQPageSchema faqs={faqs} />}
+  </Fragment>
+
+  <!-- ─── HERO — Full-bleed image, GSAP entrance ─── -->
+  <section class="service-hero relative overflow-hidden" style="min-height: 480px;">
+    <div class="absolute inset-0 z-0">
+      {heroImage ? (
+        <img
+          src={heroImage}
+          alt=""
+          class="w-full h-full object-cover"
+          style="opacity: 0.35;"
+          loading="eager"
+          fetchpriority="high"
+          aria-hidden="true"
+        />
+      ) : (
+        <div class="w-full h-full bg-gradient-to-br from-[#0A0F1E] via-[#111827] to-[#0A0F1E]" aria-hidden="true"></div>
+      )}
+      <!-- Cinematic gradient overlay — heavier on left for text legibility -->
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(to right, #0A0F1E 45%, rgba(10,15,30,0.7) 70%, rgba(10,15,30,0.4) 100%);"
+        aria-hidden="true"
+      ></div>
+      <!-- Ambient teal glow top-right -->
+      <div
+        class="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none"
+        style="background: radial-gradient(circle, rgba(10,126,154,0.15) 0%, transparent 70%);"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <div class="container-lg relative z-[1] py-24 md:py-32">
+      <div class="service-hero-inner" style="opacity: 0; transform: translateY(20px);">
+        <Breadcrumb items={breadcrumbs} dark />
+        <div class="mt-6 max-w-[700px]">
+          <p class="eyebrow mb-4">{categoryName}</p>
+          <h1 class="font-display font-900 text-white leading-none uppercase mb-6"
+              style="font-size: clamp(36px, 5vw, 72px); letter-spacing: 0.04em;">
+            {heroHeading || title}
+          </h1>
+          {heroSubheading && (
+            <p class="text-white/70 text-lg leading-relaxed mb-8 max-w-[560px]">{heroSubheading}</p>
+          )}
+          <div class="flex flex-wrap gap-4">
+            <a href="/request-appointment/" class="btn-primary btn-magnetic btn-glow">
+              Schedule Appointment
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </a>
+            <a href={`tel:+1${phone.replace(/\D/g,'')}`} class="btn-secondary">
+              Call {phone}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BENEFITS STRIP — teal-accent, dark bg ─── -->
+  <div class="section-dark border-y border-white/10">
+    <div class="container-lg py-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {displayBenefits.map((benefit) => (
+          <div class="benefit-item flex items-center gap-3 section-reveal">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#0A7E9A]/20 flex items-center justify-center">
+              <svg class="w-4 h-4 text-[#14D4EE]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <span class="text-sm text-white/80 leading-tight">{benefit}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MAIN CONTENT — light section ─── -->
+  <section class="section-light py-20">
+    <div class="container-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 items-start">
+        <!-- Body content -->
+        <div class="prose prose-lg max-w-none
+          prose-headings:font-display prose-headings:font-800 prose-headings:uppercase prose-headings:tracking-wide
+          prose-h2:text-[#0A0F1E] prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4
+          prose-h3:text-[#0A7E9A] prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+          prose-p:text-neutral-700 prose-p:leading-relaxed
+          prose-a:text-[#0A7E9A] prose-a:no-underline hover:prose-a:text-[#14D4EE]
+          prose-ul:text-neutral-700 prose-li:marker:text-[#0A7E9A]
+          section-reveal">
+          <slot />
+        </div>
+
+        <!-- Sticky sidebar — contact + quick info -->
+        <aside class="lg:sticky lg:top-24 section-reveal">
+          <div class="glass-card-sidebar rounded-none border border-[#14D4EE]/20 p-6 mb-6">
+            <p class="eyebrow mb-3">Schedule Today</p>
+            <h3 class="font-display font-800 text-white text-xl mb-4">Ready to Start Treatment?</h3>
+            <p class="text-white/60 text-sm leading-relaxed mb-6">
+              Same-day and next-day appointments often available. Call or use our online form.
+            </p>
+            <a href="/request-appointment/" class="btn-primary w-full justify-center text-sm mb-3 block text-center">
+              Request Appointment
+            </a>
+            <div class="text-center">
+              <a href={`tel:+1${phone.replace(/\D/g,'')}`} class="text-[#14D4EE] font-bold text-sm hover:text-white transition-colors">
+                {phone}
+              </a>
+            </div>
+          </div>
+
+          <!-- Trust signals -->
+          <div class="glass-card-sidebar rounded-none border border-white/10 p-5">
+            <p class="eyebrow mb-4 text-xs">Core Medical Center</p>
+            {[
+              '20+ years serving Kansas City',
+              '11+ specialist providers',
+              'Two convenient locations',
+              'Accepts most insurance plans',
+              'OWCP authorized provider',
+            ].map((item) => (
+              <div class="flex items-center gap-2 py-1.5 border-b border-white/5 last:border-b-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#14D4EE] flex-shrink-0"></span>
+                <span class="text-white/70 text-xs">{item}</span>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONDITIONS ADDRESSED — dark bg, glass-morphism list (when indications provided) ─── -->
+  {indications.length > 0 && (
+    <>
+      <SectionDivider variant="wave" fromDark={false} />
+      <section class="section-dark py-20">
+        <div class="container-lg">
+          <div class="max-w-[800px] mx-auto text-center mb-12 section-reveal">
+            <p class="eyebrow mb-3">Conditions We Address</p>
+            <h2 class="section-h2 text-white">What We Treat with {title}</h2>
+            <p class="text-white/60 mt-4">
+              This service is commonly used to treat and manage the following conditions. Click any condition to learn more.
+            </p>
+          </div>
+          <div class="card-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 max-w-[900px] mx-auto">
+            {indications.map((conditionSlug) => (
+              <a
+                href={`/conditions/${conditionSlug}/`}
+                class="card group flex items-center gap-2 px-4 py-3 border border-white/10 hover:border-[#14D4EE]/60 hover:bg-white/5 transition-all text-sm text-white/70 hover:text-[#14D4EE]"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0A7E9A] group-hover:bg-[#14D4EE] flex-shrink-0 transition-colors"></span>
+                <span class="capitalize">{conditionSlug.replace(/-/g, ' ')}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  <!-- ─── TESTIMONIALS — glass-morphism cards on dark bg (when testimonials provided) ─── -->
+  {testimonials.length > 0 && (
+    <>
+      {indications.length === 0 && <SectionDivider variant="wave" fromDark={false} />}
+      <section class="section-dark py-20">
+        <div class="container-lg">
+          <div class="text-center mb-12 section-reveal">
+            <p class="eyebrow mb-3">Patient Experiences</p>
+            <h2 class="section-h2 text-white">What Patients Say About {title}</h2>
+          </div>
+          <div class="card-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <div class="card glass-card p-7 section-reveal">
+                <div class="flex gap-0.5 mb-4">
+                  {Array.from({ length: t.rating }).map(() => (
+                    <svg class="w-4 h-4 text-[#14D4EE]" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
+                </div>
+                <p class="text-white/80 leading-relaxed text-sm mb-5 italic">&ldquo;{t.text}&rdquo;</p>
+                <div class="border-t border-white/10 pt-4">
+                  <p class="font-display font-800 text-white">{t.author}</p>
+                  <p class="text-xs text-[#14D4EE] uppercase tracking-wider mt-0.5">{title}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  <!-- ─── FAQ ─── -->
+  {faqs.length > 0 && (
+    <>
+      <SectionDivider variant="wave" fromDark={true} />
+      <FAQ faqs={faqs} dark={false} />
+    </>
+  )}
+
+  <!-- ─── CTA ─── -->
+  <CTA heading={`Start Your ${title} Treatment Today`} />
+</BaseLayout>
+
+<style>
+  .glass-card-sidebar {
+    background: rgba(10, 15, 30, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('astro:page-load', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll<HTMLElement>('.service-hero-inner').forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      return;
+    }
+
+    // Hero entrance — fade up
+    gsap.to('.service-hero-inner', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      delay: 0.2,
+    });
+
+    // Magnetic + glow CTA buttons
+    document.querySelectorAll<HTMLElement>('.btn-magnetic').forEach((btn) => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3' });
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        if (Math.hypot(dx, dy) < 80) { xTo(dx * 0.35); yTo(dy * 0.35); }
+      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+    });
+
+    document.querySelectorAll<HTMLElement>('.btn-glow').forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        gsap.to(btn, { boxShadow: '0 0 30px rgba(20, 212, 238, 0.5)', duration: 0.3 });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { boxShadow: 'none', duration: 0.3 });
+      });
+    });
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+  });
+</script>

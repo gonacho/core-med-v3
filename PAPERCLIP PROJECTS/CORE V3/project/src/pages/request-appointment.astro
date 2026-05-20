@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import WebPageSchema from '../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../components/schemas/BreadcrumbSchema.astro';
+
+const publishDate = new Date('2026-05-16');
+const lastEdited = new Date('2026-05-16');
+const breadcrumbs = [{ label: 'Request Appointment' }];
+---
+
+<BaseLayout
+  title="Request an Appointment | Core Medical Center"
+  description="Request an appointment at Core Medical Center in Blue Springs, MO or Overland Park, KS. Same-day and next-day appointments often available."
+>
+  <Fragment slot="head">
+    <WebPageSchema path="/request-appointment/" title="Request an Appointment" description="Request an appointment at Core Medical Center." publishDate={publishDate} lastEdited={lastEdited} isMedical={false} />
+    <BreadcrumbSchema items={breadcrumbs} pageId="/request-appointment/" />
+  </Fragment>
+
+  <div class="section-dark py-24 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-[#0A7E9A]/20 rounded-full blur-[100px]" aria-hidden="true"></div>
+    <div class="container-lg relative z-[1]">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1 class="section-h2 text-white mt-4">Schedule Your Appointment</h1>
+      <p class="text-white/70 text-lg mt-4 max-w-[500px]">
+        Same-day and next-day appointments are often available. Fill out the form below or call us directly.
+      </p>
+    </div>
+  </div>
+
+  <section class="section-dark py-16">
+    <div class="container-lg max-w-[600px]">
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

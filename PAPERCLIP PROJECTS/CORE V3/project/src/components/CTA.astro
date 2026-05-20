@@ -1,0 +1,82 @@
+---
+interface Props {
+  heading?: string;
+  subheading?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  eyebrow?: string;
+  backgroundImage?: string;
+}
+
+const {
+  heading = 'Ready to Start Feeling Better?',
+  subheading = 'Our team of specialists in Blue Springs, MO and Overland Park, KS is ready to help you recover, move better, and live well.',
+  primaryLabel = 'Schedule Your Appointment',
+  primaryHref = '/request-appointment/',
+  secondaryLabel = 'Contact Us',
+  secondaryHref = '/contact/',
+  eyebrow = 'Take the Next Step',
+  backgroundImage,
+} = Astro.props;
+---
+
+<section class="cta-band section-dark relative overflow-hidden py-32 section-reveal">
+  <!-- Background gradient mesh -->
+  <div class="absolute inset-0 z-0" aria-hidden="true">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-[#0A7E9A]/20 rounded-full blur-[100px]"></div>
+    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-[#14D4EE]/15 rounded-full blur-[80px]"></div>
+  </div>
+
+  <div class="container-lg relative z-[1] text-center max-w-[700px]">
+    {eyebrow && <p class="eyebrow mb-4">{eyebrow}</p>}
+    <h2 class="section-h2 text-white mb-6">{heading}</h2>
+    {subheading && <p class="text-white/70 text-lg mb-10">{subheading}</p>}
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href={primaryHref} class="btn-primary btn-magnetic btn-glow px-8 py-4 text-base">
+        {primaryLabel}
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+      {secondaryLabel && (
+        <a href={secondaryHref} class="btn-secondary px-8 py-4 text-base">
+          {secondaryLabel}
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  document.addEventListener('astro:page-load', () => {
+    // Magnetic CTA buttons
+    document.querySelectorAll<HTMLElement>('.btn-magnetic').forEach((btn) => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3' });
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        if (Math.hypot(dx, dy) < 80) { xTo(dx * 0.35); yTo(dy * 0.35); }
+      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+    });
+
+    // Glow on hover
+    document.querySelectorAll<HTMLElement>('.btn-glow').forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        gsap.to(btn, { boxShadow: '0 0 30px rgba(20, 212, 238, 0.5)', duration: 0.3, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { boxShadow: '0 0 0px rgba(20, 212, 238, 0)', duration: 0.3 });
+      });
+    });
+  });
+</script>

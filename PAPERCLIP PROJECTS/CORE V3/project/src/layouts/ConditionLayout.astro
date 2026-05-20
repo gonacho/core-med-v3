@@ -1,0 +1,348 @@
+---
+// ConditionLayout.astro — Full visual cascade per DESIGN-SPEC Concept 3
+// Phase 5: hero + at-a-glance + content + treatment options + FAQ + CTA
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import MedicalConditionSchema from '../components/schemas/MedicalConditionSchema.astro';
+import WebPageSchema from '../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../components/schemas/BreadcrumbSchema.astro';
+import FAQPageSchema from '../components/schemas/FAQPageSchema.astro';
+import { SERVICE_HERO_IMAGE, NAV_SERVICES } from '../data/site-config';
+
+interface Props {
+  title: string;
+  slug: string;
+  metaTitle?: string;
+  metaDescription: string;
+  heroHeading?: string;
+  heroSubheading?: string;
+  heroImage?: string;
+  sameAs?: string;
+  treatmentServices?: string[];
+  faqs?: Array<{ q: string; a: string }>;
+  alternateName?: string;
+  publishDate: Date;
+  lastEdited: Date;
+}
+
+const {
+  title,
+  slug,
+  metaTitle,
+  metaDescription,
+  heroHeading,
+  heroSubheading,
+  heroImage,
+  sameAs,
+  treatmentServices = [],
+  faqs = [],
+  alternateName,
+  publishDate,
+  lastEdited,
+} = Astro.props;
+
+const pageTitle = metaTitle || title;
+const pagePath = `/conditions/${slug}/`;
+const breadcrumbs = [
+  { label: 'Conditions', href: '/conditions/' },
+  { label: title },
+];
+
+// Resolve treatmentServices slugs to full service objects for the card grid
+// Each slug is "service-slug" — find matching service across all categories
+interface ServiceLink {
+  name: string;
+  slug: string;
+  categorySlug: string;
+  image?: string;
+}
+
+const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
+  for (const group of NAV_SERVICES) {
+    const match = group.services.find((s) => s.slug === serviceSlug);
+    if (match) {
+      return {
+        name: match.name,
+        slug: match.slug,
+        categorySlug: group.slug,
+        image: SERVICE_HERO_IMAGE[match.slug],
+      };
+    }
+  }
+  // Fallback: construct best-guess path
+  return {
+    name: serviceSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+    slug: serviceSlug,
+    categorySlug: 'chiropractic',
+    image: undefined,
+  };
+});
+---
+
+<BaseLayout title={pageTitle} description={metaDescription}>
+  <Fragment slot="head">
+    <MedicalConditionSchema
+      title={title}
+      slug={slug}
+      description={metaDescription}
+      alternateName={alternateName}
+      sameAs={sameAs}
+      treatmentServices={treatmentServices}
+      lastEdited={lastEdited}
+      publishDate={publishDate}
+    />
+    <WebPageSchema
+      path={pagePath}
+      title={pageTitle}
+      description={metaDescription}
+      publishDate={publishDate}
+      lastEdited={lastEdited}
+      isMedical={true}
+      mainEntityId={`https://coremedcenter.com/#condition-${slug}`}
+    />
+    <BreadcrumbSchema items={breadcrumbs} pageId={pagePath} />
+    {faqs.length > 0 && <FAQPageSchema faqs={faqs} />}
+  </Fragment>
+
+  <!-- ─── HERO — Full-bleed image, GSAP entrance ─── -->
+  <section class="condition-hero relative overflow-hidden" style="min-height: 460px;">
+    <div class="absolute inset-0 z-0">
+      {heroImage ? (
+        <img
+          src={heroImage}
+          alt=""
+          class="w-full h-full object-cover"
+          style="opacity: 0.3;"
+          loading="eager"
+          fetchpriority="high"
+          aria-hidden="true"
+        />
+      ) : (
+        <div class="w-full h-full bg-gradient-to-br from-[#0A0F1E] via-[#111827] to-[#0A0F1E]" aria-hidden="true"></div>
+      )}
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(to right, #0A0F1E 50%, rgba(10,15,30,0.65) 75%, rgba(10,15,30,0.35) 100%);"
+        aria-hidden="true"
+      ></div>
+      <!-- Electric accent glow -->
+      <div
+        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none"
+        style="background: radial-gradient(ellipse, rgba(20,212,238,0.06) 0%, transparent 70%);"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <div class="container-lg relative z-[1] py-24 md:py-32">
+      <div class="condition-hero-inner" style="opacity: 0; transform: translateY(20px);">
+        <Breadcrumb items={breadcrumbs} dark />
+        <div class="mt-6 max-w-[680px]">
+          <p class="eyebrow mb-4">Conditions We Treat</p>
+          <h1 class="font-display font-900 text-white leading-none uppercase mb-6"
+              style="font-size: clamp(36px, 5vw, 72px); letter-spacing: 0.04em;">
+            {heroHeading || title}
+          </h1>
+          {heroSubheading && (
+            <p class="text-white/70 text-lg leading-relaxed mb-8 max-w-[540px]">{heroSubheading}</p>
+          )}
+          <div class="flex flex-wrap gap-4">
+            <a href="/request-appointment/" class="btn-primary btn-magnetic btn-glow">
+              Get Treatment
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="/conditions/" class="btn-secondary">
+              All Conditions
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTENT — light section ─── -->
+  <section class="section-light py-20">
+    <div class="container-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 items-start">
+        <!-- Body content -->
+        <div class="prose prose-lg max-w-none
+          prose-headings:font-display prose-headings:font-800 prose-headings:uppercase prose-headings:tracking-wide
+          prose-h2:text-[#0A0F1E] prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4
+          prose-h3:text-[#0A7E9A] prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+          prose-p:text-neutral-700 prose-p:leading-relaxed
+          prose-a:text-[#0A7E9A] prose-a:no-underline hover:prose-a:text-[#14D4EE]
+          prose-ul:text-neutral-700 prose-li:marker:text-[#0A7E9A]
+          section-reveal">
+          <slot />
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:sticky lg:top-24 section-reveal">
+          <div class="rounded-none border border-[#14D4EE]/20 p-6 mb-6" style="background: rgba(10,15,30,0.85); backdrop-filter: blur(12px);">
+            <p class="eyebrow mb-3">Find Relief Today</p>
+            <h3 class="font-display font-800 text-white text-xl mb-4">Schedule an Evaluation</h3>
+            <p class="text-white/60 text-sm leading-relaxed mb-6">
+              Don't let {title.toLowerCase()} limit your life. Our team has helped thousands of patients in the Kansas City area recover.
+            </p>
+            <a href="/request-appointment/" class="btn-primary w-full justify-center text-sm mb-3 block text-center">
+              Request Appointment
+            </a>
+            <a href="tel:+18162291941" class="block text-center text-[#14D4EE] font-bold text-sm hover:text-white transition-colors">
+              (816) 229-1941
+            </a>
+          </div>
+
+          {resolvedServices.length > 0 && (
+            <div class="rounded-none border border-white/10 p-5" style="background: rgba(10,15,30,0.6);">
+              <p class="eyebrow mb-4 text-xs">Treatment Options</p>
+              {resolvedServices.map((svc) => (
+                <a
+                  href={`/${svc.categorySlug}/${svc.slug}/`}
+                  class="flex items-center gap-2 py-2 border-b border-white/5 last:border-b-0 text-white/70 hover:text-[#14D4EE] text-sm transition-colors group"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#0A7E9A] group-hover:bg-[#14D4EE] flex-shrink-0 transition-colors"></span>
+                  {svc.name}
+                </a>
+              ))}
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TREATMENT OPTIONS — dark bg, image-backed glass cards ─── -->
+  {resolvedServices.length > 0 && (
+    <>
+      <SectionDivider variant="wave" fromDark={false} />
+      <section class="section-dark py-20">
+        <div class="container-lg">
+          <div class="text-center mb-12 section-reveal">
+            <p class="eyebrow mb-3">How We Help</p>
+            <h2 class="section-h2 text-white">Treatment Options for {title}</h2>
+            <p class="text-white/60 mt-4 max-w-[600px] mx-auto">
+              Our multi-specialty team coordinates the right combination of treatments for your specific case. No single-modality limits.
+            </p>
+          </div>
+          <div class="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {resolvedServices.map((svc) => (
+              <a
+                href={`/${svc.categorySlug}/${svc.slug}/`}
+                class="card group relative overflow-hidden block"
+                style="will-change: transform; min-height: 200px;"
+              >
+                {svc.image ? (
+                  <div class="absolute inset-0 z-0">
+                    <img
+                      src={svc.image}
+                      alt=""
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F1E]/90 via-[#0A0F1E]/50 to-transparent"></div>
+                  </div>
+                ) : (
+                  <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#111827] to-[#0A0F1E]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A7E9A]/10 to-transparent"></div>
+                  </div>
+                )}
+                <div class="relative z-[1] flex flex-col justify-end h-full p-6">
+                  <h3 class="font-display font-800 text-white text-lg leading-tight mb-2 group-hover:text-[#14D4EE] transition-colors">
+                    {svc.name}
+                  </h3>
+                  <span class="text-[#14D4EE] text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                    Learn More
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </span>
+                </div>
+                <!-- Electric border hover -->
+                <div class="absolute inset-0 border-2 border-transparent group-hover:border-[#14D4EE]/50 transition-all duration-300 pointer-events-none z-[2]"></div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  <!-- ─── FAQ ─── -->
+  {faqs.length > 0 && (
+    <>
+      <SectionDivider variant="wave" fromDark={resolvedServices.length > 0} />
+      <FAQ faqs={faqs} dark={resolvedServices.length === 0} />
+    </>
+  )}
+
+  <!-- ─── CTA ─── -->
+  <CTA heading={`Get Expert Treatment for ${title}`} />
+</BaseLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('astro:page-load', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll<HTMLElement>('.condition-hero-inner').forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      return;
+    }
+
+    // Hero entrance
+    gsap.to('.condition-hero-inner', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      delay: 0.2,
+    });
+
+    // Magnetic + glow
+    document.querySelectorAll<HTMLElement>('.btn-magnetic').forEach((btn) => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3' });
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        if (Math.hypot(dx, dy) < 80) { xTo(dx * 0.35); yTo(dy * 0.35); }
+      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+    });
+
+    document.querySelectorAll<HTMLElement>('.btn-glow').forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        gsap.to(btn, { boxShadow: '0 0 30px rgba(20, 212, 238, 0.5)', duration: 0.3 });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { boxShadow: 'none', duration: 0.3 });
+      });
+    });
+
+    // Service cards — scale hover
+    document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        gsap.to(card, { scale: 1.025, duration: 0.3, ease: 'power2.out' });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, { scale: 1.0, duration: 0.3, ease: 'power2.out' });
+      });
+    });
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+  });
+</script>

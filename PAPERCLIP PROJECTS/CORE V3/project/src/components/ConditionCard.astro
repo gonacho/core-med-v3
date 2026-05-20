@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  description?: string;
+}
+
+const { title, slug, description } = Astro.props;
+---
+
+<a
+  href={`/conditions/${slug}/`}
+  class="condition-card group flex flex-col justify-between p-6 border border-white/10 bg-white/5 backdrop-blur-sm hover:border-[#14D4EE]/50 hover:bg-white/10 transition-all duration-300 section-reveal"
+  style="will-change: transform;"
+>
+  <div>
+    <div class="w-2 h-2 rounded-full bg-[#14D4EE] mb-4 group-hover:scale-150 transition-transform"></div>
+    <h3 class="font-display font-800 text-white text-lg leading-tight mb-2 group-hover:text-[#14D4EE] transition-colors">
+      {title}
+    </h3>
+    {description && <p class="text-white/60 text-sm leading-relaxed">{description}</p>}
+  </div>
+  <span class="mt-4 text-[#14D4EE] text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+    Learn More
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+    </svg>
+  </span>
+</a>

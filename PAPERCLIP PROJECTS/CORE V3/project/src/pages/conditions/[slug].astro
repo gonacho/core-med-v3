@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import ConditionLayout from '../../layouts/ConditionLayout.astro';
+import { CONDITION_HERO_IMAGE } from '../../data/site-config';
+
+export async function getStaticPaths() {
+  const conditions = await getCollection('conditions');
+  return conditions.map((condition) => ({
+    params: { slug: condition.data.slug },
+    props: { condition },
+  }));
+}
+
+const { condition } = Astro.props;
+const { Content } = await render(condition);
+const heroImage = CONDITION_HERO_IMAGE[condition.data.slug] || `/images/conditions/${condition.data.slug}.jpg`;
+---
+
+<ConditionLayout
+  title={condition.data.title}
+  slug={condition.data.slug}
+  metaDescription={condition.data.metaDescription}
+  heroHeading={condition.data.heroHeading}
+  heroSubheading={condition.data.heroSubheading}
+  heroImage={heroImage}
+  sameAs={condition.data.sameAs}
+  treatmentServices={condition.data.treatmentServices || []}
+  faqs={condition.data.faqs || []}
+  alternateName={condition.data.alternateName}
+  publishDate={condition.data.publishDate}
+  lastEdited={condition.data.lastEdited}
+>
+  <Content />
+</ConditionLayout>

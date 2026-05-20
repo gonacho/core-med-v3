@@ -1,0 +1,265 @@
+---
+import { NAV_SERVICES, NAV_CONDITIONS, NAV_PROGRAMS } from '../data/site-config';
+
+interface Props {
+  transparent?: boolean;
+}
+const { transparent = false } = Astro.props;
+---
+
+<header
+  id="site-header"
+  class:list={['w-full transition-all duration-300', transparent ? 'is-transparent' : 'scrolled']}
+  aria-label="Site navigation"
+>
+  <div class="container-lg flex items-center justify-between h-full">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-3 flex-shrink-0" aria-label="Core Medical Center Home">
+      <img
+        src="/images/brand/logo.png"
+        alt="Core Medical Center"
+        height="48"
+        width="160"
+        loading="eager"
+        class="h-12 w-auto"
+      />
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+      <!-- Services mega menu -->
+      <div class="nav-dropdown relative group">
+        <button
+          class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          Services
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-[#0A0F1E]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+          <div class="p-6 grid grid-cols-2 gap-x-8 gap-y-2">
+            {NAV_SERVICES.map((group) => (
+              <div class="mb-4">
+                <p class="eyebrow mb-2">{group.group}</p>
+                {group.services.map((svc) => (
+                  <a
+                    href={`/${group.slug}/${svc.slug}/`}
+                    class="block py-1 text-sm text-white/70 hover:text-[#14D4EE] transition-colors link-reveal"
+                  >
+                    {svc.name}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Conditions dropdown -->
+      <div class="nav-dropdown relative group">
+        <button
+          class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          Conditions
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="absolute top-full left-0 mt-2 w-64 bg-[#0A0F1E]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-4">
+          {NAV_CONDITIONS.map((c) => (
+            <a href={`/conditions/${c.slug}/`} class="block py-1.5 text-sm text-white/70 hover:text-[#14D4EE] transition-colors link-reveal">
+              {c.name}
+            </a>
+          ))}
+          <div class="border-t border-white/10 mt-3 pt-3">
+            <a href="/conditions/" class="block text-sm text-[#14D4EE] hover:text-white transition-colors font-medium">
+              View All Conditions →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Programs dropdown -->
+      <div class="nav-dropdown relative group">
+        <button
+          class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          Programs
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="absolute top-full left-0 mt-2 w-60 bg-[#0A0F1E]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-4">
+          {NAV_PROGRAMS.map((p) => (
+            <a href={`/programs/${p.slug}/`} class="block py-1.5 text-sm text-white/70 hover:text-[#14D4EE] transition-colors link-reveal">
+              {p.name}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <a href="/providers/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Providers</a>
+      <a href="/about/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+      <a href="/contact/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+    </nav>
+
+    <!-- CTA + mobile hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="/request-appointment/" class="hidden lg:inline-flex btn-primary text-sm">
+        Schedule Now
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button
+        id="mobile-menu-btn"
+        class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="ham-line block w-6 h-0.5 bg-white transition-all"></span>
+        <span class="ham-line block w-6 h-0.5 bg-white transition-all"></span>
+        <span class="ham-line block w-6 h-0.5 bg-white transition-all"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-[90] bg-[#0A0F1E] flex flex-col overflow-y-auto"
+  style="clip-path: circle(0% at 95% 5%);"
+  aria-hidden="true"
+>
+  <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+    <img
+      src="/images/brand/logo.png"
+      alt="Core Medical Center"
+      height="40"
+      width="134"
+      loading="eager"
+      class="h-10 w-auto"
+    />
+    <button id="mobile-menu-close" class="text-white/60 hover:text-white" aria-label="Close menu">
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  <nav class="flex-1 px-6 py-8 space-y-1" aria-label="Mobile navigation">
+    <div class="mobile-nav-item">
+      <p class="eyebrow mb-3">Services</p>
+      {NAV_SERVICES.map((group) => (
+        <div class="mb-4">
+          <p class="text-xs text-white/40 uppercase tracking-wider mb-1">{group.group}</p>
+          {group.services.map((svc) => (
+            <a href={`/${group.slug}/${svc.slug}/`} class="block py-1.5 text-white/70 hover:text-[#14D4EE] text-sm transition-colors">{svc.name}</a>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="border-t border-white/10 pt-4 mobile-nav-item">
+      <p class="eyebrow mb-3">Conditions</p>
+      {NAV_CONDITIONS.map((c) => (
+        <a href={`/conditions/${c.slug}/`} class="block py-1.5 text-white/70 hover:text-[#14D4EE] text-sm transition-colors">{c.name}</a>
+      ))}
+      <a href="/conditions/" class="block mt-2 text-sm text-[#14D4EE]">View All Conditions →</a>
+    </div>
+    <div class="border-t border-white/10 pt-4 mobile-nav-item">
+      <a href="/providers/" class="block py-2 text-white text-lg font-medium">Providers</a>
+      <a href="/about/" class="block py-2 text-white text-lg font-medium">About</a>
+      <a href="/contact/" class="block py-2 text-white text-lg font-medium">Contact</a>
+    </div>
+    <div class="border-t border-white/10 pt-6 mobile-nav-item">
+      <a href="/request-appointment/" class="btn-primary w-full justify-center">Schedule Now →</a>
+    </div>
+  </nav>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('astro:page-load', () => {
+    const header = document.getElementById('site-header');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (!header) return;
+
+    // Header scroll behavior
+    ScrollTrigger.create({
+      start: '80px top',
+      onToggle: (self) => {
+        header.classList.toggle('scrolled', self.isActive);
+      },
+    });
+
+    // Mobile menu — cinematic radial reveal
+    let menuOpen = false;
+
+    function openMenu() {
+      if (!mobileMenu || !mobileMenuBtn) return;
+      menuOpen = true;
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      gsap.to(mobileMenu, {
+        clipPath: 'circle(150% at 95% 5%)',
+        duration: 0.55,
+        ease: 'power4.inOut',
+        onStart: () => { mobileMenu.style.display = 'flex'; },
+      });
+      gsap.from('.mobile-nav-item', {
+        y: 30,
+        autoAlpha: 0,
+        stagger: 0.06,
+        delay: 0.4,
+        duration: 0.4,
+        ease: 'power3.out',
+      });
+    }
+
+    function closeMenu() {
+      if (!mobileMenu || !mobileMenuBtn) return;
+      menuOpen = false;
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      gsap.to(mobileMenu, {
+        clipPath: 'circle(0% at 95% 5%)',
+        duration: 0.45,
+        ease: 'power4.inOut',
+      });
+    }
+
+    mobileMenuBtn?.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+    mobileMenuClose?.addEventListener('click', closeMenu);
+
+    // Close on nav link click
+    mobileMenu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+  });
+</script>
+
+<style>
+  #site-header.is-transparent { background: transparent; }
+  #site-header.scrolled { background: rgba(10,15,30,0.95); backdrop-filter: blur(16px); }
+  .mega-menu { border-top: 2px solid #0A7E9A; }
+</style>

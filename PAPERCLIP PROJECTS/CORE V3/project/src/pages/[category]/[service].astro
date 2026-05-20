@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { SERVICE_HERO_IMAGE } from '../../data/site-config';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  const categories = await getCollection('categories');
+
+  return services.map((service) => {
+    const cat = categories.find((c) => c.data.slug === service.data.categorySlug);
+    return {
+      params: {
+        category: service.data.categorySlug,
+        service: service.data.slug,
+      },
+      props: {
+        service,
+        categoryName: cat?.data.title || service.data.categorySlug,
+      },
+    };
+  });
+}
+
+const { service, categoryName } = Astro.props;
+const { Content } = await render(service);
+const heroImage = SERVICE_HERO_IMAGE[service.data.slug] || `/images/services/${service.data.categorySlug}-hero.jpg`;
+---
+
+<ServiceLayout
+  title={service.data.title}
+  slug={service.data.slug}
+  categorySlug={service.data.categorySlug}
+  categoryName={categoryName}
+  metaTitle={service.data.metaTitle}
+  metaDescription={service.data.metaDescription}
+  heroHeading={service.data.heroHeading}
+  heroSubheading={service.data.heroSubheading}
+  medicalSpecialty={service.data.medicalSpecialty}
+  schemaType={service.data.schemaType}
+  indications={service.data.indications || []}
+  faqs={service.data.faqs || []}
+  testimonials={service.data.testimonials || []}
+  publishDate={service.data.publishDate}
+  lastEdited={service.data.lastEdited}
+  heroImage={heroImage}
+>
+  <Content />
+</ServiceLayout>

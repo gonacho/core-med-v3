@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProviderCard from '../../components/ProviderCard.astro';
+import CTA from '../../components/CTA.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import WebPageSchema from '../../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../../components/schemas/BreadcrumbSchema.astro';
+
+const allProviders = await getCollection('providers');
+const publishDate = new Date('2026-05-17');
+const lastEdited = new Date('2026-05-17');
+const breadcrumbs = [{ label: 'Providers' }];
+---
+
+<BaseLayout
+  title="Our Providers | Core Medical Center Blue Springs & Overland Park"
+  description="Meet the 11+ specialist providers at Core Medical Center — MDs, DCs, PTs, OTs, behavioral health specialists serving Blue Springs, MO and Overland Park, KS."
+>
+  <Fragment slot="head">
+    <WebPageSchema path="/providers/" title="Our Providers" description="Meet our specialist providers at Core Medical Center." publishDate={publishDate} lastEdited={lastEdited} isMedical={true} />
+    <BreadcrumbSchema items={breadcrumbs} pageId="/providers/" />
+  </Fragment>
+
+  <div class="section-dark py-24">
+    <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="container-lg">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1 class="section-h2 text-white mt-4">Meet Your Care Team</h1>
+      <p class="text-white/70 mt-4 max-w-[600px]">
+        Board-certified physicians, chiropractors, physical therapists, occupational therapists, and behavioral health specialists — coordinating your care together.
+      </p>
+    </div>
+  </div>
+
+  <section class="section-dark py-16">
+    <div class="container-lg">
+      <div class="card-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        {allProviders.map((p) => (
+          <ProviderCard
+            name={p.data.fullName}
+            credentials={p.data.credentials}
+            specialty={p.data.specialty}
+            slug={p.data.slug}
+            image={p.data.image}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

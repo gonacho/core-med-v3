@@ -1,0 +1,162 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageTransition from '../components/PageTransition.astro';
+import GrainOverlay from '../components/GrainOverlay.astro';
+import WebSiteSchema from '../components/schemas/WebSiteSchema.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonicalURL?: string;
+  noindex?: boolean;
+  transparentHeader?: boolean;
+  includeSiteSchema?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  canonicalURL,
+  noindex,
+  transparentHeader = false,
+  includeSiteSchema = false,
+} = Astro.props;
+
+// Strip any existing brand suffix variants before normalizing
+const titleBase = title
+  .replace(/ \| Core Medical Center$/, '')
+  .replace(/ \| Core Medical$/, '');
+const fullTitle = titleBase.includes('Core Medical Center')
+  ? titleBase  // Homepage-style: brand is in the title itself
+  : `${titleBase} | Core Medical Center`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={fullTitle}
+      description={description}
+      image={image}
+      canonicalURL={canonicalURL}
+      noindex={noindex}
+    />
+    {includeSiteSchema && <WebSiteSchema />}
+    <slot name="head" />
+    <!-- Google Analytics 4 — set PUBLIC_GA4_ID in CF Pages env vars to activate -->
+    {import.meta.env.PUBLIC_GA4_ID && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA4_ID}`}></script>
+        <script define:vars={{ ga4Id: import.meta.env.PUBLIC_GA4_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+        </script>
+      </>
+    )}
+    <!-- noscript fallback: hero content must be visible when JS is disabled -->
+    <noscript>
+      <style>
+        .hero-word, .hero-eyebrow, .hero-subheading, .hero-ctas, .hero-stats-bar, .hero-content, [data-animate] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="bg-[#0A0F1E] text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#14D4EE] focus:text-black focus:font-bold focus:rounded"
+    >
+      Skip to main content
+    </a>
+    <GrainOverlay />
+    <PageTransition />
+    <Header transparent={transparentHeader} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Scroll reveal driver -->
+    <script>
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      gsap.registerPlugin(ScrollTrigger);
+
+      document.addEventListener('astro:page-load', () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        // Section reveals
+        gsap.utils.toArray<HTMLElement>('.section-reveal').forEach((el) => {
+          gsap.from(el, {
+            opacity: 0,
+            y: 30,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
+          });
+        });
+
+        // Card grid stagger
+        gsap.utils.toArray<HTMLElement>('.card-grid').forEach((grid) => {
+          gsap.from(grid.querySelectorAll('.card'), {
+            opacity: 0,
+            y: 20,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: grid,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
+          });
+        });
+
+        // Section heading reveals — slide from left per DESIGN-SPEC
+        gsap.utils.toArray<HTMLElement>('.section-heading').forEach((h) => {
+          gsap.from(h, {
+            opacity: 0,
+            x: -30,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: h,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
+          });
+        });
+
+        // Provider headshots scale-up from 0.95 per DESIGN-SPEC
+        gsap.utils.toArray<HTMLElement>('.card-grid .provider-card').forEach((card) => {
+          gsap.from(card, {
+            scale: 0.95,
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+            },
+          });
+        });
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        ScrollTrigger.getAll().forEach((t) => t.kill());
+      });
+    </script>
+  </body>
+</html>

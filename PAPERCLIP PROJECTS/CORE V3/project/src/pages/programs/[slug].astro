@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import WebPageSchema from '../../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../../components/schemas/BreadcrumbSchema.astro';
+import FAQPageSchema from '../../components/schemas/FAQPageSchema.astro';
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs');
+  return programs.map((program) => ({
+    params: { slug: program.data.slug },
+    props: { program },
+  }));
+}
+
+const { program } = Astro.props;
+const { Content } = await render(program);
+const faqs = program.data.faqs || [];
+const pagePath = `/programs/${program.data.slug}/`;
+const breadcrumbs = [{ label: 'Programs', href: '/programs/' }, { label: program.data.title }];
+---
+
+<BaseLayout
+  title={`${program.data.title} | Core Medical Center`}
+  description={program.data.metaDescription}
+>
+  <Fragment slot="head">
+    <WebPageSchema path={pagePath} title={program.data.title} description={program.data.metaDescription} publishDate={program.data.publishDate} lastEdited={program.data.lastEdited} isMedical={true} />
+    <BreadcrumbSchema items={breadcrumbs} pageId={pagePath} />
+    {faqs.length > 0 && <FAQPageSchema faqs={faqs} />}
+  </Fragment>
+
+  <div class="section-dark py-24 relative overflow-hidden">
+    <div class="absolute inset-0 z-0 bg-gradient-to-r from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="container-lg relative z-[1]">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1 class="section-h2 text-white mt-4">{program.data.heroHeading || program.data.title}</h1>
+      {program.data.heroSubheading && <p class="text-white/70 text-lg mt-4 max-w-[600px]">{program.data.heroSubheading}</p>}
+      <a href="/request-appointment/" class="btn-primary mt-8 inline-flex">Schedule →</a>
+    </div>
+  </div>
+
+  <div class="section-light py-16">
+    <div class="container-lg max-w-[900px]">
+      <div class="prose max-w-none prose-headings:font-display prose-headings:font-800">
+        <Content />
+      </div>
+    </div>
+  </div>
+
+  {faqs.length > 0 && <FAQ faqs={faqs} />}
+  <CTA />
+</BaseLayout>

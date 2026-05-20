@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConditionCard from '../../components/ConditionCard.astro';
+import CTA from '../../components/CTA.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import WebPageSchema from '../../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../../components/schemas/BreadcrumbSchema.astro';
+
+const allConditions = await getCollection('conditions');
+const publishDate = new Date('2026-05-14');
+const lastEdited = new Date('2026-05-19');
+const breadcrumbs = [{ label: 'Conditions' }];
+---
+
+<BaseLayout
+  title="Conditions We Treat | Core Medical Center Blue Springs"
+  description="Core Medical Center treats neck pain, back pain, sciatica, headaches, concussions, neuropathy, chronic pain, and more in Blue Springs, MO and Overland Park, KS."
+>
+  <Fragment slot="head">
+    <WebPageSchema path="/conditions/" title="Conditions We Treat" description="Core Medical Center treats neck pain, back pain, sciatica, headaches, concussions, neuropathy, chronic pain, and more." publishDate={publishDate} lastEdited={lastEdited} isMedical={true} />
+    <BreadcrumbSchema items={breadcrumbs} pageId="/conditions/" />
+  </Fragment>
+
+  <!-- Hero -->
+  <div class="section-dark py-24 relative overflow-hidden">
+    <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="container-lg relative z-[1]">
+      <Breadcrumb items={breadcrumbs} dark />
+      <h1 class="section-h2 text-white mt-4">Conditions We Treat</h1>
+      <p class="text-white/70 mt-4 max-w-[600px]">
+        Our integrated team treats musculoskeletal pain, neurological conditions, injuries, and chronic health concerns — all under one roof.
+      </p>
+    </div>
+  </div>
+
+  <!-- Conditions grid -->
+  <section class="section-dark py-16">
+    <div class="container-lg">
+      <div class="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {allConditions.map((c) => (
+          <ConditionCard title={c.data.title} slug={c.data.slug} description={c.data.metaDescription} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

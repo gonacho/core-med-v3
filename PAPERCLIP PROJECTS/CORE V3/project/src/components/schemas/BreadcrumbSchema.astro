@@ -1,0 +1,33 @@
+---
+// Block D — BreadcrumbList
+import { SITE_URL } from '../../data/site-config';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  pageId: string;
+}
+
+const { items, pageId } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  '@id': `${SITE_URL}${pageId}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    ...items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 2,
+      name: item.label,
+      ...(item.href && { item: `${SITE_URL}${item.href}` }),
+    })),
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

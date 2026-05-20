@@ -1,0 +1,11 @@
+{
+  // Cloudflare Pages build config — COR-40 Core Medical Center
+  "name": "core-medical-center",
+  "pages_build_output_dir": "./dist",
+  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_date": "2024-09-23",
+  "vars": {
+    "RESEND_API_KEY": "PLACEHOLDER_SET_IN_CLOUDFLARE_DASHBOARD",
+    "OPENAI_API_KEY": "PLACEHOLDER_SET_IN_CLOUDFLARE_DASHBOARD"
+  }
+}

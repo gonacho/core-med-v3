@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const services = await getCollection('services');
+const conditions = await getCollection('conditions');
+const providers = await getCollection('providers');
+const programs = await getCollection('programs');
+---
+<BaseLayout title="Sitemap | Core Medical Center" description="Site map for Core Medical Center — all pages." noindex={true}>
+  <div class="section-light py-20">
+    <div class="container-lg">
+      <h1 class="section-h2 text-[#0A0F1E] mb-12">Sitemap</h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div>
+          <h2 class="font-display font-800 text-lg mb-4">Services</h2>
+          <ul class="space-y-1">
+            {services.map((s) => (
+              <li><a href={`/${s.data.categorySlug}/${s.data.slug}/`} class="text-[#0A7E9A] text-sm hover:text-[#14D4EE] transition-colors">{s.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-display font-800 text-lg mb-4">Conditions</h2>
+          <ul class="space-y-1">
+            {conditions.map((c) => (
+              <li><a href={`/conditions/${c.data.slug}/`} class="text-[#0A7E9A] text-sm hover:text-[#14D4EE] transition-colors">{c.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-display font-800 text-lg mb-4">Providers</h2>
+          <ul class="space-y-1">
+            {providers.map((p) => (
+              <li><a href={`/providers/${p.data.slug}/`} class="text-[#0A7E9A] text-sm hover:text-[#14D4EE] transition-colors">{p.data.fullName}</a></li>
+            ))}
+          </ul>
+          <h2 class="font-display font-800 text-lg mt-6 mb-4">Programs</h2>
+          <ul class="space-y-1">
+            {programs.map((p) => (
+              <li><a href={`/programs/${p.data.slug}/`} class="text-[#0A7E9A] text-sm hover:text-[#14D4EE] transition-colors">{p.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTA from '../components/CTA.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import WebPageSchema from '../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../components/schemas/BreadcrumbSchema.astro';
+import { getCollection } from 'astro:content';
+import { LOCATIONS, MEDICAL_SPECIALTIES } from '../data/site-config';
+
+const publishDate = new Date('2026-05-14');
+const lastEdited = new Date('2026-05-19');
+const breadcrumbs = [{ label: 'About' }];
+
+const allProviders = await getCollection('providers');
+
+const whyUs = [
+  { icon: '🏥', title: '20+ Years in Kansas City', desc: 'Core Medical Center has been serving the KC metro since the early 2000s — building deep community roots and long-term patient relationships.' },
+  { icon: '🔬', title: 'Multi-Specialty Under One Roof', desc: 'MDs, DCs, PTs, OTs, behavioral health, and functional medicine specialists coordinate directly — no fragmented referrals.' },
+  { icon: '⚡', title: 'Same-Day Access', desc: 'Acute injuries and urgent cases are seen quickly. Our scheduling team finds you the earliest appointment possible.' },
+  { icon: '🏛️', title: 'OWCP Authorized Provider', desc: "Federal workers' compensation (OWCP) patients are handled with the documentation precision DOL/OWCP requires." },
+  { icon: '📋', title: 'Insurance & Lien Cases', desc: "We accept Medicare, Medicaid, workers' comp, auto accident liens, personal injury cases, and most commercial plans." },
+  { icon: '📍', title: 'Blue Springs & Overland Park', desc: 'Two convenient locations serving the entire Kansas City metropolitan area — Missouri and Kansas sides.' },
+];
+---
+
+<BaseLayout
+  title="About Core Medical Center | Blue Springs, MO & Overland Park, KS"
+  description="Learn about Core Medical Center's integrated multi-specialty approach to physical medicine, rehabilitation, chiropractic, physical therapy, and behavioral health in Kansas City."
+>
+  <Fragment slot="head">
+    <WebPageSchema path="/about/" title="About Core Medical Center" description="Learn about Core Medical Center's integrated approach to physical medicine, rehabilitation, chiropractic care, physical therapy, and behavioral health in Blue Springs, MO and Overland Park, KS." publishDate={publishDate} lastEdited={lastEdited} isMedical={false} />
+    <BreadcrumbSchema items={breadcrumbs} pageId="/about/" />
+  </Fragment>
+
+  <!-- ─── HERO — dark cinematic ─── -->
+  <section class="relative section-dark overflow-hidden" style="min-height: 440px;">
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-0 right-0 w-[600px] h-[600px]"
+           style="background: radial-gradient(circle, rgba(10,126,154,0.15) 0%, transparent 65%);"></div>
+      <div class="absolute bottom-0 left-1/4 w-[400px] h-[400px]"
+           style="background: radial-gradient(circle, rgba(20,212,238,0.06) 0%, transparent 70%);"></div>
+    </div>
+    <div class="container-lg relative z-[1] py-28 md:py-36">
+      <div class="about-hero-inner" style="opacity: 0; transform: translateY(24px);">
+        <Breadcrumb items={breadcrumbs} dark />
+        <div class="mt-8 max-w-[700px]">
+          <p class="eyebrow mb-5">Our Story</p>
+          <h1 class="font-display font-900 text-white leading-none uppercase mb-6"
+              style="font-size: clamp(40px, 6vw, 84px); letter-spacing: 0.04em;">
+            About Core Medical Center
+          </h1>
+          <p class="text-white/70 text-xl leading-relaxed max-w-[580px]">
+            An integrated multi-specialty clinic serving Blue Springs, MO and Overland Park, KS with a coordinated, team-based approach to complex conditions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MISSION — light section ─── -->
+  <section class="section-light py-24">
+    <div class="container-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="section-reveal">
+          <p class="eyebrow text-[#0A7E9A] mb-4">Our Mission</p>
+          <h2 class="section-h2 text-[#0A0F1E] mb-6 section-heading">Comprehensive Care, Coordinated by a Team</h2>
+          <div class="prose prose-lg max-w-none prose-p:text-neutral-700 prose-p:leading-relaxed">
+            <p>Core Medical Center is a comprehensive multi-specialty medical practice serving patients throughout the Kansas City metropolitan area. Founded by Dr. Paul Doskey, MD, a board-certified physiatrist, our clinic brings together physicians, chiropractors, physical therapists, occupational therapists, and behavioral health specialists under one roof.</p>
+            <p>Our integrated approach means your care team communicates directly — coordinating diagnoses, treatment plans, and follow-up to ensure nothing falls through the cracks. From acute injury to chronic pain management, we treat the whole patient, not just the symptom.</p>
+            <p>We are proud to be an authorized provider for federal workers compensation (OWCP) cases, serving USPS, TSA, and other federal agency employees in need of quality medical and rehabilitation care.</p>
+          </div>
+        </div>
+        <!-- Medical specialties badge grid -->
+        <div class="section-reveal">
+          <p class="eyebrow text-[#0A7E9A] mb-6">Medical Specialties</p>
+          <div class="grid grid-cols-1 gap-3">
+            {MEDICAL_SPECIALTIES.map((specialty) => (
+              <div class="flex items-center gap-4 p-4 border border-neutral-200 bg-white hover:border-[#0A7E9A]/40 hover:shadow-brand transition-all">
+                <div class="w-10 h-10 bg-gradient-to-br from-[#0A7E9A] to-[#14D4EE] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <span class="font-display font-800 text-[#0A0F1E] text-lg">{specialty.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider variant="wave" fromDark={false} />
+
+  <!-- ─── WHY US — dark bg, 6-card grid ─── -->
+  <section class="section-dark py-24">
+    <div class="container-lg">
+      <div class="text-center mb-16 section-reveal">
+        <p class="eyebrow mb-4">Why Patients Choose Us</p>
+        <h2 class="section-h2 text-white section-heading">What Sets Core Medical Apart</h2>
+      </div>
+      <div class="card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {whyUs.map((item) => (
+          <div class="card glass-card p-7 section-reveal">
+            <span class="text-3xl mb-5 block">{item.icon}</span>
+            <h3 class="font-display font-800 text-white text-xl mb-3">{item.title}</h3>
+            <p class="text-white/60 text-sm leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider variant="wave" fromDark={true} />
+
+  <!-- ─── PROVIDERS — light section ─── -->
+  <section class="section-light py-24" id="providers">
+    <div class="container-lg">
+      <div class="text-center mb-14 section-reveal">
+        <p class="eyebrow text-[#0A7E9A] mb-4">Our Team</p>
+        <h2 class="section-h2 text-[#0A0F1E] section-heading">Meet the Care Team</h2>
+        <p class="text-neutral-600 mt-4 max-w-[520px] mx-auto">
+          Board-certified physicians, chiropractors, physical therapists, and behavioral health specialists — all coordinating your care together.
+        </p>
+      </div>
+      <div class="card-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        {allProviders.map((p) => (
+          <a
+            href={`/providers/${p.data.slug}/`}
+            class="card provider-card group text-center p-4 border border-neutral-200 bg-white hover:border-[#0A7E9A]/40 hover:shadow-brand transition-all"
+          >
+            <div class="w-20 h-24 mx-auto mb-3 overflow-hidden">
+              <img
+                src={p.data.image || `/images/providers/${p.data.slug}.jpg`}
+                alt={p.data.fullName}
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
+                loading="lazy"
+                width="80"
+                height="96"
+              />
+            </div>
+            <p class="font-display font-800 text-[#0A0F1E] text-sm leading-tight">{p.data.fullName}</p>
+            {p.data.credentials && (
+              <p class="text-[#0A7E9A] text-xs mt-0.5">{p.data.credentials}</p>
+            )}
+            <p class="text-neutral-500 text-xs mt-1 line-clamp-1">{p.data.specialty}</p>
+          </a>
+        ))}
+      </div>
+      <div class="text-center mt-12">
+        <a href="/providers/" class="btn-primary inline-flex">Meet All Providers →</a>
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider variant="wave" fromDark={false} />
+
+  <!-- ─── LOCATIONS — dark bg ─── -->
+  <section class="section-dark py-20">
+    <div class="container-lg">
+      <div class="text-center mb-12 section-reveal">
+        <p class="eyebrow mb-4">Two Locations to Serve You</p>
+        <h2 class="section-h2 text-white section-heading">Find Us in Kansas City</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="glass-card p-8 section-reveal">
+          <p class="eyebrow mb-3">Primary Location</p>
+          <h3 class="font-display font-800 text-white text-2xl mb-5">Blue Springs, MO</h3>
+          <div class="space-y-2 text-white/70 mb-6">
+            <p>{LOCATIONS.blueSpringsMo.address.street}</p>
+            <p>{LOCATIONS.blueSpringsMo.address.city}, {LOCATIONS.blueSpringsMo.address.state} {LOCATIONS.blueSpringsMo.address.zip}</p>
+          </div>
+          <a href={`tel:${LOCATIONS.blueSpringsMo.phone}`} class="text-[#14D4EE] text-xl font-bold block hover:text-white transition-colors mb-6">
+            {LOCATIONS.blueSpringsMo.phoneDisplay}
+          </a>
+          <div class="flex flex-wrap gap-3">
+            <a href="/locations/blue-springs-mo/" class="btn-primary text-sm px-6 py-3">Get Directions →</a>
+            <a href="/request-appointment/" class="btn-secondary text-sm px-6 py-3">Schedule</a>
+          </div>
+        </div>
+        <div class="glass-card p-8 section-reveal">
+          <p class="eyebrow mb-3">Overland Park Location</p>
+          <h3 class="font-display font-800 text-white text-2xl mb-5">Overland Park, KS</h3>
+          <div class="space-y-2 text-white/70 mb-6">
+            <p>{LOCATIONS.overlandParkKs.address.street}</p>
+            <p>{LOCATIONS.overlandParkKs.address.city}, {LOCATIONS.overlandParkKs.address.state} {LOCATIONS.overlandParkKs.address.zip}</p>
+          </div>
+          <a href={`tel:${LOCATIONS.overlandParkKs.phone}`} class="text-[#14D4EE] text-xl font-bold block hover:text-white transition-colors mb-6">
+            {LOCATIONS.overlandParkKs.phoneDisplay}
+          </a>
+          <div class="flex flex-wrap gap-3">
+            <a href="/locations/overland-park-ks/" class="btn-primary text-sm px-6 py-3">Get Directions →</a>
+            <a href="/request-appointment/" class="btn-secondary text-sm px-6 py-3">Schedule</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <CTA heading="Ready to Experience Coordinated Care?" />
+</BaseLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('astro:page-load', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll<HTMLElement>('.about-hero-inner').forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      return;
+    }
+
+    gsap.to('.about-hero-inner', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      delay: 0.2,
+    });
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+  });
+</script>

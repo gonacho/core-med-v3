@@ -1,0 +1,236 @@
+---
+// CategoryLayout.astro — Full visual cascade per DESIGN-SPEC Concept 3
+// Phase 5: full-bleed hero + pinned heading + image-backed service cards + CTA
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import WebPageSchema from '../components/schemas/WebPageSchema.astro';
+import BreadcrumbSchema from '../components/schemas/BreadcrumbSchema.astro';
+import FAQPageSchema from '../components/schemas/FAQPageSchema.astro';
+
+interface ServiceEntry {
+  title: string;
+  slug: string;
+  categorySlug: string;
+  description?: string;
+  image?: string;
+}
+
+interface Props {
+  title: string;
+  slug: string;
+  metaTitle?: string;
+  metaDescription: string;
+  heroHeading?: string;
+  heroSubheading?: string;
+  heroImage?: string;
+  faqs?: Array<{ q: string; a: string }>;
+  services: ServiceEntry[];
+  publishDate: Date;
+  lastEdited: Date;
+}
+
+const {
+  title,
+  slug,
+  metaTitle,
+  metaDescription,
+  heroHeading,
+  heroSubheading,
+  heroImage,
+  faqs = [],
+  services = [],
+  publishDate,
+  lastEdited,
+} = Astro.props;
+
+const pageTitle = metaTitle || title;
+const pagePath = `/${slug}/`;
+const breadcrumbs = [{ label: title }];
+---
+
+<BaseLayout title={pageTitle} description={metaDescription}>
+  <Fragment slot="head">
+    <WebPageSchema
+      path={pagePath}
+      title={pageTitle}
+      description={metaDescription}
+      publishDate={publishDate}
+      lastEdited={lastEdited}
+      isMedical={true}
+    />
+    <BreadcrumbSchema items={breadcrumbs} pageId={pagePath} />
+    {faqs.length > 0 && <FAQPageSchema faqs={faqs} />}
+  </Fragment>
+
+  <!-- ─── HERO — Full-bleed image with GSAP entrance ─── -->
+  <section class="category-hero relative overflow-hidden" style="min-height: 500px;">
+    <div class="absolute inset-0 z-0">
+      {heroImage ? (
+        <img
+          src={heroImage}
+          alt=""
+          class="w-full h-full object-cover"
+          style="opacity: 0.35;"
+          loading="eager"
+          fetchpriority="high"
+          aria-hidden="true"
+        />
+      ) : (
+        <div class="w-full h-full" style="background: linear-gradient(135deg, #0A0F1E 0%, #111827 50%, #0A0F1E 100%);" aria-hidden="true"></div>
+      )}
+      <!-- Gradient overlay -->
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(to bottom, rgba(10,15,30,0.3) 0%, rgba(10,15,30,0.5) 40%, #0A0F1E 100%);"
+        aria-hidden="true"
+      ></div>
+      <!-- Electric ambient top-right -->
+      <div
+        class="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"
+        style="background: radial-gradient(circle, rgba(20,212,238,0.08) 0%, transparent 65%);"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <div class="container-lg relative z-[1] py-28 md:py-36">
+      <div class="category-hero-inner" style="opacity: 0; transform: translateY(24px);">
+        <Breadcrumb items={breadcrumbs} dark />
+        <div class="mt-8 max-w-[800px]">
+          <p class="eyebrow mb-5">Core Medical Center</p>
+          <h1 class="font-display font-900 text-white leading-none uppercase mb-6"
+              style="font-size: clamp(40px, 6vw, 84px); letter-spacing: 0.04em;">
+            {heroHeading || title}
+          </h1>
+          {heroSubheading && (
+            <p class="text-white/70 text-xl leading-relaxed max-w-[600px]">{heroSubheading}</p>
+          )}
+        </div>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="/request-appointment/" class="btn-primary btn-magnetic btn-glow">
+            Schedule Appointment
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </a>
+          <a href="/contact/" class="btn-secondary">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CATEGORY CONTENT (markdown) — light section ─── -->
+  {Astro.slots.has('default') && (
+    <section class="section-light py-20">
+      <div class="container-lg max-w-[860px]">
+        <div class="prose prose-lg max-w-none
+          prose-headings:font-display prose-headings:font-800 prose-headings:uppercase prose-headings:tracking-wide
+          prose-h2:text-[#0A0F1E] prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4
+          prose-h3:text-[#0A7E9A] prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+          prose-p:text-neutral-700 prose-p:leading-relaxed
+          prose-a:text-[#0A7E9A] prose-a:no-underline hover:prose-a:text-[#14D4EE]
+          prose-ul:text-neutral-700 prose-li:marker:text-[#0A7E9A]
+          section-reveal">
+          <slot />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ─── SERVICES GRID — dark bg, image-backed cards ─── -->
+  {services.length > 0 && (
+    <>
+      {Astro.slots.has('default') && <SectionDivider variant="wave" fromDark={false} />}
+      <section class="section-dark py-20">
+        <div class="container-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 section-reveal">
+            <div>
+              <p class="eyebrow mb-3">Our Services</p>
+              <h2 class="section-h2 text-white section-heading">{title} Services</h2>
+            </div>
+            <a href="/request-appointment/" class="btn-primary text-sm flex-shrink-0">
+              Schedule Now →
+            </a>
+          </div>
+          <div class="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((svc) => (
+              <ServiceCard
+                title={svc.title}
+                href={`/${svc.categorySlug}/${svc.slug}/`}
+                description={svc.description}
+                image={svc.image}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  <!-- ─── FAQ ─── -->
+  {faqs.length > 0 && (
+    <>
+      <SectionDivider variant="wave" fromDark={services.length > 0} />
+      <FAQ faqs={faqs} dark={services.length === 0} />
+    </>
+  )}
+
+  <!-- ─── CTA ─── -->
+  <CTA />
+</BaseLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('astro:page-load', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll<HTMLElement>('.category-hero-inner').forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      return;
+    }
+
+    // Hero entrance
+    gsap.to('.category-hero-inner', {
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
+      ease: 'power4.out',
+      delay: 0.15,
+    });
+
+    // Magnetic + glow
+    document.querySelectorAll<HTMLElement>('.btn-magnetic').forEach((btn) => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3' });
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        if (Math.hypot(dx, dy) < 80) { xTo(dx * 0.35); yTo(dy * 0.35); }
+      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+    });
+
+    document.querySelectorAll<HTMLElement>('.btn-glow').forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        gsap.to(btn, { boxShadow: '0 0 30px rgba(20, 212, 238, 0.5)', duration: 0.3 });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { boxShadow: 'none', duration: 0.3 });
+      });
+    });
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+  });
+</script>

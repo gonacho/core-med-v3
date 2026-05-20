@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTA from '../components/CTA.astro';
+const pageTitle = "Personal Injury Medical Care | Core Medical Center";
+const pageDesc = "Expert medical care for personal injury cases in Blue Springs MO and Overland Park KS.";
+---
+<BaseLayout title={pageTitle} description={pageDesc}>
+  <div class="section-dark py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0A0F1E] to-[#111827]" aria-hidden="true"></div>
+    <div class="container-lg relative z-[1]">
+      <h1 class="section-h2 text-white">Personal Injury Medical Care</h1>
+      <p class="text-white/70 mt-4 max-w-[600px]">Expert medical care for personal injury cases in Blue Springs MO and Overland Park KS.</p>
+      <a href="/request-appointment/" class="btn-primary mt-8 inline-flex">Schedule Appointment &#x2192;</a>
+    </div>
+  </div>
+  <div class="section-light py-16">
+    <div class="container-lg max-w-[900px]">
+      <p class="text-neutral-600">Stub content - SEO Writer (COR-46) delivers final content.</p>
+    </div>
+  </div>
+  <CTA />
+</BaseLayout>
