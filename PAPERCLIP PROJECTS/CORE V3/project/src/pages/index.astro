@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import ConditionCard from '../components/ConditionCard.astro';
 import ProviderCard from '../components/ProviderCard.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import CTA from '../components/CTA.astro';
@@ -14,7 +12,7 @@ import FAQPageSchema from '../components/schemas/FAQPageSchema.astro';
 import { getCollection } from 'astro:content';
 import { NAV_SERVICES, NAV_CONDITIONS, LOCATIONS } from '../data/site-config';
 
-// Fetch all services for flat-linking (CRITICAL SEO requirement)
+// Fetch all collections for flat-linking (CRITICAL SEO requirement)
 const allServices = await getCollection('services');
 const allProviders = await getCollection('providers');
 const allConditions = await getCollection('conditions');
@@ -45,8 +43,17 @@ const homepageFaqs = [
 ];
 
 const publishDate = new Date('2026-05-19');
-const lastEdited = new Date('2026-05-19');
+const lastEdited = new Date('2026-05-21');
 const bs = LOCATIONS.blueSpringsMo;
+
+const whyUsItems = [
+  { num: '01', title: '11+ Specialist Providers', desc: 'MDs, DCs, PTs, OTs, behavioral health specialists — all under one roof.' },
+  { num: '02', title: 'Same-Day Appointments', desc: 'Acute injuries and urgent needs seen quickly. No long waits for quality care.' },
+  { num: '03', title: 'OWCP / Federal Workers Comp', desc: 'Authorized federal workers comp provider for USPS, TSA, and all federal agencies.' },
+  { num: '04', title: 'Accepts Most Insurance', desc: 'Medicare, Medicaid, workers comp, auto accident, personal injury, and commercial plans.' },
+  { num: '05', title: 'Two Convenient Locations', desc: 'Blue Springs, MO and Overland Park, KS — serving the entire KC metro.' },
+  { num: '06', title: 'Advanced Diagnostics', desc: 'In-house EMG/NCS, qEEG, and diagnostic testing for faster, accurate diagnoses.' },
+];
 ---
 
 <BaseLayout
@@ -69,41 +76,51 @@ const bs = LOCATIONS.blueSpringsMo;
     <FAQPageSchema faqs={homepageFaqs} />
   </Fragment>
 
-  <!-- Hero — Full-bleed video, DESIGN-SPEC Concept 3 -->
+  <!-- Hero — Full-bleed video -->
   <Hero
     heading="Physical Medicine & Rehabilitation in Blue Springs, MO & Overland Park, KS"
     subheading="Integrated care from 11+ specialists — chiropractic, physical therapy, pain management, OWCP/federal workers comp, behavioral health, and more."
     eyebrow="Core Medical Center"
-    primaryCta={{ label: 'Schedule Your Appointment', href: '/request-appointment/' }}
+    primaryCta={{ label: 'Schedule Appointment', href: '/request-appointment/' }}
     secondaryCta={{ label: 'Our Services', href: '/chiropractic/' }}
     showStats={true}
   />
 
-  <!-- ─── SERVICES SECTION — Server-rendered, ALL 47 service pages linked ─── -->
-  <!-- Homepage MUST flat-link ALL services per Core 30 architecture. No JS gates. -->
-  <section class="section-dark py-20" id="services">
+  <!-- ─── SECTION 1: SERVICES — Light, editorial ─── -->
+  <section class="section-light py-24" id="services">
     <div class="container-lg">
+      <div class="text-center mb-16 section-reveal">
+        <p class="eyebrow mb-3">Everything Under One Roof</p>
+        <h2 class="section-h2">Our Medical Services</h2>
+        <p class="mt-4 max-w-xl mx-auto" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">
+          Comprehensive care across all specialties — no referrals, no fragmented treatment.
+        </p>
+      </div>
       {servicesByCategory.map((group) => (
-        <div class="mb-16 section-reveal">
+        <div class="mb-14 section-reveal">
           <div class="flex items-center gap-4 mb-6">
-            <div class="h-px flex-1 bg-white/10"></div>
+            <div class="h-px flex-1" style="background: #C5D5E4;"></div>
             <p class="eyebrow">{group.group}</p>
-            <div class="h-px flex-1 bg-white/10"></div>
+            <div class="h-px flex-1" style="background: #C5D5E4;"></div>
           </div>
+          <h3 class="font-display text-xl mb-4" style="color: #004A98; font-weight: 400;">
+            <a href={`/${group.slug}/`} class="hover:underline">{group.group}</a>
+          </h3>
           <div class="card-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {group.services.map((svc) => (
               <a
                 href={`/${group.slug}/${svc.slug}/`}
-                class="card group flex items-center gap-2 px-4 py-3 border border-white/10 hover:border-[#14D4EE]/60 hover:bg-white/5 transition-all text-sm text-white/70 hover:text-[#14D4EE]"
+                class="group flex items-center gap-2 px-4 py-3 transition-all text-sm rounded-2xl"
+                style="background: #FFFFFF; border: 1px solid #C5D5E4; box-shadow: 0 2px 20px rgba(0,74,152,0.06); color: #414A4C;"
               >
-                <span class="w-1.5 h-1.5 rounded-full bg-[#0A7E9A] group-hover:bg-[#14D4EE] flex-shrink-0 transition-colors"></span>
-                {svc.name}
+                <span class="transition-colors flex-shrink-0" style="color: #004A98;">→</span>
+                <span class="group-hover:text-[#004A98] transition-colors">{svc.name}</span>
               </a>
             ))}
           </div>
           <div class="mt-4">
-            <a href={`/${group.slug}/`} class="text-sm text-[#14D4EE] hover:text-white transition-colors font-medium">
-              View All {group.group.charAt(0) + group.group.slice(1).toLowerCase()} Services →
+            <a href={`/${group.slug}/`} class="text-sm font-medium transition-colors hover:underline" style="color: #DB504A; font-family: 'DM Sans', sans-serif;">
+              View All {group.group} Services →
             </a>
           </div>
         </div>
@@ -111,32 +128,28 @@ const bs = LOCATIONS.blueSpringsMo;
     </div>
   </section>
 
-  <!-- ─── OWCP / FEDERAL WORKERS COMP FEATURED BLOCK ─── -->
-  <!-- P0 Revenue cluster — glass-morphism on dark, links to all 9 OWCP sub-pages -->
-  <section class="section-dark py-20 relative overflow-hidden" id="owcp">
-    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-      <div class="absolute top-1/2 -translate-y-1/2 right-0 w-[500px] h-[500px] bg-[#0A7E9A]/15 rounded-full blur-[120px]"></div>
-    </div>
+  <!-- ─── SECTION 2: OWCP — DARK SECTION #1 ─── -->
+  <section class="section-dark py-24 relative overflow-hidden" id="owcp">
     <div class="container-lg relative z-[1]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <!-- Text side -->
         <div class="section-reveal">
           <p class="eyebrow mb-4">Priority Federal Program</p>
-          <h2 class="section-h2 text-white mb-6">OWCP &amp; Federal Workers' Compensation</h2>
-          <p class="text-white/70 text-lg leading-relaxed mb-6">
+          <h2 class="font-display mb-6 text-white" style="font-size: clamp(28px, 4vw, 48px); font-weight: 400;">
+            OWCP &amp; Federal Workers' Compensation
+          </h2>
+          <p class="text-lg leading-relaxed mb-8" style="color: rgba(255,255,255,0.70); font-family: 'DM Sans', sans-serif;">
             Core Medical Center is an authorized federal workers' compensation provider serving USPS, TSA, and all federal agency employees across the Kansas City metro. Our team understands OWCP documentation requirements, CA-1/CA-2 claims, and the treatment protocols that satisfy DOL/OWCP standards.
           </p>
-          <div class="flex flex-wrap gap-4">
-            <a href="/occupational-medicine/owcp-doctor-kansas-city/" class="btn-primary btn-magnetic btn-glow">
-              Find an OWCP Doctor →
-            </a>
-            <a href="/occupational-medicine/owcp-dol/" class="btn-secondary">
-              Learn More
-            </a>
-          </div>
+          <a href="/occupational-medicine/owcp-doctor-kansas-city/" class="btn-cta btn-magnetic">
+            Find an OWCP Doctor →
+          </a>
         </div>
-        <!-- OWCP link grid — glass card -->
-        <div class="glass-card p-8 section-reveal owcp-slide-right">
+        <!-- OWCP link card -->
+        <div
+          class="p-8 section-reveal owcp-slide-right rounded-2xl"
+          style="background: rgba(255,255,255,0.05); border: 1px solid rgba(0,74,152,0.25);"
+        >
           <p class="eyebrow mb-5">OWCP Services &amp; Resources</p>
           <ul class="space-y-2">
             {[
@@ -153,9 +166,10 @@ const bs = LOCATIONS.blueSpringsMo;
               <li>
                 <a
                   href={link.href}
-                  class="flex items-center gap-2 py-1.5 text-white/70 hover:text-[#14D4EE] text-sm transition-colors group"
+                  class="flex items-center gap-2 py-1.5 text-sm transition-colors group hover:text-white"
+                  style="color: rgba(255,255,255,0.70); font-family: 'DM Sans', sans-serif;"
                 >
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#0A7E9A] group-hover:bg-[#14D4EE] flex-shrink-0 transition-colors"></span>
+                  <span class="flex-shrink-0 transition-colors" style="color: #C5D5E4;">→</span>
                   {link.label}
                 </a>
               </li>
@@ -168,46 +182,42 @@ const bs = LOCATIONS.blueSpringsMo;
 
   <SectionDivider variant="wave" fromDark={true} />
 
-  <!-- ─── WHY CORE MEDICAL CENTER ─── -->
-  <section class="section-light py-24">
+  <!-- ─── SECTION 3: WHY CORE MEDICAL CENTER — White ─── -->
+  <section class="section-white py-24">
     <div class="container-lg">
       <div class="text-center mb-16 section-reveal">
-        <p class="eyebrow text-[#0A7E9A] mb-3">Why Patients Choose Us</p>
-        <h2 class="section-h2 text-[#0A0F1E]">Comprehensive Care Under One Roof</h2>
-        <p class="text-neutral-600 mt-4 max-w-[600px] mx-auto">
-          From your first visit to full recovery, our integrated team coordinates every aspect of your care — no referrals, no fragmented treatment.
+        <p class="eyebrow mb-3">Why Patients Choose Us</p>
+        <h2 class="section-h2">Comprehensive Care Under One Roof</h2>
+        <p class="mt-4 max-w-lg mx-auto" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">
+          From your first visit to full recovery, our integrated team coordinates every aspect of your care.
         </p>
       </div>
       <div class="card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {[
-          { icon: '🏥', title: '11+ Specialist Providers', desc: 'MDs, DCs, PTs, OTs, behavioral health specialists — all under one roof.' },
-          { icon: '⚡', title: 'Same-Day Appointments', desc: 'Acute injuries and urgent needs seen quickly. No long waits.' },
-          { icon: '🏛️', title: 'OWCP / Federal Workers Comp', desc: 'Authorized federal workers comp provider for USPS, TSA, and all federal agencies.' },
-          { icon: '📋', title: 'Accepts Most Insurance', desc: 'Medicare, Medicaid, workers comp, auto accident, personal injury, and commercial plans.' },
-          { icon: '📍', title: 'Two Convenient Locations', desc: 'Blue Springs, MO and Overland Park, KS — serving the entire KC metro.' },
-          { icon: '🔬', title: 'Advanced Diagnostics', desc: 'In-house EMG/NCS, qEEG, and diagnostic testing for faster, accurate diagnoses.' },
-        ].map((item) => (
-          <div class="card p-6 border border-neutral-200 bg-white hover:border-[#0A7E9A]/40 hover:shadow-brand transition-all section-reveal">
-            <span class="text-3xl mb-4 block">{item.icon}</span>
-            <h3 class="font-display font-800 text-[#0A0F1E] text-xl mb-2">{item.title}</h3>
-            <p class="text-neutral-600 text-sm leading-relaxed">{item.desc}</p>
+        {whyUsItems.map((item) => (
+          <div class="card p-8 section-reveal hover:border-[#004A98]/40 transition-all" style="border-color: #C5D5E4;">
+            <span
+              class="font-display block mb-4"
+              style="font-size: 3rem; font-weight: 400; color: #C5D5E4; line-height: 1; opacity: 0.7;"
+            >
+              {item.num}
+            </span>
+            <h3 class="font-display mb-2" style="font-size: 1.25rem; font-weight: 400; color: #004A98;">{item.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{item.desc}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <SectionDivider variant="wave" fromDark={false} />
-
-  <!-- ─── CONDITIONS ─── -->
-  <section class="section-dark py-20" id="conditions">
+  <!-- ─── SECTION 4: CONDITIONS — Light with full image cards ─── -->
+  <section class="section-light py-24" id="conditions">
     <div class="container-lg">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 section-reveal">
         <div>
           <p class="eyebrow mb-3">Conditions We Treat</p>
-          <h2 class="section-h2 text-white">Find Relief From Your Pain</h2>
+          <h2 class="section-h2">Find Relief From Your Pain</h2>
         </div>
-        <a href="/conditions/" class="text-[#14D4EE] text-sm hover:text-white transition-colors font-medium flex-shrink-0">
+        <a href="/conditions/" class="text-sm font-medium transition-colors hover:underline flex-shrink-0" style="color: #DB504A; font-family: 'DM Sans', sans-serif;">
           View All Conditions →
         </a>
       </div>
@@ -215,25 +225,40 @@ const bs = LOCATIONS.blueSpringsMo;
         {allConditions.slice(0, 12).map((c) => (
           <a
             href={`/conditions/${c.data.slug}/`}
-            class="card group flex items-center gap-2 px-4 py-3 border border-white/10 hover:border-[#14D4EE]/60 hover:bg-white/5 transition-all text-sm text-white/70 hover:text-[#14D4EE]"
+            class="card group overflow-hidden block section-reveal"
+            style="border-color: #C5D5E4;"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-[#0A7E9A] group-hover:bg-[#14D4EE] flex-shrink-0 transition-colors"></span>
-            {c.data.title}
+            <div class="aspect-[4/3] overflow-hidden rounded-t-2xl bg-[#C5D5E4]/30">
+              <img
+                src={`/images/conditions/${c.data.slug}.jpg`}
+                alt=""
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                loading="lazy"
+                aria-hidden="true"
+                onerror="this.parentElement.style.background='#e8f0f6';"
+              />
+            </div>
+            <div class="px-4 py-3">
+              <span
+                class="font-display text-base transition-colors group-hover:text-[#DB504A]"
+                style="color: #004A98; font-weight: 400;"
+              >
+                {c.data.title}
+              </span>
+            </div>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <SectionDivider variant="wave" fromDark={true} />
-
-  <!-- ─── PROVIDERS ─── -->
-  <section class="section-light py-24" id="providers">
+  <!-- ─── SECTION 5: PROVIDERS — White ─── -->
+  <section class="section-white py-24" id="providers">
     <div class="container-lg">
       <div class="text-center mb-12 section-reveal">
-        <p class="eyebrow text-[#0A7E9A] mb-3">Our Team</p>
-        <h2 class="section-h2 text-[#0A0F1E]">Meet Your Care Team</h2>
-        <p class="text-neutral-600 mt-4 max-w-[500px] mx-auto">
+        <p class="eyebrow mb-3">Our Team</p>
+        <h2 class="section-h2">Meet Your Care Team</h2>
+        <p class="mt-4 max-w-lg mx-auto" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">
           Board-certified physicians, chiropractors, physical therapists, and behavioral health specialists — all in one practice.
         </p>
       </div>
@@ -254,50 +279,58 @@ const bs = LOCATIONS.blueSpringsMo;
     </div>
   </section>
 
-  <!-- ─── LOCATIONS ─── -->
-  <section class="section-dark py-20">
+  <!-- ─── SECTION 6: LOCATIONS — Light ─── -->
+  <section class="section-light py-24">
     <div class="container-lg">
       <div class="text-center mb-12 section-reveal">
         <p class="eyebrow mb-3">Two Locations to Serve You</p>
-        <h2 class="section-h2 text-white">Blue Springs, MO & Overland Park, KS</h2>
+        <h2 class="section-h2">Blue Springs, MO & Overland Park, KS</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="glass-card p-8 section-reveal">
+        <div class="card p-8 section-reveal" style="border-color: #C5D5E4;">
           <p class="eyebrow mb-3">Primary Location</p>
-          <h3 class="font-display font-800 text-white text-2xl mb-4">Blue Springs, MO</h3>
-          <p class="text-white/70">{bs.address.street}</p>
-          <p class="text-white/70">{bs.address.city}, {bs.address.state} {bs.address.zip}</p>
-          <a href={`tel:${bs.phone}`} class="text-[#14D4EE] text-lg font-bold mt-3 block hover:text-white transition-colors">
+          <h3 class="font-display mb-4" style="font-size: 1.5rem; font-weight: 400; color: #004A98;">Blue Springs, MO</h3>
+          <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{bs.address.street}</p>
+          <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{bs.address.city}, {bs.address.state} {bs.address.zip}</p>
+          <a
+            href={`tel:${bs.phone}`}
+            class="font-display block mt-3 mb-6 transition-colors hover:text-[#DB504A]"
+            style="font-size: 1.5rem; font-weight: 400; color: #004A98;"
+          >
             {bs.phoneDisplay}
           </a>
-          <div class="flex gap-4 mt-6">
+          <div class="flex gap-4">
             <a href="/locations/blue-springs-mo/" class="btn-primary text-sm px-6 py-3">Directions →</a>
-            <a href="/request-appointment/" class="btn-secondary text-sm px-6 py-3">Schedule</a>
+            <a href="/request-appointment/" class="btn-secondary-blue text-sm px-6 py-3">Schedule</a>
           </div>
         </div>
-        <div class="glass-card p-8 section-reveal">
+        <div class="card p-8 section-reveal" style="border-color: #C5D5E4;">
           <p class="eyebrow mb-3">Overland Park Location</p>
-          <h3 class="font-display font-800 text-white text-2xl mb-4">Overland Park, KS</h3>
-          <p class="text-white/70">{LOCATIONS.overlandParkKs.address.street}</p>
-          <p class="text-white/70">{LOCATIONS.overlandParkKs.address.city}, {LOCATIONS.overlandParkKs.address.state} {LOCATIONS.overlandParkKs.address.zip}</p>
-          <a href={`tel:${LOCATIONS.overlandParkKs.phone}`} class="text-[#14D4EE] text-lg font-bold mt-3 block hover:text-white transition-colors">
+          <h3 class="font-display mb-4" style="font-size: 1.5rem; font-weight: 400; color: #004A98;">Overland Park, KS</h3>
+          <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{LOCATIONS.overlandParkKs.address.street}</p>
+          <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{LOCATIONS.overlandParkKs.address.city}, {LOCATIONS.overlandParkKs.address.state} {LOCATIONS.overlandParkKs.address.zip}</p>
+          <a
+            href={`tel:${LOCATIONS.overlandParkKs.phone}`}
+            class="font-display block mt-3 mb-6 transition-colors hover:text-[#DB504A]"
+            style="font-size: 1.5rem; font-weight: 400; color: #004A98;"
+          >
             {LOCATIONS.overlandParkKs.phoneDisplay}
           </a>
-          <div class="flex gap-4 mt-6">
+          <div class="flex gap-4">
             <a href="/locations/overland-park-ks/" class="btn-primary text-sm px-6 py-3">Directions →</a>
-            <a href="/request-appointment/" class="btn-secondary text-sm px-6 py-3">Schedule</a>
+            <a href="/request-appointment/" class="btn-secondary-blue text-sm px-6 py-3">Schedule</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── TESTIMONIALS ─── -->
-  <section class="section-light py-24" id="testimonials">
+  <!-- ─── SECTION 7: TESTIMONIALS — White ─── -->
+  <section class="section-white py-24" id="testimonials">
     <div class="container-lg">
       <div class="text-center mb-12 section-reveal">
-        <p class="eyebrow text-[#0A7E9A] mb-3">Patient Experiences</p>
-        <h2 class="section-h2 text-[#0A0F1E] section-heading">What Our Patients Say</h2>
+        <p class="eyebrow mb-3">Patient Experiences</p>
+        <h2 class="section-h2 section-heading">What Our Patients Say</h2>
       </div>
       <div class="card-grid grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
@@ -310,7 +343,7 @@ const bs = LOCATIONS.blueSpringsMo;
           {
             author: 'James T.',
             rating: 5,
-            text: 'As a federal postal worker with an OWCP claim, I was nervous about finding a doctor who understood the paperwork. Core Medical had everything handled from day one. Dr. Doskey\'s team knew exactly what documentation DOL required and my claim moved faster than I expected.',
+            text: 'As a federal postal worker with an OWCP claim, I was nervous about finding a doctor who understood the paperwork. Core Medical had everything handled from day one. The team knew exactly what documentation DOL required and my claim moved faster than I expected.',
             service: 'OWCP / Federal Workers Comp',
           },
           {
@@ -320,18 +353,21 @@ const bs = LOCATIONS.blueSpringsMo;
             service: 'Sciatica Treatment',
           },
         ].map((review) => (
-          <div class="card p-7 border border-neutral-200 bg-white hover:border-[#0A7E9A]/40 hover:shadow-[0_20px_60px_rgba(0,0,0,0.12)] transition-all section-reveal">
-            <div class="flex gap-0.5 mb-4">
+          <div
+            class="section-reveal p-8 rounded-r-2xl"
+            style="background: #FFFFFF; border-left: 4px solid #004A98; box-shadow: 0 2px 20px rgba(0,74,152,0.08);"
+          >
+            <div class="flex gap-0.5 mb-5">
               {Array.from({ length: review.rating }).map(() => (
-                <svg class="w-4 h-4 text-[#0A7E9A]" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-4 h-4" fill="#DB504A" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               ))}
             </div>
-            <p class="text-neutral-700 leading-relaxed text-sm mb-5">&ldquo;{review.text}&rdquo;</p>
-            <div class="border-t border-neutral-100 pt-4">
-              <p class="font-display font-800 text-[#0A0F1E]">{review.author}</p>
-              <p class="text-xs text-[#0A7E9A] uppercase tracking-wider mt-0.5">{review.service}</p>
+            <p class="text-lg italic leading-relaxed mb-5" style="color: rgba(65,74,76,0.80); font-family: 'DM Sans', sans-serif;">&ldquo;{review.text}&rdquo;</p>
+            <div class="border-t pt-4" style="border-color: #C5D5E4;">
+              <p class="font-display" style="color: #004A98; font-size: 1.1rem; font-weight: 400;">{review.author}</p>
+              <p class="text-xs uppercase tracking-wider mt-0.5" style="color: #DB504A; font-family: 'DM Sans', sans-serif;">{review.service}</p>
             </div>
           </div>
         ))}
@@ -339,17 +375,15 @@ const bs = LOCATIONS.blueSpringsMo;
     </div>
   </section>
 
-  <SectionDivider variant="wave" fromDark={false} />
-
-  <!-- ─── BLOG PREVIEW ─── -->
-  <section class="section-dark py-20" id="blog">
+  <!-- ─── SECTION 8: BLOG — Light ─── -->
+  <section class="section-light py-24" id="blog">
     <div class="container-lg">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 section-reveal">
         <div>
           <p class="eyebrow mb-3">Health Resources</p>
-          <h2 class="section-h2 text-white section-heading">From Our Providers</h2>
+          <h2 class="section-h2 section-heading">From Our Providers</h2>
         </div>
-        <a href="/blog/" class="text-[#14D4EE] text-sm hover:text-white transition-colors font-medium flex-shrink-0">
+        <a href="/blog/" class="text-sm font-medium transition-colors hover:underline flex-shrink-0" style="color: #DB504A; font-family: 'DM Sans', sans-serif;">
           View All Articles →
         </a>
       </div>
@@ -379,31 +413,33 @@ const bs = LOCATIONS.blueSpringsMo;
         ].map((post) => (
           <a
             href={`/blog/${post.slug}/`}
-            class="card group relative overflow-hidden block section-reveal"
-            style="will-change: transform;"
+            class="card group overflow-hidden block section-reveal"
+            style="border-color: #C5D5E4; will-change: transform;"
           >
-            <div class="relative overflow-hidden aspect-video">
+            <div class="relative overflow-hidden aspect-video rounded-t-2xl">
               <img
                 src={post.image}
                 alt=""
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
                 aria-hidden="true"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F1E]/80 to-transparent"></div>
             </div>
-            <div class="glass-card p-5">
-              <p class="text-xs text-[#14D4EE] uppercase tracking-wider mb-2">{post.readTime}</p>
-              <h3 class="font-display font-800 text-white text-lg leading-snug mb-3 group-hover:text-[#14D4EE] transition-colors">
+            <div class="p-6">
+              <span
+                class="inline-block rounded-full px-3 py-1 text-xs mb-3"
+                style="background: rgba(0,74,152,0.08); color: #004A98; font-family: 'DM Sans', sans-serif;"
+              >
+                {post.readTime}
+              </span>
+              <h3
+                class="font-display mb-3 transition-colors group-hover:text-[#DB504A]"
+                style="font-size: 1.2rem; font-weight: 400; color: #004A98; line-height: 1.3;"
+              >
                 {post.title}
               </h3>
-              <p class="text-white/60 text-sm leading-relaxed line-clamp-2">{post.excerpt}</p>
-              <span class="mt-4 text-[#14D4EE] text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                Read Article
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </span>
+              <p class="text-sm leading-relaxed line-clamp-2 mb-4" style="color: rgba(65,74,76,0.70); font-family: 'DM Sans', sans-serif;">{post.excerpt}</p>
+              <span class="text-sm font-medium" style="color: #DB504A; font-family: 'DM Sans', sans-serif;">Read Article →</span>
             </div>
           </a>
         ))}
@@ -411,10 +447,10 @@ const bs = LOCATIONS.blueSpringsMo;
     </div>
   </section>
 
-  <!-- ─── FAQ ─── -->
+  <!-- ─── SECTION 9: FAQ — DARK SECTION #2 ─── -->
   <FAQ faqs={homepageFaqs} dark={true} heading="Frequently Asked Questions" />
 
-  <!-- ─── CTA ─── -->
+  <!-- ─── SECTION 10: CTA ─── -->
   <CTA />
 </BaseLayout>
 
@@ -426,7 +462,7 @@ const bs = LOCATIONS.blueSpringsMo;
   document.addEventListener('astro:page-load', () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    // OWCP card — slide from right per DESIGN-SPEC
+    // OWCP card — slide from right
     const owcpCard = document.querySelector<HTMLElement>('.owcp-slide-right');
     if (owcpCard) {
       gsap.from(owcpCard, {
@@ -441,5 +477,43 @@ const bs = LOCATIONS.blueSpringsMo;
         },
       });
     }
+
+    // Section reveal animations
+    gsap.utils.toArray<HTMLElement>('.section-reveal').forEach((el) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 30,
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+      });
+    });
+
+    // Card stagger
+    gsap.utils.toArray<HTMLElement>('.card-grid').forEach((grid) => {
+      const cards = grid.querySelectorAll<HTMLElement>('.card, a[class*="card"]');
+      if (cards.length > 1) {
+        gsap.from(cards, {
+          opacity: 0,
+          y: 20,
+          duration: 0.5,
+          stagger: 0.06,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        });
+      }
+    });
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    ScrollTrigger.getAll().forEach((t) => t.kill());
   });
 </script>

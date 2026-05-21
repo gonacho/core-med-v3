@@ -1,6 +1,5 @@
 ---
-// ConditionLayout.astro — Full visual cascade per DESIGN-SPEC Concept 3
-// Phase 5: hero + at-a-glance + content + treatment options + FAQ + CTA
+// ConditionLayout.astro — Editorial Luxury Design System
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import FAQ from '../components/FAQ.astro';
@@ -51,8 +50,7 @@ const breadcrumbs = [
   { label: title },
 ];
 
-// Resolve treatmentServices slugs to full service objects for the card grid
-// Each slug is "service-slug" — find matching service across all categories
+// Resolve treatmentServices slugs to full service objects
 interface ServiceLink {
   name: string;
   slug: string;
@@ -72,7 +70,6 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
       };
     }
   }
-  // Fallback: construct best-guess path
   return {
     name: serviceSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
     slug: serviceSlug,
@@ -107,31 +104,25 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
     {faqs.length > 0 && <FAQPageSchema faqs={faqs} />}
   </Fragment>
 
-  <!-- ─── HERO — Full-bleed image, GSAP entrance ─── -->
-  <section class="condition-hero relative overflow-hidden" style="min-height: 460px;">
+  <!-- ─── HERO — #1A2332 bg with condition image overlay ─── -->
+  <section class="condition-hero relative overflow-hidden" style="min-height: 460px; background: #1A2332;">
     <div class="absolute inset-0 z-0">
       {heroImage ? (
         <img
           src={heroImage}
           alt=""
           class="w-full h-full object-cover"
-          style="opacity: 0.3;"
+          style="opacity: 0.25;"
           loading="eager"
           fetchpriority="high"
           aria-hidden="true"
         />
       ) : (
-        <div class="w-full h-full bg-gradient-to-br from-[#0A0F1E] via-[#111827] to-[#0A0F1E]" aria-hidden="true"></div>
+        <div class="w-full h-full" style="background: #1A2332;" aria-hidden="true"></div>
       )}
       <div
         class="absolute inset-0"
-        style="background: linear-gradient(to right, #0A0F1E 50%, rgba(10,15,30,0.65) 75%, rgba(10,15,30,0.35) 100%);"
-        aria-hidden="true"
-      ></div>
-      <!-- Electric accent glow -->
-      <div
-        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none"
-        style="background: radial-gradient(ellipse, rgba(20,212,238,0.06) 0%, transparent 70%);"
+        style="background: linear-gradient(to right, #1A2332 50%, rgba(26,35,50,0.65) 75%, rgba(26,35,50,0.40) 100%);"
         aria-hidden="true"
       ></div>
     </div>
@@ -141,15 +132,15 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
         <Breadcrumb items={breadcrumbs} dark />
         <div class="mt-6 max-w-[680px]">
           <p class="eyebrow mb-4">Conditions We Treat</p>
-          <h1 class="font-display font-900 text-white leading-none uppercase mb-6"
-              style="font-size: clamp(36px, 5vw, 72px); letter-spacing: 0.04em;">
+          <h1 class="font-display text-white mb-6"
+              style="font-size: clamp(36px, 5vw, 64px); font-weight: 400; line-height: 1.1;">
             {heroHeading || title}
           </h1>
           {heroSubheading && (
-            <p class="text-white/70 text-lg leading-relaxed mb-8 max-w-[540px]">{heroSubheading}</p>
+            <p class="text-lg leading-relaxed mb-8 max-w-[540px]" style="color: rgba(255,255,255,0.75); font-family: 'DM Sans', sans-serif;">{heroSubheading}</p>
           )}
           <div class="flex flex-wrap gap-4">
-            <a href="/request-appointment/" class="btn-primary btn-magnetic btn-glow">
+            <a href="/request-appointment/" class="btn-cta btn-magnetic">
               Get Treatment
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -170,41 +161,42 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 items-start">
         <!-- Body content -->
         <div class="prose prose-lg max-w-none
-          prose-headings:font-display prose-headings:font-800 prose-headings:uppercase prose-headings:tracking-wide
-          prose-h2:text-[#0A0F1E] prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4
-          prose-h3:text-[#0A7E9A] prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-          prose-p:text-neutral-700 prose-p:leading-relaxed
-          prose-a:text-[#0A7E9A] prose-a:no-underline hover:prose-a:text-[#14D4EE]
-          prose-ul:text-neutral-700 prose-li:marker:text-[#0A7E9A]
+          prose-headings:font-display
+          prose-h2:text-[#004A98] prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:font-normal
+          prose-h3:text-[#004A98] prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:font-normal
+          prose-p:text-[#414A4C] prose-p:leading-relaxed
+          prose-a:text-[#004A98] prose-a:no-underline hover:prose-a:text-[#DB504A]
+          prose-ul:text-[#414A4C] prose-li:marker:text-[#004A98]
           section-reveal">
           <slot />
         </div>
 
         <!-- Sidebar -->
         <aside class="lg:sticky lg:top-24 section-reveal">
-          <div class="rounded-none border border-[#14D4EE]/20 p-6 mb-6" style="background: rgba(10,15,30,0.85); backdrop-filter: blur(12px);">
+          <div class="card p-6 mb-6" style="border-color: #C5D5E4;">
             <p class="eyebrow mb-3">Find Relief Today</p>
-            <h3 class="font-display font-800 text-white text-xl mb-4">Schedule an Evaluation</h3>
-            <p class="text-white/60 text-sm leading-relaxed mb-6">
+            <h3 class="font-display mb-4" style="font-size: 1.25rem; font-weight: 400; color: #004A98;">Schedule an Evaluation</h3>
+            <p class="text-sm leading-relaxed mb-6" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">
               Don't let {title.toLowerCase()} limit your life. Our team has helped thousands of patients in the Kansas City area recover.
             </p>
             <a href="/request-appointment/" class="btn-primary w-full justify-center text-sm mb-3 block text-center">
               Request Appointment
             </a>
-            <a href="tel:+18162291941" class="block text-center text-[#14D4EE] font-bold text-sm hover:text-white transition-colors">
+            <a href="tel:+18162291941" class="block text-center font-medium text-sm transition-colors hover:text-[#DB504A]" style="color: #004A98; font-family: 'DM Sans', sans-serif;">
               (816) 229-1941
             </a>
           </div>
 
           {resolvedServices.length > 0 && (
-            <div class="rounded-none border border-white/10 p-5" style="background: rgba(10,15,30,0.6);">
+            <div class="card p-5" style="border-color: #C5D5E4;">
               <p class="eyebrow mb-4 text-xs">Treatment Options</p>
               {resolvedServices.map((svc) => (
                 <a
                   href={`/${svc.categorySlug}/${svc.slug}/`}
-                  class="flex items-center gap-2 py-2 border-b border-white/5 last:border-b-0 text-white/70 hover:text-[#14D4EE] text-sm transition-colors group"
+                  class="flex items-center gap-2 py-2 border-b last:border-b-0 text-sm transition-colors group hover:text-[#004A98]"
+                  style="border-color: #C5D5E4; color: #414A4C; font-family: 'DM Sans', sans-serif;"
                 >
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#0A7E9A] group-hover:bg-[#14D4EE] flex-shrink-0 transition-colors"></span>
+                  <span class="flex-shrink-0 transition-colors" style="color: #004A98;">→</span>
                   {svc.name}
                 </a>
               ))}
@@ -215,7 +207,7 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
     </div>
   </section>
 
-  <!-- ─── TREATMENT OPTIONS — dark bg, image-backed glass cards ─── -->
+  <!-- ─── TREATMENT OPTIONS — dark bg, image-backed cards ─── -->
   {resolvedServices.length > 0 && (
     <>
       <SectionDivider variant="wave" fromDark={false} />
@@ -223,17 +215,19 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
         <div class="container-lg">
           <div class="text-center mb-12 section-reveal">
             <p class="eyebrow mb-3">How We Help</p>
-            <h2 class="section-h2 text-white">Treatment Options for {title}</h2>
-            <p class="text-white/60 mt-4 max-w-[600px] mx-auto">
-              Our multi-specialty team coordinates the right combination of treatments for your specific case. No single-modality limits.
+            <h2 class="font-display mb-4 text-white" style="font-size: clamp(28px, 4vw, 48px); font-weight: 400;">
+              Treatment Options for {title}
+            </h2>
+            <p class="mt-2 max-w-lg mx-auto" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">
+              Our multi-specialty team coordinates the right combination of treatments for your specific case.
             </p>
           </div>
           <div class="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {resolvedServices.map((svc) => (
               <a
                 href={`/${svc.categorySlug}/${svc.slug}/`}
-                class="card group relative overflow-hidden block"
-                style="will-change: transform; min-height: 200px;"
+                class="group relative overflow-hidden block rounded-2xl section-reveal"
+                style="will-change: transform; min-height: 200px; background: #1A2332; border: 1px solid rgba(197,213,228,0.2);"
               >
                 {svc.image ? (
                   <div class="absolute inset-0 z-0">
@@ -244,26 +238,22 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
                       loading="lazy"
                       aria-hidden="true"
                     />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A0F1E]/90 via-[#0A0F1E]/50 to-transparent"></div>
+                    <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(26,35,50,0.92) 0%, rgba(26,35,50,0.50) 60%, transparent 100%);"></div>
                   </div>
                 ) : (
-                  <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#111827] to-[#0A0F1E]">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A7E9A]/10 to-transparent"></div>
+                  <div class="absolute inset-0 z-0" style="background: linear-gradient(135deg, #1A2332, #243349);">
+                    <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,74,152,0.15) 0%, transparent 100%);"></div>
                   </div>
                 )}
                 <div class="relative z-[1] flex flex-col justify-end h-full p-6">
-                  <h3 class="font-display font-800 text-white text-lg leading-tight mb-2 group-hover:text-[#14D4EE] transition-colors">
+                  <h3 class="font-display text-white text-lg leading-tight mb-2 transition-colors group-hover:text-[#C5D5E4]" style="font-weight: 400;">
                     {svc.name}
                   </h3>
-                  <span class="text-[#14D4EE] text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                    Learn More
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
+                  <span class="text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all" style="color: #C5D5E4; font-family: 'DM Sans', sans-serif;">
+                    Learn More →
                   </span>
                 </div>
-                <!-- Electric border hover -->
-                <div class="absolute inset-0 border-2 border-transparent group-hover:border-[#14D4EE]/50 transition-all duration-300 pointer-events-none z-[2]"></div>
+                <div class="absolute inset-0 border-2 border-transparent group-hover:border-[#004A98]/60 transition-all duration-300 pointer-events-none z-[2] rounded-2xl"></div>
               </a>
             ))}
           </div>
@@ -307,7 +297,22 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
       delay: 0.2,
     });
 
-    // Magnetic + glow
+    // Section reveals
+    gsap.utils.toArray<HTMLElement>('.section-reveal').forEach((el) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 28,
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+      });
+    });
+
+    // Magnetic CTAs
     document.querySelectorAll<HTMLElement>('.btn-magnetic').forEach((btn) => {
       const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3' });
       const yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3' });
@@ -320,25 +325,6 @@ const resolvedServices: ServiceLink[] = treatmentServices.map((serviceSlug) => {
         if (Math.hypot(dx, dy) < 80) { xTo(dx * 0.35); yTo(dy * 0.35); }
       });
       btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
-    });
-
-    document.querySelectorAll<HTMLElement>('.btn-glow').forEach((btn) => {
-      btn.addEventListener('mouseenter', () => {
-        gsap.to(btn, { boxShadow: '0 0 30px rgba(20, 212, 238, 0.5)', duration: 0.3 });
-      });
-      btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, { boxShadow: 'none', duration: 0.3 });
-      });
-    });
-
-    // Service cards — scale hover
-    document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
-      card.addEventListener('mouseenter', () => {
-        gsap.to(card, { scale: 1.025, duration: 0.3, ease: 'power2.out' });
-      });
-      card.addEventListener('mouseleave', () => {
-        gsap.to(card, { scale: 1.0, duration: 0.3, ease: 'power2.out' });
-      });
     });
   });
 

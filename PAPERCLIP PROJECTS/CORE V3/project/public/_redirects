@@ -5,8 +5,6 @@
 # ── P0 CRITICAL (ranking preservation) ───────────────────────────────────────
 /non-medicated-weight-management                                /functional-medicine/non-medicated-weight-management/           301
 /non-medicated-weight-management/                               /functional-medicine/non-medicated-weight-management/           301
-/chiropractic                                                   /chiropractic/                                                   301
-/chiropractic/                                                  /chiropractic/                                                   301
 /chiropractic-adjustment                                        /chiropractic/chiropractic-adjustment/                          301
 /chiropractic-adjustment/                                       /chiropractic/chiropractic-adjustment/                          301
 /auto-accident                                                  /auto-accident-injury/                                          301
@@ -15,58 +13,14 @@
 /personal-injury-doctors/                                       /personal-injury/                                               301
 
 # ── HIGH PRIORITY ─────────────────────────────────────────────────────────────
-/physical-therapy                                               /physical-therapy/                                              301
-/physical-therapy/                                             /physical-therapy/                                              301
-/physical-medicine                                              /physical-medicine/                                             301
-/physical-medicine/                                            /physical-medicine/                                             301
-/functional-medicine                                            /functional-medicine/                                           301
-/functional-medicine/                                          /functional-medicine/                                           301
-/occupational-medicine                                          /occupational-medicine/                                         301
-/occupational-medicine/                                        /occupational-medicine/                                         301
-/behavioral-health                                              /behavioral-health/                                             301
-/behavioral-health/                                            /behavioral-health/                                             301
 
 # Services — Chiropractic
-/chiropractic/spinal-decompression                              /chiropractic/spinal-decompression/                             301
-/chiropractic/spinal-decompression/                             /chiropractic/spinal-decompression/                             301
-/chiropractic/extremity-adjustments                             /chiropractic/extremity-adjustments/                            301
-/chiropractic/extremity-adjustments/                            /chiropractic/extremity-adjustments/                            301
-/chiropractic/posture-correction                                /chiropractic/posture-correction/                               301
-/chiropractic/posture-correction/                               /chiropractic/posture-correction/                               301
-/chiropractic/massage-therapy                                   /chiropractic/massage-therapy/                                  301
-/chiropractic/massage-therapy/                                  /chiropractic/massage-therapy/                                  301
-/chiropractic/cupping-therapy                                   /chiropractic/cupping-therapy/                                  301
-/chiropractic/cupping-therapy/                                  /chiropractic/cupping-therapy/                                  301
 
 # Services — Physical Therapy
-/physical-therapy/manual-therapy                                /physical-therapy/manual-therapy/                               301
-/physical-therapy/manual-therapy/                               /physical-therapy/manual-therapy/                               301
-/physical-therapy/therapeutic-exercise                          /physical-therapy/therapeutic-exercise/                         301
-/physical-therapy/therapeutic-exercise/                         /physical-therapy/therapeutic-exercise/                         301
-/physical-therapy/dry-needling                                  /physical-therapy/dry-needling/                                 301
-/physical-therapy/dry-needling/                                 /physical-therapy/dry-needling/                                 301
-/physical-therapy/work-conditioning                             /physical-therapy/work-conditioning/                            301
-/physical-therapy/work-conditioning/                            /physical-therapy/work-conditioning/                            301
-/physical-therapy/functional-capacity-evaluation                /physical-therapy/functional-capacity-evaluation/               301
-/physical-therapy/functional-capacity-evaluation/               /physical-therapy/functional-capacity-evaluation/               301
 
 # Services — Physical Medicine
-/physical-medicine/pain-management                              /physical-medicine/pain-management/                             301
-/physical-medicine/pain-management/                             /physical-medicine/pain-management/                             301
-/physical-medicine/trigger-point-injections                     /physical-medicine/trigger-point-injections/                    301
-/physical-medicine/trigger-point-injections/                    /physical-medicine/trigger-point-injections/                    301
-/physical-medicine/medical-massage                              /physical-medicine/medical-massage/                             301
-/physical-medicine/medical-massage/                             /physical-medicine/medical-massage/                             301
-/physical-medicine/disability-evaluations                       /physical-medicine/disability-evaluations/                      301
-/physical-medicine/disability-evaluations/                      /physical-medicine/disability-evaluations/                      301
 
 # Services — Functional Medicine
-/functional-medicine/hormone-therapy                            /functional-medicine/hormone-therapy/                           301
-/functional-medicine/hormone-therapy/                           /functional-medicine/hormone-therapy/                           301
-/functional-medicine/iv-therapy                                 /functional-medicine/iv-therapy/                                301
-/functional-medicine/iv-therapy/                                /functional-medicine/iv-therapy/                                301
-/functional-medicine/testosterone-replacement                   /functional-medicine/testosterone-replacement/                  301
-/functional-medicine/testosterone-replacement/                  /functional-medicine/testosterone-replacement/                  301
 
 # Services — Occupational Medicine / OWCP
 /owcp                                                           /occupational-medicine/owcp-dol/                                301
@@ -77,64 +31,18 @@
 /federal-workers-comp/                                          /occupational-medicine/owcp-dol/                                301
 /workers-comp-doctor                                            /workers-compensation/                                          301
 /workers-comp-doctor/                                           /workers-compensation/                                          301
-/occupational-medicine/dot-physicals                            /occupational-medicine/dot-physicals/                           301
-/occupational-medicine/dot-physicals/                           /occupational-medicine/dot-physicals/                           301
-/occupational-medicine/drug-alcohol-testing                     /occupational-medicine/drug-alcohol-testing/                    301
-/occupational-medicine/drug-alcohol-testing/                    /occupational-medicine/drug-alcohol-testing/                    301
-/occupational-medicine/fmcsa-medical-exams                      /occupational-medicine/fmcsa-medical-exams/                     301
-/occupational-medicine/fmcsa-medical-exams/                     /occupational-medicine/fmcsa-medical-exams/                     301
-/occupational-medicine/pre-employment-physicals                 /occupational-medicine/pre-employment-physicals/                301
-/occupational-medicine/pre-employment-physicals/                /occupational-medicine/pre-employment-physicals/                301
 
 # Services — Behavioral Health
-/behavioral-health/counseling                                   /behavioral-health/counseling/                                  301
-/behavioral-health/counseling/                                  /behavioral-health/counseling/                                  301
-/behavioral-health/medication-management                        /behavioral-health/medication-management/                       301
-/behavioral-health/medication-management/                       /behavioral-health/medication-management/                       301
 
 # ── MEDIUM PRIORITY ───────────────────────────────────────────────────────────
 
 # Conditions
-/conditions/back-pain                                           /conditions/back-pain/                                          301
-/conditions/back-pain/                                          /conditions/back-pain/                                          301
-/conditions/neck-pain                                           /conditions/neck-pain/                                          301
-/conditions/neck-pain/                                          /conditions/neck-pain/                                          301
-/conditions/sciatica                                            /conditions/sciatica/                                           301
-/conditions/sciatica/                                           /conditions/sciatica/                                           301
-/conditions/herniated-disc                                      /conditions/herniated-disc/                                     301
-/conditions/herniated-disc/                                     /conditions/herniated-disc/                                     301
-/conditions/knee-pain                                           /conditions/knee-pain/                                          301
-/conditions/knee-pain/                                          /conditions/knee-pain/                                          301
-/conditions/shoulder-pain                                       /conditions/shoulder-pain/                                      301
-/conditions/shoulder-pain/                                      /conditions/shoulder-pain/                                      301
-/conditions/whiplash                                            /conditions/whiplash/                                           301
-/conditions/whiplash/                                           /conditions/whiplash/                                           301
-/conditions/plantar-fasciitis                                   /conditions/plantar-fasciitis/                                  301
-/conditions/plantar-fasciitis/                                  /conditions/plantar-fasciitis/                                  301
-/conditions/carpal-tunnel                                       /conditions/carpal-tunnel/                                      301
-/conditions/carpal-tunnel/                                      /conditions/carpal-tunnel/                                      301
-/conditions/fibromyalgia                                        /conditions/fibromyalgia/                                       301
-/conditions/fibromyalgia/                                       /conditions/fibromyalgia/                                       301
-/conditions/headaches-migraines                                 /conditions/headaches-migraines/                                301
-/conditions/headaches-migraines/                                /conditions/headaches-migraines/                                301
-/conditions/sports-injuries                                     /conditions/sports-injuries/                                    301
-/conditions/sports-injuries/                                    /conditions/sports-injuries/                                    301
-/conditions/work-injuries                                       /conditions/work-injuries/                                      301
-/conditions/work-injuries/                                      /conditions/work-injuries/                                      301
 
 # Programs
 /programs/weight-loss                                           /programs/medical-weight-loss/                                  301
 /programs/weight-loss/                                          /programs/medical-weight-loss/                                  301
 /weight-management                                              /programs/medical-weight-loss/                                  301
 /weight-management/                                             /programs/medical-weight-loss/                                  301
-/programs/pain-relief-program                                   /programs/pain-relief-program/                                  301
-/programs/pain-relief-program/                                  /programs/pain-relief-program/                                  301
-/programs/post-accident-recovery                                /programs/post-accident-recovery/                               301
-/programs/post-accident-recovery/                               /programs/post-accident-recovery/                               301
-/programs/occupational-health-program                           /programs/occupational-health-program/                          301
-/programs/occupational-health-program/                          /programs/occupational-health-program/                          301
-/programs/longevity-wellness                                    /programs/longevity-wellness/                                   301
-/programs/longevity-wellness/                                   /programs/longevity-wellness/                                   301
 
 # Audience / Who We Help
 /federal-employees                                              /who-we-help/injured-federal-employees/                         301
@@ -145,17 +53,8 @@
 /auto-accident-victims/                                         /auto-accident-injury/                                          301
 
 # Legacy blog posts → new paths
-/blog/chiropractic-care-blue-springs                            /blog/chiropractic-care-blue-springs/                           301
-/blog/chiropractic-care-blue-springs/                           /blog/chiropractic-care-blue-springs/                           301
-/blog/owcp-claims-tips                                          /blog/owcp-claims-tips/                                         301
-/blog/owcp-claims-tips/                                         /blog/owcp-claims-tips/                                         301
-/blog/weight-loss-blue-springs                                  /blog/weight-loss-blue-springs/                                 301
-/blog/weight-loss-blue-springs/                                 /blog/weight-loss-blue-springs/                                 301
-/blog/physical-therapy-after-car-accident                       /blog/physical-therapy-after-car-accident/                      301
-/blog/physical-therapy-after-car-accident/                      /blog/physical-therapy-after-car-accident/                      301
 
 # Provider redirects
-/providers                                                      /providers/                                                     301
 /meet-our-team                                                  /providers/                                                     301
 /meet-our-team/                                                 /providers/                                                     301
 /our-team                                                       /providers/                                                     301

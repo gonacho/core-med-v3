@@ -5,51 +5,51 @@ const bs = LOCATIONS.blueSpringsMo;
 const op = LOCATIONS.overlandParkKs;
 ---
 
-<footer class="section-dark border-t border-white/10">
-  <!-- Teal gradient top bar -->
-  <div class="h-1 bg-gradient-to-r from-[#0A7E9A] to-[#14D4EE]"></div>
+<footer class="border-t border-white/10" style="background: #1A2332;">
+  <!-- Steel Azure top bar -->
+  <div class="h-1" style="background: #004A98;"></div>
 
   <div class="container-lg py-16">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
       <!-- Brand + Contact -->
       <div class="lg:col-span-1">
-        <div class="font-display font-black text-2xl tracking-widest uppercase text-white mb-4">
-          CORE<span class="text-[#14D4EE]">MED</span>
+        <div class="font-display text-2xl text-white mb-4" style="letter-spacing: 0.02em;">
+          Core Medical<span style="color: #C5D5E4;"> Center</span>
         </div>
-        <p class="text-white/60 text-sm leading-relaxed mb-6">
+        <p class="text-sm leading-relaxed mb-6" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">
           Integrated multi-specialty medical care in Blue Springs, MO and Overland Park, KS.
         </p>
         <!-- Locations -->
         <div class="space-y-4">
           <div>
-            <p class="text-xs text-[#14D4EE] uppercase tracking-wider mb-1">Blue Springs, MO</p>
-            <p class="text-white/70 text-sm">{bs.address.street}</p>
-            <p class="text-white/70 text-sm">{bs.address.city}, {bs.address.state} {bs.address.zip}</p>
-            <a href={`tel:${bs.phone}`} class="text-white text-sm hover:text-[#14D4EE] transition-colors">{bs.phoneDisplay}</a>
+            <p class="eyebrow mb-1">Blue Springs, MO</p>
+            <p class="text-sm" style="color: rgba(255,255,255,0.70); font-family: 'DM Sans', sans-serif;">{bs.address.street}</p>
+            <p class="text-sm" style="color: rgba(255,255,255,0.70); font-family: 'DM Sans', sans-serif;">{bs.address.city}, {bs.address.state} {bs.address.zip}</p>
+            <a href={`tel:${bs.phone}`} class="text-sm transition-colors hover:text-white" style="color: #C5D5E4; font-family: 'DM Sans', sans-serif;">{bs.phoneDisplay}</a>
           </div>
           <div>
-            <p class="text-xs text-[#14D4EE] uppercase tracking-wider mb-1">Overland Park, KS</p>
-            <p class="text-white/70 text-sm">{op.address.street}</p>
-            <p class="text-white/70 text-sm">{op.address.city}, {op.address.state} {op.address.zip}</p>
-            <a href={`tel:${op.phone}`} class="text-white text-sm hover:text-[#14D4EE] transition-colors">{op.phoneDisplay}</a>
+            <p class="eyebrow mb-1">Overland Park, KS</p>
+            <p class="text-sm" style="color: rgba(255,255,255,0.70); font-family: 'DM Sans', sans-serif;">{op.address.street}</p>
+            <p class="text-sm" style="color: rgba(255,255,255,0.70); font-family: 'DM Sans', sans-serif;">{op.address.city}, {op.address.state} {op.address.zip}</p>
+            <a href={`tel:${op.phone}`} class="text-sm transition-colors hover:text-white" style="color: #C5D5E4; font-family: 'DM Sans', sans-serif;">{op.phoneDisplay}</a>
           </div>
         </div>
       </div>
 
       <!-- Services -->
       <div>
-        <h3 class="font-display font-800 text-white text-sm uppercase tracking-widest mb-4">Services</h3>
+        <h3 class="font-display text-white text-sm uppercase tracking-widest mb-4">Services</h3>
         <ul class="space-y-1">
           {NAV_SERVICES.slice(0, 4).map((group) => (
             <li>
-              <a href={`/${group.slug}/`} class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">
+              <a href={`/${group.slug}/`} class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">
                 {group.group.charAt(0) + group.group.slice(1).toLowerCase().replace(' care', ' Care').replace(' therapy', ' Therapy').replace(' medicine', ' Medicine').replace(' health', ' Health')}
               </a>
             </li>
           ))}
           {NAV_SERVICES.slice(4).map((group) => (
             <li>
-              <a href={`/${group.slug}/`} class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">
+              <a href={`/${group.slug}/`} class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">
                 {group.group.charAt(0) + group.group.slice(1).toLowerCase()}
               </a>
             </li>
@@ -59,11 +59,11 @@ const op = LOCATIONS.overlandParkKs;
 
       <!-- Conditions -->
       <div>
-        <h3 class="font-display font-800 text-white text-sm uppercase tracking-widest mb-4">Conditions</h3>
+        <h3 class="font-display text-white text-sm uppercase tracking-widest mb-4">Conditions</h3>
         <ul class="space-y-1">
           {NAV_CONDITIONS.map((c) => (
             <li>
-              <a href={`/conditions/${c.slug}/`} class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">
+              <a href={`/conditions/${c.slug}/`} class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">
                 {c.name}
               </a>
             </li>
@@ -73,28 +73,28 @@ const op = LOCATIONS.overlandParkKs;
 
       <!-- Quick Links -->
       <div>
-        <h3 class="font-display font-800 text-white text-sm uppercase tracking-widest mb-4">Quick Links</h3>
+        <h3 class="font-display text-white text-sm uppercase tracking-widest mb-4">Quick Links</h3>
         <ul class="space-y-1">
-          <li><a href="/about/" class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">About Us</a></li>
-          <li><a href="/providers/" class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">Our Providers</a></li>
-          <li><a href="/programs/" class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">Specialty Programs</a></li>
-          <li><a href="/blog/" class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">Blog</a></li>
-          <li><a href="/contact/" class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">Contact</a></li>
-          <li><a href="/request-appointment/" class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">Request Appointment</a></li>
-          <li><a href="/workers-compensation/" class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">Workers Compensation</a></li>
-          <li><a href="/who-we-help/injured-federal-employees/" class="text-white/60 text-sm hover:text-[#14D4EE] transition-colors link-reveal">Injured Federal Employees</a></li>
+          <li><a href="/about/" class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">About Us</a></li>
+          <li><a href="/providers/" class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">Our Providers</a></li>
+          <li><a href="/programs/" class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">Specialty Programs</a></li>
+          <li><a href="/blog/" class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">Blog</a></li>
+          <li><a href="/contact/" class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">Contact</a></li>
+          <li><a href="/request-appointment/" class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">Request Appointment</a></li>
+          <li><a href="/workers-compensation/" class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">Workers Compensation</a></li>
+          <li><a href="/who-we-help/injured-federal-employees/" class="text-sm transition-colors link-reveal hover:text-white" style="color: rgba(255,255,255,0.60); font-family: 'DM Sans', sans-serif;">Injured Federal Employees</a></li>
         </ul>
       </div>
     </div>
 
     <!-- Bottom bar -->
     <div class="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-white/40 text-xs">
+      <p class="text-xs" style="color: rgba(255,255,255,0.40); font-family: 'DM Sans', sans-serif;">
         &copy; {new Date().getFullYear()} Core Medical Center. All rights reserved.
       </p>
       <div class="flex items-center gap-6">
-        <a href="/privacy-policy/" class="text-white/40 text-xs hover:text-white/70 transition-colors">Privacy Policy</a>
-        <a href="/sitemap/" class="text-white/40 text-xs hover:text-white/70 transition-colors">Sitemap</a>
+        <a href="/privacy-policy/" class="text-xs transition-colors hover:text-white/70" style="color: rgba(255,255,255,0.40); font-family: 'DM Sans', sans-serif;">Privacy Policy</a>
+        <a href="/sitemap/" class="text-xs transition-colors hover:text-white/70" style="color: rgba(255,255,255,0.40); font-family: 'DM Sans', sans-serif;">Sitemap</a>
       </div>
     </div>
   </div>

@@ -31,6 +31,7 @@ const { transparent = false } = Astro.props;
       <div class="nav-dropdown relative group">
         <button
           class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          style="font-family: 'DM Sans', sans-serif;"
           aria-expanded="false"
           aria-haspopup="true"
         >
@@ -39,7 +40,7 @@ const { transparent = false } = Astro.props;
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-[#0A0F1E]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+        <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 rounded-2xl">
           <div class="p-6 grid grid-cols-2 gap-x-8 gap-y-2">
             {NAV_SERVICES.map((group) => (
               <div class="mb-4">
@@ -47,7 +48,8 @@ const { transparent = false } = Astro.props;
                 {group.services.map((svc) => (
                   <a
                     href={`/${group.slug}/${svc.slug}/`}
-                    class="block py-1 text-sm text-white/70 hover:text-[#14D4EE] transition-colors link-reveal"
+                    class="block py-1 text-sm text-white/70 hover:text-white transition-colors link-reveal"
+                    style="font-family: 'DM Sans', sans-serif;"
                   >
                     {svc.name}
                   </a>
@@ -62,6 +64,7 @@ const { transparent = false } = Astro.props;
       <div class="nav-dropdown relative group">
         <button
           class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          style="font-family: 'DM Sans', sans-serif;"
           aria-expanded="false"
           aria-haspopup="true"
         >
@@ -70,14 +73,14 @@ const { transparent = false } = Astro.props;
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <div class="absolute top-full left-0 mt-2 w-64 bg-[#0A0F1E]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-4">
+        <div class="absolute top-full left-0 mt-2 w-64 bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-4 rounded-2xl">
           {NAV_CONDITIONS.map((c) => (
-            <a href={`/conditions/${c.slug}/`} class="block py-1.5 text-sm text-white/70 hover:text-[#14D4EE] transition-colors link-reveal">
+            <a href={`/conditions/${c.slug}/`} class="block py-1.5 text-sm text-white/70 hover:text-white transition-colors link-reveal" style="font-family: 'DM Sans', sans-serif;">
               {c.name}
             </a>
           ))}
           <div class="border-t border-white/10 mt-3 pt-3">
-            <a href="/conditions/" class="block text-sm text-[#14D4EE] hover:text-white transition-colors font-medium">
+            <a href="/conditions/" class="block text-sm font-medium transition-colors hover:text-white" style="color: #C5D5E4; font-family: 'DM Sans', sans-serif;">
               View All Conditions →
             </a>
           </div>
@@ -88,6 +91,7 @@ const { transparent = false } = Astro.props;
       <div class="nav-dropdown relative group">
         <button
           class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          style="font-family: 'DM Sans', sans-serif;"
           aria-expanded="false"
           aria-haspopup="true"
         >
@@ -96,23 +100,23 @@ const { transparent = false } = Astro.props;
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <div class="absolute top-full left-0 mt-2 w-60 bg-[#0A0F1E]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-4">
+        <div class="absolute top-full left-0 mt-2 w-60 bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-4 rounded-2xl">
           {NAV_PROGRAMS.map((p) => (
-            <a href={`/programs/${p.slug}/`} class="block py-1.5 text-sm text-white/70 hover:text-[#14D4EE] transition-colors link-reveal">
+            <a href={`/programs/${p.slug}/`} class="block py-1.5 text-sm text-white/70 hover:text-white transition-colors link-reveal" style="font-family: 'DM Sans', sans-serif;">
               {p.name}
             </a>
           ))}
         </div>
       </div>
 
-      <a href="/providers/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Providers</a>
-      <a href="/about/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
-      <a href="/contact/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      <a href="/providers/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors" style="font-family: 'DM Sans', sans-serif;">Providers</a>
+      <a href="/about/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors" style="font-family: 'DM Sans', sans-serif;">About</a>
+      <a href="/contact/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors" style="font-family: 'DM Sans', sans-serif;">Contact</a>
     </nav>
 
     <!-- CTA + mobile hamburger -->
     <div class="flex items-center gap-4">
-      <a href="/request-appointment/" class="hidden lg:inline-flex btn-primary text-sm">
+      <a href="/request-appointment/" class="hidden lg:inline-flex btn-cta text-sm px-5 py-2">
         Schedule Now
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -138,8 +142,8 @@ const { transparent = false } = Astro.props;
 <!-- Mobile Menu Overlay -->
 <div
   id="mobile-menu"
-  class="fixed inset-0 z-[90] bg-[#0A0F1E] flex flex-col overflow-y-auto"
-  style="clip-path: circle(0% at 95% 5%);"
+  class="fixed inset-0 z-[90] flex flex-col overflow-y-auto"
+  style="clip-path: circle(0% at 95% 5%); background: #1A2332;"
   aria-hidden="true"
 >
   <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
@@ -162,9 +166,9 @@ const { transparent = false } = Astro.props;
       <p class="eyebrow mb-3">Services</p>
       {NAV_SERVICES.map((group) => (
         <div class="mb-4">
-          <p class="text-xs text-white/40 uppercase tracking-wider mb-1">{group.group}</p>
+          <p class="text-xs text-white/40 uppercase tracking-wider mb-1" style="font-family: 'DM Sans', sans-serif;">{group.group}</p>
           {group.services.map((svc) => (
-            <a href={`/${group.slug}/${svc.slug}/`} class="block py-1.5 text-white/70 hover:text-[#14D4EE] text-sm transition-colors">{svc.name}</a>
+            <a href={`/${group.slug}/${svc.slug}/`} class="block py-1.5 text-white/70 hover:text-white text-sm transition-colors" style="font-family: 'DM Sans', sans-serif;">{svc.name}</a>
           ))}
         </div>
       ))}
@@ -172,17 +176,17 @@ const { transparent = false } = Astro.props;
     <div class="border-t border-white/10 pt-4 mobile-nav-item">
       <p class="eyebrow mb-3">Conditions</p>
       {NAV_CONDITIONS.map((c) => (
-        <a href={`/conditions/${c.slug}/`} class="block py-1.5 text-white/70 hover:text-[#14D4EE] text-sm transition-colors">{c.name}</a>
+        <a href={`/conditions/${c.slug}/`} class="block py-1.5 text-white/70 hover:text-white text-sm transition-colors" style="font-family: 'DM Sans', sans-serif;">{c.name}</a>
       ))}
-      <a href="/conditions/" class="block mt-2 text-sm text-[#14D4EE]">View All Conditions →</a>
+      <a href="/conditions/" class="block mt-2 text-sm font-medium" style="color: #C5D5E4; font-family: 'DM Sans', sans-serif;">View All Conditions →</a>
     </div>
     <div class="border-t border-white/10 pt-4 mobile-nav-item">
-      <a href="/providers/" class="block py-2 text-white text-lg font-medium">Providers</a>
-      <a href="/about/" class="block py-2 text-white text-lg font-medium">About</a>
-      <a href="/contact/" class="block py-2 text-white text-lg font-medium">Contact</a>
+      <a href="/providers/" class="block py-2 text-white text-lg font-medium" style="font-family: 'DM Sans', sans-serif;">Providers</a>
+      <a href="/about/" class="block py-2 text-white text-lg font-medium" style="font-family: 'DM Sans', sans-serif;">About</a>
+      <a href="/contact/" class="block py-2 text-white text-lg font-medium" style="font-family: 'DM Sans', sans-serif;">Contact</a>
     </div>
     <div class="border-t border-white/10 pt-6 mobile-nav-item">
-      <a href="/request-appointment/" class="btn-primary w-full justify-center">Schedule Now →</a>
+      <a href="/request-appointment/" class="btn-cta w-full justify-center">Schedule Now →</a>
     </div>
   </nav>
 </div>
@@ -260,6 +264,6 @@ const { transparent = false } = Astro.props;
 
 <style>
   #site-header.is-transparent { background: transparent; }
-  #site-header.scrolled { background: rgba(10,15,30,0.95); backdrop-filter: blur(16px); }
-  .mega-menu { border-top: 2px solid #0A7E9A; }
+  #site-header.scrolled { background: rgba(26,35,50,0.95); backdrop-filter: blur(16px); }
+  .mega-menu { border-top: 2px solid #004A98; }
 </style>
