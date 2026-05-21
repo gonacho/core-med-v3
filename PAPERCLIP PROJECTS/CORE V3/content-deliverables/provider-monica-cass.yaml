@@ -1,0 +1,78 @@
+---
+url: /providers/monica-cass/
+page_type: provider
+publishDate: 2026-05-19
+lastEdited: 2026-05-19
+canonical: "https://coremedcenter.com/providers/monica-cass/"
+primary_keyword: "Monica Cass RPT physical therapist Blue Springs MO"
+secondary_keywords:
+  - "physical therapist Blue Springs MO"
+  - "physical therapy Kansas City"
+  - "injury rehabilitation Blue Springs"
+  - "RPT physical therapy Core Medical Center"
+  - "workers comp physical therapy Kansas City"
+primary_location: "Blue Springs, MO"
+h1: "Monica Cass, RPT"
+meta_title: "Monica Cass, RPT | Physical Therapist | Core Medical Center"
+meta_description: "Monica Cass is a registered physical therapist at Core Medical Center in Blue Springs, MO, specializing in injury rehabilitation, pain management, and functional recovery."
+hero:
+  eyebrow: "Our Providers"
+  headline: "Monica Cass, RPT"
+  subheadline: "Registered physical therapist specializing in injury rehabilitation and functional movement recovery"
+  cta_primary: "Schedule an Appointment"
+  cta_secondary: "Call (816) 229-1941"
+sections:
+  - heading: "About Monica"
+    body: |
+      Monica Cass is a registered physical therapist at Core Medical Center in Blue Springs, Missouri. She works with patients recovering from a wide range of musculoskeletal injuries, helping them reduce pain, restore movement, and return to the activities that define their daily lives. Her approach combines hands-on manual therapy techniques with individualized therapeutic exercise programming, always with the patient's functional goals as the driving focus.
+
+      Monica has experience treating patients who come to Core Medical Center following workplace injuries, motor vehicle accidents, and post-surgical recovery. She is comfortable navigating the clinical and documentation demands that come with workers' compensation cases, including federal OWCP cases, and she works closely with referring physicians and case managers to ensure that treatment plans are appropriate, well-documented, and aligned with each patient's rehabilitation goals.
+
+      Her work in injury rehabilitation encompasses conditions of the spine, shoulder, knee, hip, and extremities. She uses a combination of therapeutic exercise, joint mobilization, neuromuscular re-education, and functional movement training to help patients progress steadily through their recovery. Monica emphasizes patient education throughout the treatment process, ensuring that patients understand their condition and are equipped to manage their health between sessions.
+
+      Core Medical Center's physical therapy program is integrated within a multidisciplinary setting, and Monica participates actively in that collaborative model. She communicates regularly with chiropractors, occupational therapists, and medical providers within the clinic to coordinate care and share clinical observations that benefit the patient's overall treatment plan.
+
+      Monica is committed to building genuine therapeutic relationships with the patients she serves. She listens carefully, adjusts her approach based on patient feedback and progress, and maintains the kind of consistent presence in the clinic that helps patients feel supported throughout what can be a challenging recovery process.
+
+      Full details regarding Monica's educational background, training history, licensure, and any additional credentials are currently pending verification. Her NPI number is also pending confirmation.
+
+      To schedule a physical therapy evaluation with Monica at Core Medical Center's Blue Springs location, call (816) 229-1941 or use the online scheduling option below.
+
+medical_specialty: "Physical Therapy"
+services_performed:
+  - /physical-therapy/physical-therapy/
+  - /physical-therapy/injury-rehabilitation/
+provider_credentials:
+  - "RPT — Registered Physical Therapist (PENDING verification)"
+  - "NPI Number: PENDING"
+knows_about:
+  - "Physical therapy evaluation and treatment"
+  - "Injury rehabilitation"
+  - "Manual therapy techniques"
+  - "Therapeutic exercise programming"
+  - "Workers' compensation and OWCP rehabilitation"
+  - "Post-surgical physical therapy"
+  - "Spine, shoulder, and extremity rehabilitation"
+  - "Functional movement assessment"
+internal_links:
+  - anchor: "Physical Therapy"
+    url: /physical-therapy/physical-therapy/
+  - anchor: "Injury Rehabilitation"
+    url: /physical-therapy/injury-rehabilitation/
+  - anchor: "Workers' Comp Doctor Kansas City"
+    url: /workers-comp-doctor-kansas-city/
+schema_content_match:
+  person_name: "Monica Cass"
+  job_title: "Physical Therapist"
+  medical_specialty: "Physical Therapy"
+  works_for: "Core Medical Center"
+  address_locality: "Blue Springs"
+  address_region: "MO"
+  telephone: "(816) 229-1941"
+information_requiring_verification:
+  - "RPT designation — granting institution, state licensure details, license number, expiration"
+  - "NPI number"
+  - "Any additional certifications (e.g., OCS, manual therapy certifications)"
+  - "Clinical specialization areas"
+  - "Years of experience"
+---

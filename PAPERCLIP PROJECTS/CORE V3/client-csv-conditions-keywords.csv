@@ -1,0 +1,65 @@
+CORE MEDICAL CENTER — Conditions Keyword Strategy,,,,
+Keyword,Condition,Intent,Priority,Page / Notes
+back pain clinic Kansas City,Back & Neck,Transactional,🔴 Critical,Back pain page — currently #13
+back pain doctor Kansas City,Back & Neck,Transactional,🔴 Critical,Back pain page
+back pain treatment Kansas City,Back & Neck,Transactional,🔴 Critical,Back pain page
+neck pain doctor Kansas City,Back & Neck,Transactional,🔴 Critical,Neck pain page
+neck pain treatment Overland Park,Back & Neck,Transactional,🔴 Critical,Neck pain + OP location
+lower back pain clinic near me,Back & Neck,Transactional,🔴 Critical,GMB + back pain page
+chronic back pain program Kansas City,Back & Neck,Transactional,🟡 High,Chronic back program page
+herniated disc treatment Kansas City,Back & Neck,Transactional,🟡 High,Back pain page
+sciatica treatment Kansas City,Back & Neck,Transactional,🟡 High,Back pain page
+sciatica doctor near me,Back & Neck,Transactional,🟡 High,Back pain page + GMB
+knee pain doctor Kansas City,Knee,Transactional,🔴 Critical,Knee program page
+knee pain treatment Kansas City,Knee,Transactional,🔴 Critical,Knee program page
+knee injection Kansas City,Knee,Transactional,🔴 Critical,Knee/injection page — Meta running
+knee injection near me,Knee,Transactional,🔴 Critical,GMB + knee page
+non-surgical knee treatment Kansas City,Knee,Transactional,🔴 Critical,Knee program page
+bone on bone knee treatment Kansas City,Knee,Transactional,🔴 Critical,Knee program page
+knee osteoarthritis treatment Kansas City,Knee,Transactional,🔴 Critical,Knee program page
+avoid knee surgery Kansas City,Knee,Transactional,🟡 High,Knee program page
+viscosupplementation injection Kansas City,Knee,Transactional,🟡 High,Knee injection page
+car accident clinic Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,Auto accident page — currently #6
+car accident clinic near me,MVA/Auto Accident,Transactional,🔴 Critical,GMB + auto accident page
+auto accident clinic Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,Auto accident page — currently #9
+car accident doctor Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,Auto accident page
+car accident doctor near me,MVA/Auto Accident,Transactional,🔴 Critical,GMB + auto accident page
+car accident injury treatment Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,Auto accident page
+whiplash treatment Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,Auto accident page
+whiplash doctor Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,Auto accident page
+MVA clinic Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,Auto accident/MVA page
+motor vehicle accident doctor Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,MVA page
+auto injury clinic near me,MVA/Auto Accident,Transactional,🔴 Critical,GMB + auto accident page
+personal injury doctor Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,PI/MVA page
+personal injury clinic Kansas City,MVA/Auto Accident,Transactional,🔴 Critical,PI/MVA page
+personal injury doctor near me,MVA/Auto Accident,Transactional,🔴 Critical,GMB + PI page
+concussion treatment Kansas City,TBI / Concussion,Transactional,🔴 Critical,TBI/concussion page
+concussion doctor Kansas City,TBI / Concussion,Transactional,🔴 Critical,TBI page
+concussion clinic near me,TBI / Concussion,Transactional,🔴 Critical,GMB + TBI page
+post concussion treatment Kansas City,TBI / Concussion,Transactional,🟡 High,TBI page
+traumatic brain injury treatment Kansas City,TBI / Concussion,Transactional,🟡 High,TBI program page
+TBI doctor Kansas City,TBI / Concussion,Transactional,🟡 High,TBI page
+post concussion syndrome specialist Kansas City,TBI / Concussion,Transactional,🟡 High,TBI page
+qEEG testing Kansas City,TBI / Concussion,Transactional,🟡 High,Diagnostics + TBI page
+headache treatment Kansas City,Headache / Migraine,Transactional,🟡 High,Headache program page
+migraine treatment Kansas City,Headache / Migraine,Transactional,🟡 High,Headache program page
+chronic headache doctor Kansas City,Headache / Migraine,Transactional,🟡 High,Headache page
+botox for migraines Kansas City,Headache / Migraine,Transactional,🟡 High,Headache page
+neuropathy treatment Kansas City,Neuropathy,Transactional,🟡 High,Neuropathy page — currently #4 on narrow term
+neuropathy doctor Kansas City,Neuropathy,Transactional,🟡 High,Neuropathy page
+peripheral neuropathy treatment Kansas City,Neuropathy,Transactional,🟡 High,Neuropathy page
+joint pain doctor Kansas City,Joint / Arthritis,Transactional,🟡 High,Pain management / joint page
+arthritis treatment Kansas City,Joint / Arthritis,Transactional,🟡 High,Joint/arthritis page
+shoulder pain doctor Kansas City,Joint / Arthritis,Transactional,🟡 High,Pain management page
+hip pain doctor Kansas City,Joint / Arthritis,Transactional,🟡 High,Pain management page
+workers compensation injury Kansas City,State Workers Comp,Transactional,🔴 Critical,State WC page — currently #19
+workers comp doctor Kansas City,State Workers Comp,Transactional,🔴 Critical,State WC page
+workers comp clinic near me,State Workers Comp,Transactional,🔴 Critical,GMB + WC page
+work injury doctor Kansas City,State Workers Comp,Transactional,🔴 Critical,Work injury page
+on the job injury doctor Kansas City,State Workers Comp,Transactional,🔴 Critical,Work injury page
+work injury clinic near me,State Workers Comp,Transactional,🔴 Critical,GMB + work injury page
+Missouri workers compensation doctor,State Workers Comp,Transactional,🟡 High,State WC page
+Kansas workers compensation doctor,State Workers Comp,Transactional,🟡 High,State WC page (OP)
+balance therapy Kansas City,Balance / Fall Prevention,Transactional,🟢 Medium,Balance program page
+vestibular therapy Kansas City,Balance / Fall Prevention,Transactional,🟢 Medium,Balance page
+fall prevention program Kansas City,Balance / Fall Prevention,Transactional,🟢 Medium,Balance program page

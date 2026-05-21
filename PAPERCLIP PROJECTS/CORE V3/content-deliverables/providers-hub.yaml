@@ -1,0 +1,270 @@
+---
+url: /providers/
+page_type: category
+publishDate: 2026-05-19
+lastEdited: 2026-05-19
+canonical: "https://coremedcenter.com/providers/"
+primary_keyword: "doctors blue springs mo"
+secondary_keywords:
+  - "physiatrist blue springs mo"
+  - "chiropractor blue springs mo"
+  - "physical therapist blue springs mo"
+  - "multi-specialty clinic kansas city"
+  - "core medical center providers"
+  - "occupational therapist blue springs"
+  - "functional medicine doctor blue springs mo"
+primary_location: "Blue Springs, MO"
+h1: "Our Providers"
+meta_title: "Our Providers | Core Medical Center | Blue Springs & Overland Park"
+meta_description: "Meet the Core Medical Center team — a physiatrist, three chiropractors, physical therapists, occupational therapist, nurse practitioner, psychologists, and clinical social worker. Blue Springs & Overland Park."
+
+hero:
+  eyebrow: "Meet the Team"
+  headline: "Our Providers"
+  subheadline: "Eleven clinicians spanning physical medicine, chiropractic, physical therapy, occupational therapy, functional medicine, neuropsychology, and behavioral health. One coordinated team. Two Kansas City metro locations."
+  cta_primary: "Request an Appointment"
+  cta_secondary: "Call (816) 229-1941"
+
+sections:
+  - id: intro
+    type: body_copy
+    heading: "A Team Built for Complex, Multi-Discipline Care"
+    content: |
+      Most clinics give you one type of provider and send you elsewhere for everything else. Core Medical Center was built around a different premise: that musculoskeletal pain, neurological injury, occupational illness, and chronic conditions rarely have a single-discipline answer.
+
+      Dr. Paul Doskey, MD, a physiatrist and the clinic's lead physician, assembled a team that can manage the full arc of patient care in-house. The chiropractic physicians handle spinal mechanics and manual therapy. The physical and occupational therapists drive rehabilitation and functional restoration. The nurse practitioner leads functional medicine and allergy services. The neuropsychologist and behavioral health providers address the cognitive and emotional dimensions of injury and chronic illness. Every provider works in the same clinical environment and communicates across disciplines — not through referral letters, but directly.
+
+      Core Medical Center serves patients at its primary location in Blue Springs, MO, near Fleming Park and Lake Jacomo, and at its Overland Park, KS location serving Johnson County and the southern Kansas City metro.
+
+  - id: physician
+    type: provider_group
+    heading: "Physical Medicine and Rehabilitation"
+    providers:
+      - name: "Dr. Paul Doskey, MD"
+        credentials: "MD — Physiatrist"
+        role: "Lead Physician"
+        specialty: "Physical Medicine and Rehabilitation, Pain Management, Occupational Medicine"
+        summary: "Dr. Doskey is a physiatrist — a physician specializing in physical medicine and rehabilitation — and the clinical anchor of Core Medical Center. He manages pain, musculoskeletal injury, nerve conditions, and OWCP federal workers' compensation cases. As lead physician, he coordinates care across all specialties within the practice."
+        locations:
+          - "Blue Springs, MO"
+          - "Overland Park, KS"
+        profile_url: "/providers/dr-paul-doskey-md/"
+
+  - id: chiropractic
+    type: provider_group
+    heading: "Chiropractic"
+    providers:
+      - name: "Dr. Aston Goldsworthy, DC, MSN, FNP-BC"
+        credentials: "DC, MSN, FNP-BC"
+        role: "Chiropractic Team Lead"
+        specialty: "Chiropractic, Family Nurse Practitioner"
+        summary: "Dr. Aston Goldsworthy holds dual credentials as a Doctor of Chiropractic and a board-certified Family Nurse Practitioner with a Master of Science in Nursing. He leads the chiropractic team at Core Medical Center, providing spinal adjustments, spinal decompression, and headache treatment while bringing a medical nursing perspective to complex musculoskeletal cases."
+        locations:
+          - "Blue Springs, MO"
+          - "Overland Park, KS"
+        profile_url: "/providers/dr-aston-goldsworthy/"
+
+      - name: "Dr. Patrick Goldsworthy, DC"
+        credentials: "DC"
+        role: "Chiropractor"
+        specialty: "Chiropractic"
+        summary: "Dr. Patrick Goldsworthy is a Doctor of Chiropractic at Core Medical Center's Blue Springs location, providing chiropractic spinal manipulation and nonsurgical spinal decompression to patients managing back pain, neck pain, disc injuries, and injury-related musculoskeletal conditions."
+        locations:
+          - "Blue Springs, MO"
+        profile_url: "/providers/dr-patrick-goldsworthy/"
+
+      - name: "Dr. Devyn Chapman, DC"
+        credentials: "DC"
+        role: "Chiropractor"
+        specialty: "Chiropractic"
+        summary: "Dr. Devyn Chapman is a Doctor of Chiropractic serving patients at Core Medical Center's Overland Park, Kansas location. He evaluates and treats neck pain, back pain, headaches, and musculoskeletal injuries with a thorough, patient-focused approach within the clinic's multidisciplinary care model."
+        locations:
+          - "Overland Park, KS"
+        profile_url: "/providers/dr-devyn-chapman/"
+
+  - id: physical_therapy
+    type: provider_group
+    heading: "Physical Therapy"
+    providers:
+      - name: "Matt Elniff, PT, MPT, FAAOMPT"
+        credentials: "PT, MPT, FAAOMPT"
+        role: "Lead Physical Therapist"
+        specialty: "Orthopedic Manual Physical Therapy"
+        summary: "Matt Elniff holds the FAAOMPT designation — Fellow of the American Academy of Orthopaedic Manual Physical Therapists — one of the highest post-professional credentials available in physical therapy. He leads the PT team at Core Medical Center, specializing in manual therapy, work injury rehabilitation, post-surgical recovery, and functional movement assessment."
+        locations:
+          - "Blue Springs, MO"
+          - "Overland Park, KS"
+        profile_url: "/providers/matt-elniff/"
+
+      - name: "Monica Cass, RPT"
+        credentials: "RPT"
+        role: "Physical Therapist"
+        specialty: "Physical Therapy, Injury Rehabilitation"
+        summary: "Monica Cass is a registered physical therapist at Core Medical Center in Blue Springs, providing individualized therapeutic exercise programming and manual therapy for patients recovering from musculoskeletal injuries, workplace accidents, and motor vehicle collisions. She works collaboratively within the clinic's multi-specialty team."
+        locations:
+          - "Blue Springs, MO"
+        profile_url: "/providers/monica-cass/"
+
+  - id: occupational_therapy
+    type: provider_group
+    heading: "Occupational Therapy"
+    providers:
+      - name: "Carleigh Emanuel, OTD, OTR/L"
+        credentials: "OTD, OTR/L"
+        role: "Occupational Therapist"
+        specialty: "Occupational Therapy, Work Conditioning and Hardening"
+        summary: "Carleigh Emanuel is a doctoral-level, registered and licensed occupational therapist at Core Medical Center. She specializes in work conditioning and hardening programs, upper extremity rehabilitation, and functional capacity assessment for patients preparing to return to work after injury. Her doctoral training brings advanced clinical reasoning to complex occupational rehabilitation cases."
+        locations:
+          - "Blue Springs, MO"
+        profile_url: "/providers/carleigh-emanuel/"
+
+  - id: functional_medicine_np
+    type: provider_group
+    heading: "Functional Medicine and Wellness"
+    providers:
+      - name: "Kristina Mitchell, DNP, FNP-C"
+        credentials: "DNP, FNP-C"
+        role: "Family Nurse Practitioner"
+        specialty: "Functional Medicine, Allergy Testing, Wellness"
+        summary: "Kristina Mitchell is a doctoral-level, board-certified family nurse practitioner at Core Medical Center specializing in functional medicine and comprehensive wellness care. She conducts advanced laboratory testing, allergy and food sensitivity evaluations, and builds root-cause treatment plans for patients whose conventional care has not produced satisfactory answers."
+        locations:
+          - "Blue Springs, MO"
+        profile_url: "/providers/kristina-mitchell/"
+
+  - id: behavioral_health
+    type: provider_group
+    heading: "Behavioral Health and Neuropsychology"
+    providers:
+      - name: "C. Alan Hopewell, Ph.D., MP, ABPP, Fellow"
+        credentials: "Ph.D., MP, ABPP, Fellow"
+        role: "Neuropsychologist"
+        specialty: "Neuropsychology, TBI Evaluation, OWCP Psychological Assessment"
+        summary: "Dr. C. Alan Hopewell is a board-certified neuropsychologist and Fellow of the American Board of Professional Psychology. He specializes in traumatic brain injury evaluation, post-concussion assessment, and OWCP psychological evaluations for federal employees. His comprehensive neuropsychological testing provides the documented clinical foundation that treatment teams and federal agencies require."
+        locations:
+          - "Blue Springs, MO"
+        profile_url: "/providers/c-alan-hopewell/"
+
+      - name: "Dr. Jack Currin, Ph.D."
+        credentials: "Ph.D."
+        role: "Psychologist"
+        specialty: "Psychology, Behavioral Health"
+        summary: "Dr. Jack Currin is a licensed psychologist at Core Medical Center providing behavioral health services to patients managing the psychological dimensions of injury, chronic pain, and life disruption. He integrates within the clinic's multidisciplinary team to ensure that anxiety, depression, and trauma-related responses are addressed as part of each patient's recovery plan."
+        locations:
+          - "Blue Springs, MO"
+        profile_url: "/providers/dr-jack-currin/"
+
+      - name: "Amanda Spiegel, LMSW, LCSW"
+        credentials: "LMSW, LCSW"
+        role: "Licensed Clinical Social Worker"
+        specialty: "Clinical Social Work, Chronic Pain Counseling, OWCP Psychological Support"
+        summary: "Amanda Spiegel is a licensed clinical social worker at Core Medical Center specializing in chronic pain counseling, post-injury trauma, PTSD, and OWCP psychological claims documentation. She works within the clinic's integrated care model to address the emotional and psychological weight that frequently accompanies physical injury and prolonged recovery."
+        locations:
+          - "Blue Springs, MO"
+        profile_url: "/providers/amanda-spiegel/"
+
+  - id: locations
+    type: locations_block
+    heading: "Two Locations. One Coordinated Team."
+    locations:
+      - name: "Blue Springs, MO (Primary)"
+        address: "1131 W Main St Suite C, Blue Springs, MO 64015"
+        phone: "(816) 229-1941"
+        note: "Primary location. Near Fleming Park and Lake Jacomo. Full multi-specialty team on-site."
+      - name: "Overland Park, KS"
+        address: "Overland Park, KS"
+        phone: "(913) 386-5581"
+        note: "Serving Johnson County and the southern Kansas City metro."
+
+  - id: cta
+    type: cta_block
+    heading: "Schedule with the Right Provider"
+    content: "Not sure which provider to see first? Call our Blue Springs clinic at (816) 229-1941 or our Overland Park clinic at (913) 386-5581 and describe your situation. Our front desk can direct you to the appropriate provider or to Dr. Doskey for a comprehensive initial evaluation."
+    cta_primary: "Request an Appointment"
+    cta_secondary: "Call (816) 229-1941"
+
+faq:
+  - question: "How do I know which provider to see at Core Medical Center?"
+    answer: "Call the clinic and describe your symptoms or situation. For most new patients, a visit with Dr. Paul Doskey, MD, provides a comprehensive entry point — he evaluates your condition and coordinates referrals within the team as needed. Patients with specific known needs (chiropractic, physical therapy, behavioral health) can be scheduled directly with that provider."
+  - question: "Do all providers work at both locations?"
+    answer: "Some providers see patients at both the Blue Springs and Overland Park locations. Others are primarily based at Blue Springs. Dr. Devyn Chapman serves the Overland Park clinic as the primary chiropractic provider there. Call either location to confirm provider availability and scheduling."
+  - question: "Does Core Medical Center accept new patients?"
+    answer: "Yes. Both the Blue Springs and Overland Park locations are accepting new patients across all specialties. Workers' compensation, OWCP federal injury, auto accident, and self-pay patients are welcome."
+  - question: "Are all eleven providers in-house or do they work as referral partners?"
+    answer: "All listed providers are part of the Core Medical Center clinical team. They work in the same clinical environment, share documentation, and communicate directly about shared patients. This is a true multi-specialty practice, not a referral network."
+  - question: "What is the advantage of seeing multiple specialists at one clinic?"
+    answer: "Coordination. When your chiropractor, physical therapist, and physician are treating you in the same building under a shared treatment philosophy, they respond to your progress in real time. There is no delay waiting for records to travel between separate offices, no miscommunication between providers who have never spoken, and no duplication of diagnostic testing."
+
+institutional_anchors:
+  - name: "Fleming Park"
+    visible_phrasing: "Blue Springs, MO, near Fleming Park and Lake Jacomo"
+    section_placement: locations_block
+
+testimonials: []
+
+internal_links:
+  - url: /providers/dr-paul-doskey-md/
+    label: "Dr. Paul Doskey, MD"
+    relationship: child_provider
+  - url: /providers/dr-aston-goldsworthy/
+    label: "Dr. Aston Goldsworthy, DC, MSN, FNP-BC"
+    relationship: child_provider
+  - url: /providers/dr-patrick-goldsworthy/
+    label: "Dr. Patrick Goldsworthy, DC"
+    relationship: child_provider
+  - url: /providers/dr-devyn-chapman/
+    label: "Dr. Devyn Chapman, DC"
+    relationship: child_provider
+  - url: /providers/matt-elniff/
+    label: "Matt Elniff, PT, MPT, FAAOMPT"
+    relationship: child_provider
+  - url: /providers/monica-cass/
+    label: "Monica Cass, RPT"
+    relationship: child_provider
+  - url: /providers/carleigh-emanuel/
+    label: "Carleigh Emanuel, OTD, OTR/L"
+    relationship: child_provider
+  - url: /providers/kristina-mitchell/
+    label: "Kristina Mitchell, DNP, FNP-C"
+    relationship: child_provider
+  - url: /providers/c-alan-hopewell/
+    label: "C. Alan Hopewell, Ph.D., MP, ABPP, Fellow"
+    relationship: child_provider
+  - url: /providers/dr-jack-currin/
+    label: "Dr. Jack Currin, Ph.D."
+    relationship: child_provider
+  - url: /providers/amanda-spiegel/
+    label: "Amanda Spiegel, LMSW, LCSW"
+    relationship: child_provider
+  - url: /about/
+    label: "About Core Medical Center"
+    relationship: sibling
+  - url: /contact/
+    label: "Contact and Locations"
+    relationship: sibling
+
+schema_content_match:
+  page_type: "MedicalOrganization"
+  organization_name: "Core Medical Center"
+  provider_count: 11
+  specialties:
+    - "Physical Medicine and Rehabilitation"
+    - "Chiropractic"
+    - "Physical Therapy"
+    - "Occupational Therapy"
+    - "Functional Medicine"
+    - "Family Nurse Practitioner"
+    - "Neuropsychology"
+    - "Psychology"
+    - "Clinical Social Work"
+  location_primary: "Blue Springs, MO"
+  location_secondary: "Overland Park, KS"
+
+information_requiring_verification:
+  - "Confirm provider count is exactly 11 and no providers have been added or departed since this file was drafted."
+  - "Confirm Dr. Devyn Chapman serves Overland Park exclusively or also sees patients in Blue Springs."
+  - "Confirm Dr. Paul Doskey, Dr. Aston Goldsworthy, and Matt Elniff each serve both locations."
+  - "Confirm Monica Cass serves Blue Springs only or also Overland Park."
+  - "Verify all provider profile page URLs are live and slug-stable before publishing this hub."
+  - "Confirm Amanda Spiegel carries both LMSW and LCSW concurrently (some practitioners retire the LMSW once LCSW is issued)."
+  - "Add Overland Park street address when confirmed."
+---

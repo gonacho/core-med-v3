@@ -1,0 +1,246 @@
+---
+url: /about/
+page_type: about
+publishDate: 2026-05-19
+lastEdited: 2026-05-19
+canonical: "https://coremedcenter.com/about/"
+primary_keyword: "Core Medical Center"
+secondary_keywords:
+  - "multi-specialty clinic Blue Springs MO"
+  - "multi-specialty clinic Overland Park KS"
+  - "integrated medical care Kansas City"
+  - "physiatrist Blue Springs"
+  - "physical medicine and rehabilitation Kansas City"
+primary_location: "Blue Springs, MO"
+h1: "About Core Medical Center"
+meta_title: "About Core Medical Center | Blue Springs & Overland Park"
+meta_description: "Core Medical Center is a multi-specialty clinic serving Blue Springs, MO and Overland Park, KS. Meet our 11-provider team and learn about our integrated care philosophy."
+
+hero:
+  heading: "About Core Medical Center"
+  subheading: "Integrated, multi-specialty care for the Kansas City region — built around the patient, not the specialty."
+  image_alt: "Core Medical Center team at Blue Springs and Overland Park clinics"
+
+sections:
+  - id: practice-history
+    type: text
+    heading: "A Practice Built on Coordination"
+    content: |
+      Core Medical Center was founded with a straightforward premise: patients with complex musculoskeletal and neurological conditions deserve access to multiple disciplines under one roof, guided by a single clinical plan. Too often, injured workers, auto accident survivors, and patients managing chronic pain cycle through disconnected specialists with no shared communication and no unified strategy. Core Medical Center was created to solve that problem.
+
+      Operating from two locations — Blue Springs, Missouri and Overland Park, Kansas — Core Medical Center serves patients across the greater Kansas City metro area. The Blue Springs clinic sits near Fleming Park and Lake Jacomo, making it accessible to patients from the eastern Jackson County corridor. The Overland Park location extends the practice's reach into Johnson County and the southern Kansas City suburbs.
+
+      # FLAG FOR VERIFICATION: Practice founding year, original location history, and any named founders beyond the current provider roster.
+
+  - id: multi-specialty-model
+    type: text
+    heading: "What Multi-Specialty Care Actually Means"
+    content: |
+      The term "multi-specialty clinic" is used loosely in healthcare marketing. At Core Medical Center, it has a specific meaning: disciplines that communicate, coordinate, and co-manage patient care within the same clinical environment.
+
+      When a patient presents with a herniated disc following a workplace injury, a physiatrist may oversee the medical management, a physical therapist designs a functional rehabilitation protocol, a chiropractor addresses spinal mechanics, and a licensed clinical social worker supports the psychological dimensions of chronic pain — all reporting within the same plan of care. That is the model Core Medical Center runs.
+
+      This approach is particularly valuable for patients navigating workers' compensation claims, federal OWCP cases, personal injury situations, and post-surgical recovery. These populations often require documentation, coordination between clinical and legal timelines, and the ability to escalate or de-escalate care intensity quickly. A multi-specialty structure makes that possible.
+
+      The clinical disciplines represented at Core Medical Center include:
+
+      - Physical Medicine and Rehabilitation (Physiatry)
+      - Neuropsychology
+      - Physical Therapy (including FAAOMPT-certified manual therapy)
+      - Chiropractic Medicine
+      - Occupational Therapy
+      - Psychology
+      - Licensed Clinical Social Work
+      - Nurse Practitioner / Functional Medicine
+
+  - id: provider-team
+    type: team
+    heading: "Meet the Core Medical Center Team"
+    content: |
+      Core Medical Center's clinical team spans eleven providers across medicine, therapy, behavioral health, and nursing. Each provider brings specialized training and works within a coordinated care framework.
+
+    providers:
+      - name: "Dr. Paul Doskey, MD"
+        credentials: "MD"
+        specialty: "Physical Medicine and Rehabilitation (Physiatry)"
+        role: "Lead Physician"
+        summary: >
+          Dr. Doskey is a board-certified physiatrist and the lead physician at Core Medical Center. He specializes in musculoskeletal medicine, pain management, and occupational medicine, including OWCP case management. As the clinical anchor of the practice, he oversees the medical direction of patient care across both locations.
+        profile_url: /providers/dr-paul-doskey-md/
+
+      - name: "C. Alan Hopewell, Ph.D., MP, ABPP, Fellow"
+        credentials: "Ph.D., MP, ABPP, Fellow"
+        specialty: "Neuropsychology"
+        summary: >
+          Dr. Hopewell is a board-certified neuropsychologist with fellowship standing. He provides neuropsychological evaluation and consultation for patients experiencing cognitive, behavioral, and psychological sequelae of brain injury, chronic pain, and occupational exposure.
+
+      - name: "Matt Elniff, PT, MPT, FAAOMPT"
+        credentials: "PT, MPT, FAAOMPT"
+        specialty: "Physical Therapy, Orthopedic Manual Therapy"
+        summary: >
+          Matt Elniff is a fellowship-trained physical therapist holding the FAAOMPT designation — the highest credential available in orthopedic manual physical therapy. He specializes in manual therapy techniques and injury rehabilitation for musculoskeletal conditions across a broad patient population.
+        profile_url: /providers/matt-elniff/
+
+      - name: "Dr. Aston Goldsworthy, DC, MSN, FNP-BC"
+        credentials: "DC, MSN, FNP-BC"
+        specialty: "Chiropractic Medicine, Family Nurse Practitioner"
+        summary: >
+          Dr. Aston Goldsworthy holds a dual credential that is uncommon in clinical practice: Doctor of Chiropractic alongside a Master of Science in Nursing with board certification as a Family Nurse Practitioner. He leads the chiropractic team at Core Medical Center and brings a uniquely integrative perspective to spinal care and patient management.
+        profile_url: /providers/dr-aston-goldsworthy/
+
+      - name: "Dr. Jack Currin, Ph.D."
+        credentials: "Ph.D."
+        specialty: "Psychology"
+        summary: >
+          Dr. Currin provides psychological services for patients dealing with the emotional and cognitive dimensions of injury, chronic pain, and rehabilitation. His work supports patients through the behavioral health aspects of recovery, including pain coping, adjustment to functional limitations, and return-to-work readiness.
+
+      - name: "Carleigh Emanuel, OTD, OTR/L"
+        credentials: "OTD, OTR/L"
+        specialty: "Occupational Therapy"
+        summary: >
+          Carleigh Emanuel is a doctoral-level occupational therapist who focuses on restoring patients' ability to perform meaningful daily activities and job-specific tasks following injury or illness. Her work is particularly relevant for injured workers navigating functional limitations and return-to-duty requirements.
+
+      - name: "Monica Cass, RPT"
+        credentials: "RPT"
+        specialty: "Physical Therapy"
+        summary: >
+          Monica Cass is a registered physical therapist contributing to Core Medical Center's rehabilitation programming. She works with patients across a range of musculoskeletal conditions to restore strength, mobility, and function.
+
+      - name: "Amanda Spiegel, LMSW, LCSW"
+        credentials: "LMSW, LCSW"
+        specialty: "Licensed Clinical Social Work"
+        summary: >
+          Amanda Spiegel is a licensed clinical social worker who addresses the psychosocial dimensions of patient care. She provides support for patients managing the stressors associated with injury, workers' compensation proceedings, and chronic conditions — bridging clinical care with practical and emotional resources.
+
+      - name: "Dr. Patrick Goldsworthy, DC"
+        credentials: "DC"
+        specialty: "Chiropractic Medicine"
+        summary: >
+          Dr. Patrick Goldsworthy is a Doctor of Chiropractic who contributes to Core Medical Center's spinal care and musculoskeletal treatment programs. He works alongside the chiropractic team to deliver hands-on care for patients with spine-related conditions, disc injuries, and post-accident complaints.
+
+      - name: "Dr. Devyn Chapman, DC"
+        credentials: "DC"
+        specialty: "Chiropractic Medicine"
+        summary: >
+          Dr. Devyn Chapman is a Doctor of Chiropractic practicing at Core Medical Center. He focuses on chiropractic evaluation and treatment for musculoskeletal conditions, with particular attention to spinal mechanics and injury recovery.
+
+      - name: "Kristina Mitchell, DNP, FNP-C"
+        credentials: "DNP, FNP-C"
+        specialty: "Nurse Practitioner, Functional Medicine"
+        summary: >
+          Kristina Mitchell is a Doctor of Nursing Practice and board-certified Family Nurse Practitioner who brings a functional medicine orientation to patient care. She addresses the underlying physiological and lifestyle factors that influence patient health, pain, and recovery, complementing the rehabilitative focus of the broader team.
+
+  - id: locations
+    type: locations
+    heading: "Two Locations Serving the Kansas City Metro"
+    content: |
+      Core Medical Center operates from two clinical locations designed to serve patients across the broader Kansas City region.
+
+      The Blue Springs clinic at 1131 W Main St Suite C is convenient to patients from Blue Springs, Independence, Lee's Summit, and eastern Jackson County. It sits near Fleming Park and Lake Jacomo, in a well-traveled corridor of the W Main Street commercial district.
+
+      The Overland Park clinic at 10520 Barkley St Suite 120 serves patients from Overland Park, Lenexa, Shawnee, Olathe, and the broader Johnson County area, as well as patients from the Kansas side of the metropolitan area who prefer a southern Johnson County location.
+
+    locations:
+      - name: "Blue Springs"
+        address: "1131 W Main St Suite C"
+        city: "Blue Springs"
+        state: "MO"
+        zip: "64015"
+        phone: "(816) 229-1941"
+        nearby_landmarks: ["Fleming Park", "Lake Jacomo"]
+
+      - name: "Overland Park"
+        address: "10520 Barkley St Suite 120"
+        city: "Overland Park"
+        state: "KS"
+        zip: "66212"
+        phone: "(913) 386-5581"
+
+  - id: community
+    type: text
+    heading: "Rooted in the Kansas City Community"
+    content: |
+      Core Medical Center's patient population reflects the working communities of the Kansas City metro. The practice has a particular concentration of experience with federal workers, postal employees, transportation security workers, first responders, and tradespeople who sustain occupational injuries and require medically sound, documentation-supported care to navigate their recovery and their claims.
+
+      The geographic range of Core Medical Center's two locations reflects a deliberate commitment to accessibility. Workers from Blue Springs and eastern Jackson County do not need to travel into the urban core for specialized physiatric and rehabilitative care. Johnson County residents and workers have a local option in Overland Park. The result is that more patients — across the metro — can access the coordinated, multi-discipline care that complex injuries require.
+
+      # FLAG FOR VERIFICATION: Any specific community partnerships, sponsorships, or named involvement in local organizations should be confirmed with the practice before publishing.
+
+  - id: philosophy
+    type: text
+    heading: "The Core Medical Philosophy"
+    content: |
+      At the center of Core Medical Center's clinical model is a belief that the most effective care is also the most coordinated care. Injuries do not present in single-discipline boxes, and neither should treatment.
+
+      A patient recovering from a lumbar injury, for example, may need pain management from a physiatrist, manual therapy from a physical therapist, spinal manipulation from a chiropractor, functional task retraining from an occupational therapist, and psychological support from a psychologist or social worker — all working from the same functional goal: a meaningful return to work and life. When those providers share a clinical environment, share patient records, and communicate directly, that goal is far more achievable.
+
+      Core Medical Center does not rely on referral networks between independent offices to achieve coordination. The coordination is structural, built into how the practice operates. Patients spend less time coordinating their own care and more time focused on recovery. Referring physicians, attorneys, and case managers receive unified, consistent clinical documentation. And outcomes reflect the cumulative effect of disciplines working in alignment.
+
+      This is what Core Medical Center offers: not a directory of specialists in a shared building, but a genuinely integrated clinical team operating with shared purpose.
+
+faq: []
+
+institutional_anchors:
+  - "Physical Medicine and Rehabilitation"
+  - "Orthopedic Manual Physical Therapy (FAAOMPT)"
+  - "Neuropsychology (ABPP Board Certified)"
+  - "American Board of Physical Medicine and Rehabilitation"
+
+testimonials: []
+
+internal_links:
+  - anchor: "pain management"
+    url: /physical-medicine/pain-management/
+  - anchor: "physical therapy"
+    url: /physical-therapy/physical-therapy/
+  - anchor: "chiropractic care"
+    url: /chiropractic/chiropractic-adjustment/
+  - anchor: "occupational medicine"
+    url: /occupational-medicine/owcp-doctor-kansas-city/
+  - anchor: "OWCP doctor Kansas City"
+    url: /occupational-medicine/owcp-doctor-kansas-city/
+  - anchor: "contact us"
+    url: /contact/
+
+schema_content_match:
+  schema_type: "MedicalOrganization"
+  name: "Core Medical Center"
+  url: "https://coremedcenter.com"
+  description: "Multi-specialty medical clinic offering physical medicine, chiropractic, physical therapy, occupational therapy, neuropsychology, and behavioral health services in Blue Springs, MO and Overland Park, KS."
+  location:
+    - type: "MedicalClinic"
+      name: "Core Medical Center — Blue Springs"
+      address:
+        streetAddress: "1131 W Main St Suite C"
+        addressLocality: "Blue Springs"
+        addressRegion: "MO"
+        postalCode: "64015"
+      telephone: "(816) 229-1941"
+    - type: "MedicalClinic"
+      name: "Core Medical Center — Overland Park"
+      address:
+        streetAddress: "10520 Barkley St Suite 120"
+        addressLocality: "Overland Park"
+        addressRegion: "KS"
+        postalCode: "66212"
+      telephone: "(913) 386-5581"
+  medicalSpecialty:
+    - "Physical Medicine and Rehabilitation"
+    - "Chiropractic"
+    - "Physical Therapy"
+    - "Occupational Therapy"
+    - "Neuropsychology"
+    - "Psychology"
+    - "Family Medicine"
+    - "Functional Medicine"
+
+information_requiring_verification:
+  - field: "practice_history"
+    note: "Founding year, original location, and founding narrative need confirmation from practice ownership before publishing."
+  - field: "community_involvement"
+    note: "Any specific named community partnerships, sponsorships, or local organization affiliations must be confirmed. Placeholder language used."
+  - field: "provider_bios"
+    note: "Individual provider summaries are based on credential analysis. Each provider should review and approve their own description."
+  - field: "provider_c_alan_hopewell_specialty_scope"
+    note: "Clinical focus areas for Dr. Hopewell are inferred from credentials. Confirm scope of services provided at Core Medical Center."
+---

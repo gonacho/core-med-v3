@@ -1,0 +1,83 @@
+---
+url: /providers/kristina-mitchell/
+page_type: provider
+publishDate: 2026-05-19
+lastEdited: 2026-05-19
+canonical: "https://coremedcenter.com/providers/kristina-mitchell/"
+primary_keyword: "Kristina Mitchell DNP FNP-C family nurse practitioner Blue Springs MO"
+secondary_keywords:
+  - "Kristina Mitchell nurse practitioner Kansas City"
+  - "functional medicine Blue Springs MO"
+  - "FNP-C Blue Springs"
+  - "allergy testing Kansas City"
+  - "functional medicine nurse practitioner Kansas City"
+primary_location: "Blue Springs, MO"
+h1: "Kristina Mitchell, DNP, FNP-C"
+meta_title: "Kristina Mitchell, DNP, FNP-C | Core Medical Center"
+meta_description: "Kristina Mitchell is a doctoral-level family nurse practitioner at Core Medical Center in Blue Springs, MO, specializing in functional medicine and allergy testing for Kansas City patients."
+hero:
+  eyebrow: "Our Providers"
+  headline: "Kristina Mitchell, DNP, FNP-C"
+  subheadline: "Doctoral-level family nurse practitioner specializing in functional medicine and comprehensive wellness care in Blue Springs, MO"
+  cta_primary: "Schedule an Appointment"
+  cta_secondary: "Call (816) 229-1941"
+sections:
+  - heading: "About Kristina"
+    body: |
+      Kristina Mitchell is a doctoral-level, board-certified family nurse practitioner at Core Medical Center in Blue Springs, Missouri, where she provides functional medicine and comprehensive wellness care to patients across the Kansas City metro area. Her practice is defined by a commitment to understanding the root causes of a patient's health challenges rather than simply addressing symptoms in isolation.
+
+      Kristina's approach to functional medicine begins with a detailed patient history and an in-depth conversation about lifestyle, nutrition, stress, sleep, and environmental factors that can contribute to chronic health issues. She uses advanced and targeted laboratory testing to identify underlying imbalances in hormonal function, gut health, immune regulation, inflammatory markers, and nutrient status. These findings guide individualized treatment plans that may include nutritional strategies, supplement protocols, lifestyle modifications, and targeted medical interventions.
+
+      Allergy testing is another core component of Kristina's practice. Many patients presenting with fatigue, digestive complaints, skin reactions, congestion, and other non-specific symptoms are surprised to learn that unidentified food or environmental sensitivities are a contributing factor. Kristina offers comprehensive allergy and sensitivity testing and works with patients to implement practical changes based on their results.
+
+      Kristina approaches every patient relationship with genuine curiosity and attentiveness. She takes time during appointments, listens without rushing, and ensures that patients understand what their test results mean and what their options are. Her style is collaborative, treating patients as active participants in their own health rather than passive recipients of care.
+
+      Her doctoral-level training in advanced practice nursing provides the clinical foundation for the complex, systems-level thinking that functional medicine requires. She remains committed to continuing education and integrating current research into her clinical practice.
+
+      Kristina sees patients at Core Medical Center's Blue Springs, Missouri location. Her practice is well-suited to patients who have not found satisfactory answers through conventional approaches and who are looking for a provider willing to look deeper.
+
+      Full details regarding Kristina's educational background, training history, licensure specifics, and any additional credentials are currently pending verification. Her NPI number is also pending confirmation.
+
+      To schedule a functional medicine or allergy testing appointment with Kristina, call (816) 229-1941 or use the online scheduling option below.
+
+medical_specialty: "Family Nurse Practitioner, Functional Medicine"
+services_performed:
+  - /wellness/functional-medicine/
+  - /wellness/allergy-testing-kansas-city/
+provider_credentials:
+  - "DNP — Doctor of Nursing Practice (PENDING verification — institution and year)"
+  - "FNP-C — Family Nurse Practitioner, Certified (PENDING verification — certifying body and year)"
+  - "NPI Number: PENDING"
+knows_about:
+  - "Functional medicine evaluation and treatment"
+  - "Advanced laboratory testing and interpretation"
+  - "Allergy and food sensitivity testing"
+  - "Hormone and metabolic health"
+  - "Gut health and microbiome"
+  - "Nutritional and lifestyle medicine"
+  - "Chronic fatigue and inflammatory conditions"
+  - "Root-cause health assessment"
+internal_links:
+  - anchor: "Functional Medicine"
+    url: /wellness/functional-medicine/
+  - anchor: "Allergy Testing Kansas City"
+    url: /wellness/allergy-testing-kansas-city/
+  - anchor: "Chronic Pain"
+    url: /condition-chronic-pain/
+schema_content_match:
+  person_name: "Kristina Mitchell"
+  job_title: "Family Nurse Practitioner"
+  medical_specialty: "Family Medicine, Functional Medicine"
+  works_for: "Core Medical Center"
+  address_locality: "Blue Springs"
+  address_region: "MO"
+  telephone: "(816) 229-1941"
+information_requiring_verification:
+  - "DNP — granting institution and year of conferral"
+  - "FNP-C — certifying body (ANCC or AANP), certification number, expiration"
+  - "State advanced practice nursing licensure — state, license number, expiration"
+  - "NPI number"
+  - "Any additional certifications (e.g., functional medicine training programs, IFM)"
+  - "Prescriptive authority details"
+seo_notes: "Provider is currently ranking #9 for branded keyword 'kristina mitchell' (210 monthly search volume). Maintain exact name match in H1, canonical URL, and schema person_name. Do not alter the slug or canonical path."
+---

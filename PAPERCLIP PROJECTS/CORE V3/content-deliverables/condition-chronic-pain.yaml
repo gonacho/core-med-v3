@@ -1,0 +1,205 @@
+---
+url: /conditions/chronic-pain/
+page_type: condition
+publishDate: 2026-05-19
+lastEdited: 2026-05-19
+canonical: "https://coremedcenter.com/conditions/chronic-pain/"
+primary_keyword: "chronic pain treatment kansas city"
+secondary_keywords:
+  - "chronic pain doctor blue springs mo"
+  - "chronic pain management kansas city"
+  - "biopsychosocial pain treatment kansas city"
+  - "pain specialist blue springs mo"
+  - "functional medicine chronic pain kansas city"
+primary_location: "Blue Springs, MO"
+h1: "Chronic Pain Treatment in Blue Springs"
+meta_title: "Chronic Pain Treatment in Blue Springs | Core Medical"
+meta_description: "Chronic pain affects your body, mind, and daily life. Core Medical Center in Blue Springs offers integrated pain management, behavioral health, PT, and functional medicine."
+hero:
+  eyebrow: "Conditions We Treat"
+  headline: "Chronic Pain Treatment in Blue Springs"
+  subheadline: "Integrated care addressing the physical, neurological, and psychological dimensions of chronic pain — because pain that lasts this long rarely has a single cause."
+  cta_primary: "Schedule Your Evaluation"
+  cta_secondary: "Call (816) 229-1941"
+
+tldr: "Chronic pain — pain lasting more than 12 weeks — changes the nervous system, affects mental health, and reduces quality of life in ways that a single-discipline approach rarely resolves. Core Medical Center addresses chronic pain through a biopsychosocial model: pain management with Dr. Paul Doskey MD, physical therapy, behavioral health integration, and functional medicine working as a coordinated team."
+
+sections:
+  - id: opening
+    type: body_copy
+    heading: null
+    content: |
+      You have explained your pain to more providers than you can count. You have heard "we cannot find anything on the imaging" and "you just need to manage it." You may have been handed prescriptions, referred to a specialist, discharged from physical therapy before you were ready, or told to learn to live with it. None of that is acceptable care. And none of it reflects what the science of chronic pain actually tells us.
+
+      Chronic pain is not just acute pain that kept going. After approximately three months, pain that persists begins to change the nervous system itself — sensitizing pain pathways, altering how the brain processes signals, and engaging neurological and psychological mechanisms that were never part of the original injury. This is called central sensitization, and it explains why chronic pain often seems disproportionate to whatever structural finding exists, or why it continues even when a structural problem has been addressed.
+
+      At Core Medical Center, we take chronic pain seriously — which means treating it as the complex, multidimensional condition it is. Dr. Paul Doskey, MD, leads our physical medicine and pain management team. Our physical therapists, behavioral health providers, and functional medicine practitioners work alongside him. Chronic pain that has not responded to single-discipline care often responds powerfully to this kind of integration.
+
+  - id: understanding
+    type: answer_capsule
+    heading: "Understanding Chronic Pain"
+    content: |
+      Chronic pain is defined as pain persisting beyond 12 weeks, beyond the normal healing time for an acute injury or illness. It may arise from a specific identifiable cause — ongoing structural pathology, nerve damage, inflammatory disease — or it may persist through neurological mechanisms after the original tissue injury has resolved.
+
+      The biopsychosocial model of chronic pain, now the consensus framework in pain medicine, recognizes that three dimensions interact in every chronic pain presentation. The biological dimension includes structural pathology, nerve sensitization, and inflammatory processes. The psychological dimension includes anxiety, depression, catastrophizing, and learned pain behaviors that amplify or perpetuate pain signals. The social dimension includes occupational factors, family dynamics, activity avoidance, and social isolation. Effective chronic pain treatment must address all three dimensions. Treating only the biological while ignoring the psychological and social consistently produces inferior outcomes.
+
+  - id: causes
+    type: h3_blocks
+    heading: "Common Causes of Chronic Pain"
+    blocks:
+      - heading: "Persistent Structural Pathology"
+        content: "Conditions such as degenerative disc disease, spinal stenosis, osteoarthritis, and neuropathy generate ongoing nociceptive input that maintains a pain state. Treatment focuses on reducing the structural load on affected tissues, improving function around them, and when appropriate, using interventional procedures to interrupt the pain signal at its source."
+      - heading: "Central Sensitization"
+        content: "When the central nervous system becomes sensitized from prolonged pain input, the threshold for experiencing pain lowers. Stimuli that would not normally cause pain become painful, and pain that should have resolved continues. Central sensitization is now recognized as a key driver in fibromyalgia, chronic widespread pain, persistent post-surgical pain, and many cases of low back pain and headache."
+      - heading: "Nerve Damage and Neuropathic Pain"
+        content: "Damage to peripheral nerves — from injury, surgery, diabetes, chemotherapy, or compression — can produce chronic burning, shooting, or electric pain that behaves differently from structural pain. Neuropathic pain often requires specific pharmacological management alongside physical and functional rehabilitation approaches."
+      - heading: "Psychological Comorbidities"
+        content: "Anxiety and depression are present in roughly 50% of chronic pain patients — not as character flaws or exaggeration, but as biological consequences of sustained pain on the brain's reward, fear, and stress circuits. When psychological factors are not addressed, physical treatment produces limited results. Behavioral health integration is not optional in comprehensive chronic pain care."
+      - heading: "Inflammatory and Systemic Conditions"
+        content: "Autoimmune conditions, chronic inflammatory states, and metabolic dysfunction can sustain or amplify pain through systemic mechanisms that are not visible on standard imaging. Functional medicine evaluation of inflammatory markers, nutritional status, gut health, and hormonal balance identifies and addresses these contributors in ways that conventional pain management alone does not."
+      - heading: "Deconditioning and Activity Avoidance"
+        content: "Pain leads to reduced activity, which leads to deconditioning, which leads to more pain from less exertion. This cycle is one of the most consistently damaging patterns in chronic pain. Graded exposure — carefully structured increases in activity guided by a physical therapist — is one of the most evidence-supported interventions for breaking it."
+
+  - id: symptoms
+    type: bullet_list
+    heading: "Common Symptoms of Chronic Pain"
+    items:
+      - "Pain persisting beyond 3 months, with or without an identifiable ongoing structural cause"
+      - "Pain that is diffuse, widespread, or seems to move"
+      - "Hyperalgesia — heightened sensitivity where normal touch or pressure feels painful"
+      - "Allodynia — pain from stimuli that should not be painful, such as light touch or clothing contact"
+      - "Fatigue that is disproportionate to activity level"
+      - "Sleep disturbance driven by or contributing to pain"
+      - "Mood changes, depression, or anxiety associated with pain onset or worsening"
+      - "Reduced ability to work, exercise, or participate in social activities"
+      - "Frustration with prior treatments that produced incomplete or temporary results"
+      - "Pain that has not responded to imaging-guided treatment because imaging did not capture the full picture"
+
+  - id: treatments
+    type: h3_blocks
+    heading: "How We Effectively Treat Chronic Pain in Blue Springs"
+    intro: "Chronic pain management at Core Medical Center is built on the biopsychosocial model. No single modality resolves chronic pain in isolation. Your care plan integrates the services below in a coordinated sequence, with regular reassessment to adapt as you progress."
+    blocks:
+      - heading: "Pain Management"
+        service_link: "/physical-medicine/pain-management/"
+        content: "Dr. Paul Doskey, MD, evaluates the structural and neurological dimensions of your chronic pain and designs an interventional and pharmacological strategy appropriate to your specific presentation. Trigger point injections, nerve blocks, and other targeted procedures interrupt chronic pain pathways and reduce the neurological load that perpetuates central sensitization. Pain management at Core is always coordinated with active rehabilitation — reducing pain to enable function, not replacing function with pain suppression."
+      - heading: "Physical Therapy"
+        service_link: "/physical-therapy/physical-therapy/"
+        content: "Our physical therapists approach chronic pain with an understanding of central sensitization, pain neuroscience education, and graded activity principles. Patients with chronic pain are not pushed through a standard strengthening program — they are guided through carefully calibrated therapeutic exercise progressions that rebuild confidence, tolerance, and function. Manual therapy, neuromuscular retraining, and hydrotherapy may be incorporated based on individual presentation."
+      - heading: "Behavioral Health Services"
+        service_link: "/behavioral-health/behavioral-health-services/"
+        content: "Our behavioral health providers offer cognitive behavioral therapy (CBT) for pain, acceptance and commitment therapy (ACT), and other evidence-based psychological interventions that are proven to reduce pain intensity, improve function, and decrease the psychological suffering that accompanies chronic pain. Behavioral health is not an add-on at Core — it is a clinical pillar of chronic pain care. Addressing the psychological dimension of pain is not a sign of weakness; it is the most evidence-supported component of recovery in central sensitization-driven chronic pain."
+      - heading: "Functional Medicine"
+        service_link: "/wellness/functional-medicine/"
+        content: "Functional medicine evaluation looks at chronic pain through the lens of systemic biology — examining inflammation markers, nutritional deficiencies, hormonal imbalances, gut microbiome health, and metabolic function that conventional medicine typically does not assess in a pain context. For patients whose pain has inflammatory, autoimmune, or systemic drivers, functional medicine identifies and addresses root contributors that have been missed in prior care."
+
+  - id: reviews
+    type: testimonials_placeholder
+    heading: "Chronic Pain Relief Reviews"
+    content: "Patient reviews will be displayed here. We are collecting verified outcomes from chronic pain patients treated at Core Medical Center."
+
+  - id: local_context
+    type: body_copy
+    heading: "Expert Care for Chronic Pain in the Kansas City Area"
+    content: |
+      Chronic pain is undertreated in the Kansas City metro for a structural reason: most clinics are equipped to address one dimension of it. A pain management clinic offers injections. A physical therapy clinic offers exercise. A psychiatrist addresses mood but not structure. Patients with chronic pain are handed from specialty to specialty, carrying their records and their frustration, rarely receiving coordinated care.
+
+      Core Medical Center is built for this. Our Blue Springs clinic, near Fleming Park, houses the multi-specialty team that chronic pain requires under one roof — pain management, physical therapy, behavioral health, and functional medicine sharing a common clinical record and a common treatment philosophy. Our Overland Park clinic extends this model to the Johnson County metro.
+
+      If you have been living with chronic pain for months or years and have not received integrated, biopsychosocially-informed care, we want to talk with you. The outcome you have been hoping for may still be achievable.
+
+  - id: locations
+    type: locations_block
+    heading: "Convenient Access"
+    locations:
+      - name: "Blue Springs, MO (Primary)"
+        address: "Blue Springs, MO"
+        phone: "(816) 229-1941"
+        note: "Primary location. Near Fleming Park and Lake Jacomo."
+      - name: "Overland Park, KS"
+        address: "Overland Park, KS"
+        phone: "(913) 386-5581"
+        note: "Serving Johnson County and the western Kansas City metro."
+
+  - id: cta
+    type: cta_block
+    heading: "Schedule Your Chronic Pain Evaluation"
+    content: "A thorough evaluation is the first step toward a treatment plan that actually accounts for the full complexity of your pain. Call our Blue Springs clinic at (816) 229-1941, our Overland Park clinic at (913) 386-5581, or request your appointment online."
+    cta_primary: "Request an Appointment"
+    cta_secondary: "Call (816) 229-1941"
+
+faq:
+  - question: "Is chronic pain all in my head?"
+    answer: "No — and yes, in the most literal neurological sense. Chronic pain involves real, measurable changes in how the nervous system processes signals. Central sensitization is a physiological phenomenon, not a psychological one. At the same time, the brain and the experience of pain are inseparable. Psychological factors such as anxiety, depression, and catastrophizing amplify pain through biological pathways, not through choice or imagination. Treating chronic pain effectively means treating the nervous system, the structure, and the mind — all of them."
+  - question: "What is the biopsychosocial model and why does it matter for my care?"
+    answer: "The biopsychosocial model recognizes that pain is shaped by biological factors (tissue damage, nerve sensitivity, inflammation), psychological factors (mood, beliefs about pain, coping style), and social factors (work demands, relationships, activity levels). Research consistently shows that treatment addressing all three dimensions produces better outcomes than single-dimension care. At Core Medical Center, your care plan is built with this framework in mind from the first evaluation."
+  - question: "Will I need to take opioids for chronic pain?"
+    answer: "Opioids are not first-line treatment for chronic non-cancer pain and are not appropriate for all chronic pain presentations. When used, they are one component of a broader plan — not the plan itself. Dr. Doskey's approach to chronic pain management prioritizes non-opioid interventional procedures, active rehabilitation, and behavioral health strategies. Medication decisions are made individually based on diagnosis, history, and response to other treatments."
+  - question: "How is functional medicine different from my regular doctor for chronic pain?"
+    answer: "Conventional medicine typically evaluates pain through imaging, nerve studies, and standard blood panels. Functional medicine uses an expanded laboratory assessment to evaluate inflammatory markers, nutritional deficiencies (including vitamin D, magnesium, and B vitamins with known roles in pain), gut microbiome health, hormonal function, and metabolic status. For patients with diffuse, difficult-to-explain chronic pain, this broader evaluation frequently reveals contributing factors that were never previously identified."
+  - question: "Can behavioral health really reduce my physical pain?"
+    answer: "Yes — and this is one of the most well-supported findings in pain medicine. Cognitive behavioral therapy for pain has been shown in multiple high-quality clinical trials to reduce pain intensity, improve physical function, and decrease pain-related disability. The mechanism involves directly addressing the psychological amplification of pain signals, reducing fear-avoidance behaviors, and improving pain coping strategies. Patients who engage behavioral health as part of chronic pain treatment consistently achieve better outcomes than those who receive physical interventions alone."
+
+treatment_services:
+  - url: /physical-medicine/pain-management/
+    label: "Pain Management"
+  - url: /physical-therapy/physical-therapy/
+    label: "Physical Therapy"
+  - url: /behavioral-health/behavioral-health-services/
+    label: "Behavioral Health Services"
+  - url: /wellness/functional-medicine/
+    label: "Functional Medicine"
+
+associated_anatomy: "Multiple Systems"
+
+institutional_anchors:
+  - name: "Fleming Park"
+    visible_phrasing: "near Fleming Park"
+    section_placement: location_paragraph
+
+testimonials: []
+
+internal_links:
+  - url: /conditions/back-pain/
+    label: "Back Pain"
+    relationship: related_condition
+  - url: /conditions/headaches-migraines/
+    label: "Headaches and Migraines"
+    relationship: related_condition
+  - url: /conditions/sciatica/
+    label: "Sciatica"
+    relationship: related_condition
+
+related_conditions_paragraph: "Chronic pain often coexists with or develops from other specific conditions in our care. Chronic low back pain and chronic sciatica represent two of the most common presentations — see those condition pages for structural treatment detail. Chronic headache and migraine have significant overlap with central sensitization mechanisms and are addressed on the Headaches and Migraines page."
+
+schema_content_match:
+  causes:
+    - "Persistent structural pathology"
+    - "Central sensitization"
+    - "Nerve damage and neuropathic pain"
+    - "Psychological comorbidities"
+    - "Inflammatory and systemic conditions"
+    - "Deconditioning and activity avoidance"
+  symptoms:
+    - "Pain persisting beyond 3 months"
+    - "Diffuse or widespread pain"
+    - "Hyperalgesia"
+    - "Allodynia"
+    - "Fatigue"
+    - "Sleep disturbance"
+    - "Depression or anxiety"
+    - "Reduced functional capacity"
+  treatments:
+    - "Pain management / interventional procedures"
+    - "Physical therapy with pain neuroscience education"
+    - "Behavioral health / CBT for pain"
+    - "Functional medicine evaluation"
+  landmarks:
+    - "Fleming Park"
+
+information_requiring_verification:
+  - "Confirm behavioral health providers on staff and specific modalities offered (CBT, ACT)"
+  - "Confirm /behavioral-health/behavioral-health-services/ URL is active"
+  - "Confirm /wellness/functional-medicine/ URL is active"
+  - "Verify functional medicine practitioner credentials and specific lab panels used"
+---

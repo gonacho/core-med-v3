@@ -1,0 +1,188 @@
+---
+url: /contact/
+page_type: contact
+publishDate: 2026-05-19
+lastEdited: 2026-05-19
+canonical: "https://coremedcenter.com/contact/"
+primary_keyword: "Core Medical Center contact"
+secondary_keywords:
+  - "Core Medical Center Blue Springs phone number"
+  - "Core Medical Center Overland Park phone number"
+  - "contact Core Medical Center"
+  - "Core Medical Center location"
+  - "Core Medical Center directions"
+primary_location: "Blue Springs, MO"
+h1: "Contact Core Medical Center"
+meta_title: "Contact Core Medical Center | Blue Springs & Overland Park"
+meta_description: "Reach Core Medical Center at our Blue Springs, MO or Overland Park, KS locations. Find addresses, phone numbers, directions, and answers to common questions."
+
+hero:
+  heading: "Contact Core Medical Center"
+  subheading: "Two locations serving the Kansas City metro. Call the clinic nearest to you or use the information below to plan your visit."
+  image_alt: "Core Medical Center clinic locations in Blue Springs and Overland Park"
+
+sections:
+  - id: locations
+    type: locations
+    heading: "Our Locations"
+    locations:
+      - id: blue-springs
+        name: "Blue Springs, MO"
+        label: "Core Medical Center — Blue Springs"
+        address_line1: "1131 W Main St Suite C"
+        city: "Blue Springs"
+        state: "MO"
+        zip: "64015"
+        phone: "(816) 229-1941"
+        phone_href: "tel:+18162291941"
+        google_maps_embed_note: "FLAG FOR IMPLEMENTATION: Embed Google Maps iframe for 1131 W Main St Suite C, Blue Springs, MO 64015"
+        google_maps_link: "https://maps.google.com/?q=1131+W+Main+St+Suite+C+Blue+Springs+MO+64015"
+        directions_narrative: >
+          The Blue Springs clinic is located on W Main Street (US-40), one of the primary commercial corridors through Blue Springs. The clinic is in Suite C of the building at 1131 W Main St. Patients traveling from the west on I-70 should take Exit 20 (MO-7 / Blue Springs) south to W Main St, then travel east. Patients approaching from downtown Blue Springs travel west on W Main St. The clinic is accessible from both directions. Fleming Park and Lake Jacomo are a short drive to the south.
+        hours_note: "# FLAG FOR VERIFICATION: Confirm current clinic hours before publishing."
+        hours:
+          - day: "Monday"
+            hours: "PENDING"
+          - day: "Tuesday"
+            hours: "PENDING"
+          - day: "Wednesday"
+            hours: "PENDING"
+          - day: "Thursday"
+            hours: "PENDING"
+          - day: "Friday"
+            hours: "PENDING"
+          - day: "Saturday"
+            hours: "PENDING"
+          - day: "Sunday"
+            hours: "PENDING"
+
+      - id: overland-park
+        name: "Overland Park, KS"
+        label: "Core Medical Center — Overland Park"
+        address_line1: "10520 Barkley St Suite 120"
+        city: "Overland Park"
+        state: "KS"
+        zip: "66212"
+        phone: "(913) 386-5581"
+        phone_href: "tel:+19133865581"
+        google_maps_embed_note: "FLAG FOR IMPLEMENTATION: Embed Google Maps iframe for 10520 Barkley St Suite 120, Overland Park, KS 66212"
+        google_maps_link: "https://maps.google.com/?q=10520+Barkley+St+Suite+120+Overland+Park+KS+66212"
+        directions_narrative: >
+          The Overland Park clinic is located at 10520 Barkley St, Suite 120, near the 105th and Metcalf Avenue corridor. Barkley Street runs east off Metcalf Ave (US-169). Patients traveling south on Metcalf from I-435 will find Barkley St on the left (east) side just past W 105th St. Suite 120 is on the first floor of the building. Parking is available in the lot adjacent to the building.
+        hours_note: "# FLAG FOR VERIFICATION: Confirm current clinic hours before publishing."
+        hours:
+          - day: "Monday"
+            hours: "PENDING"
+          - day: "Tuesday"
+            hours: "PENDING"
+          - day: "Wednesday"
+            hours: "PENDING"
+          - day: "Thursday"
+            hours: "PENDING"
+          - day: "Friday"
+            hours: "PENDING"
+          - day: "Saturday"
+            hours: "PENDING"
+          - day: "Sunday"
+            hours: "PENDING"
+
+  - id: new-patients
+    type: text
+    heading: "Scheduling a New Patient Appointment"
+    content: |
+      New patients can schedule an appointment by calling the clinic location most convenient to them. The front desk team at each location can help identify the appropriate provider based on your condition, your insurance, and the nature of your visit.
+
+      Blue Springs: (816) 229-1941
+      Overland Park: (913) 386-5581
+
+      If you are an injured worker, federal employee, or auto accident patient, let the scheduling team know when you call. These visits often require specific intake documentation and prior authorization steps. Starting that process at the time of scheduling helps avoid delays on the day of your appointment.
+
+  - id: referrals
+    type: text
+    heading: "Referring Providers and Case Managers"
+    content: |
+      Core Medical Center receives referrals from primary care physicians, occupational medicine providers, emergency departments, and workers' compensation case managers across the Kansas City metro. To initiate a referral or discuss a patient's care needs, contact the appropriate clinic location directly.
+
+      Blue Springs referral line: (816) 229-1941
+      Overland Park referral line: (913) 386-5581
+
+      Fax numbers and clinical intake forms are available upon request. FLAG FOR VERIFICATION: Confirm fax numbers for both locations before publishing.
+
+faq:
+  - question: "What are your clinic hours?"
+    answer: "# FLAG FOR VERIFICATION: Hours have not been confirmed for either location. Update this field with verified hours before publishing. Placeholder: Please call your preferred location to confirm current hours. Blue Springs: (816) 229-1941. Overland Park: (913) 386-5581."
+
+  - question: "Is parking available at both locations?"
+    answer: "Both clinic locations offer on-site parking. The Blue Springs clinic at 1131 W Main St Suite C has parking in the lot associated with the building. The Overland Park clinic at 10520 Barkley St Suite 120 has adjacent lot parking. Neither location charges for parking."
+
+  - question: "Do you accept walk-in patients?"
+    answer: "Core Medical Center primarily operates on a scheduled appointment basis. Same-day appointments may be available depending on clinic volume. Patients with urgent needs should call ahead to confirm availability. Walk-in availability is not guaranteed. # FLAG FOR VERIFICATION: Confirm walk-in policy with practice management before publishing."
+
+  - question: "How do I know if my insurance is accepted?"
+    answer: "Core Medical Center works with a range of insurance plans, including commercial insurance, workers' compensation carriers, federal OWCP programs, and personal injury (lien-based) cases. The most reliable way to verify your specific plan is to call the clinic directly before your appointment. The front desk team will confirm your coverage and explain any out-of-pocket expectations. Blue Springs: (816) 229-1941. Overland Park: (913) 386-5581."
+
+  - question: "What should I bring to my first appointment?"
+    answer: "New patients should bring a valid photo ID, their insurance card, any relevant prior medical records or imaging, and any workers' compensation or case management paperwork if applicable. Arriving 10 to 15 minutes before your scheduled appointment time gives the intake team time to collect necessary information."
+
+  - question: "Do you provide services for workers' compensation and OWCP cases?"
+    answer: "Yes. Core Medical Center has substantial experience treating injured workers, including federal employees covered under the Office of Workers' Compensation Programs (OWCP). These cases involve specific documentation requirements, and the clinical team is experienced in producing the narrative reports, functional capacity documentation, and return-to-work evaluations that OWCP and workers' compensation cases require."
+
+  - question: "Are telehealth appointments available?"
+    answer: "# FLAG FOR VERIFICATION: Confirm telehealth availability and scope for each location before publishing."
+
+institutional_anchors: []
+
+testimonials: []
+
+internal_links:
+  - anchor: "OWCP doctor Kansas City"
+    url: /occupational-medicine/owcp-doctor-kansas-city/
+  - anchor: "workers' compensation"
+    url: /occupational-medicine/workers-comp/
+  - anchor: "physical therapy"
+    url: /physical-therapy/physical-therapy/
+  - anchor: "pain management"
+    url: /physical-medicine/pain-management/
+  - anchor: "chiropractic care"
+    url: /chiropractic/chiropractic-adjustment/
+  - anchor: "about our team"
+    url: /about/
+
+schema_content_match:
+  schema_type: "ContactPage"
+  name: "Contact Core Medical Center"
+  url: "https://coremedcenter.com/contact/"
+  mainEntity:
+    - type: "MedicalClinic"
+      name: "Core Medical Center — Blue Springs"
+      telephone: "(816) 229-1941"
+      address:
+        streetAddress: "1131 W Main St Suite C"
+        addressLocality: "Blue Springs"
+        addressRegion: "MO"
+        postalCode: "64015"
+        addressCountry: "US"
+    - type: "MedicalClinic"
+      name: "Core Medical Center — Overland Park"
+      telephone: "(913) 386-5581"
+      address:
+        streetAddress: "10520 Barkley St Suite 120"
+        addressLocality: "Overland Park"
+        addressRegion: "KS"
+        postalCode: "66212"
+        addressCountry: "US"
+
+information_requiring_verification:
+  - field: "clinic_hours_blue_springs"
+    note: "Hours have not been provided. All hours fields are marked PENDING. Must be confirmed before publishing."
+  - field: "clinic_hours_overland_park"
+    note: "Hours have not been provided. All hours fields are marked PENDING. Must be confirmed before publishing."
+  - field: "fax_numbers"
+    note: "Fax numbers for both locations have not been provided. Add before publishing if used for referrals."
+  - field: "walk_in_policy"
+    note: "Walk-in policy is not confirmed. The FAQ answer uses qualified language. Confirm with practice management."
+  - field: "telehealth_availability"
+    note: "Telehealth availability has not been confirmed. FAQ answer is flagged as pending."
+  - field: "google_maps_embeds"
+    note: "Google Maps iframes need to be implemented in the CMS or template layer. Embed notes are placeholders."
+---

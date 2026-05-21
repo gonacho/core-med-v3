@@ -1,0 +1,77 @@
+ of ,,,,
+Keyword,Category,Intent,Priority,Target Page / Notes
+federal injured worker,Federal Identity,Navigational,🔴 Critical,Dedicated OWCP page — primary H1
+federal injured workers,Federal Identity,Navigational,🔴 Critical,Same page — include plural variation
+injured federal employee,Federal Identity,Informational,🔴 Critical,OWCP landing page
+injured federal worker doctor,Federal Identity,Transactional,🔴 Critical,OWCP page + GMB
+federal employee injury clinic,Federal Identity,Transactional,🔴 Critical,OWCP page
+OWCP,OWCP Core,Informational,🔴 Critical,Own this as a standalone keyword with content depth
+OWCP injury,OWCP Core,Transactional,🔴 Critical,OWCP landing page
+OWCP doctor,OWCP Core,Transactional,🔴 Critical,OWCP page — add location modifiers
+OWCP doctor Kansas City,OWCP Core,Transactional,🔴 Critical,Primary target — highest value
+OWCP doctor near me,OWCP Core,Transactional,🔴 Critical,GMB + OWCP page
+OWCP clinic,OWCP Core,Transactional,🔴 Critical,OWCP page
+OWCP clinic Kansas City,OWCP Core,Transactional,🔴 Critical,Primary target
+OWCP approved doctor,OWCP Core,Transactional,🔴 Critical,OWCP page — include 'OWCP-certified'
+OWCP authorized provider,OWCP Core,Transactional,🔴 Critical,OWCP page
+OWCP certified provider Kansas City,OWCP Core,Transactional,🔴 Critical,OWCP page
+OWCP workers comp,OWCP Core,Informational,🔴 Critical,OWCP page
+OWCP workers compensation,OWCP Core,Informational,🔴 Critical,OWCP page
+OWCP workers compensation doctor,OWCP Core,Transactional,🔴 Critical,OWCP page
+DOL injury,DOL Core,Informational,🔴 Critical,DOL-specific content block on OWCP page
+DOL workers comp,DOL Core,Informational,🔴 Critical,DOL content
+DOL workers compensation doctor,DOL Core,Transactional,🔴 Critical,OWCP/DOL page
+DOL workers compensation clinic,DOL Core,Transactional,🔴 Critical,OWCP/DOL page
+department of labor injury,DOL Core,Informational,🔴 Critical,OWCP/DOL page
+department of labor workers compensation,DOL Core,Informational,🔴 Critical,OWCP page
+department of labor injury doctor,DOL Core,Transactional,🔴 Critical,OWCP page
+department of labor injury clinic,DOL Core,Transactional,🔴 Critical,OWCP page
+department of labor injury Kansas City,DOL Core,Transactional,🔴 Critical,OWCP/DOL page
+DOL-OWCP injury specialists,DOL Core,Transactional,🔴 Critical,Currently ranking #30-32 — high priority to push to top 5
+DOL OWCP doctor,DOL Core,Transactional,🔴 Critical,OWCP page
+federal workers compensation,Federal WC,Informational,🔴 Critical,Dedicated federal WC page
+federal workers comp,Federal WC,Informational,🔴 Critical,Federal WC page
+federal workers compensation doctor,Federal WC,Transactional,🔴 Critical,Federal WC page
+federal workers compensation clinic,Federal WC,Transactional,🔴 Critical,Federal WC page
+federal workers compensation Kansas City,Federal WC,Transactional,🔴 Critical,Federal WC page + location
+federal workers comp doctor near me,Federal WC,Transactional,🔴 Critical,GMB + federal WC page
+federal workers comp clinic near me,Federal WC,Transactional,🔴 Critical,GMB + federal WC page
+federal work injury,Federal WC,Informational,🔴 Critical,Federal WC page
+federal work injury doctor,Federal WC,Transactional,🔴 Critical,Federal WC page
+federal employee on the job injury,Federal WC,Informational,🟡 High,OWCP/federal page
+FECA doctor,Federal WC,Transactional,🔴 Critical,OWCP page — add FECA content block
+FECA claim doctor,Federal WC,Transactional,🔴 Critical,OWCP page
+FECA workers compensation,Federal WC,Informational,🟡 High,OWCP page
+OWCP claims assistance,Claims Assistance,Transactional,🔴 Critical,Dedicated claims assistance page or section
+OWCP claims help,Claims Assistance,Transactional,🔴 Critical,Claims assistance page
+OWCP claim filing help,Claims Assistance,Transactional,🔴 Critical,Claims page
+OWCP claim assistant,Claims Assistance,Transactional,🔴 Critical,Claims page — match user's exact language
+OWCP claims management,Claims Assistance,Transactional,🔴 Critical,Claims management page
+federal workers comp claims help,Claims Assistance,Transactional,🔴 Critical,Claims page
+CA-1 form help,Claims Assistance,Transactional,🟡 High,OWCP page — include CA form mentions
+CA-2 form help,Claims Assistance,Transactional,🟡 High,OWCP page
+CA-17 form doctor,Claims Assistance,Transactional,🟡 High,OWCP page
+OWCP form assistance,Claims Assistance,Transactional,🟡 High,OWCP page
+how to file OWCP claim,Claims Assistance,Informational,🟡 High,Blog post + OWCP page
+OWCP claim denied help,Claims Assistance,Transactional,🔴 Critical,Claims/denial page
+OWCP claim denied doctor,Claims Assistance,Transactional,🔴 Critical,Denial reversal page
+OWCP reconsideration,Claims Assistance,Informational,🟡 High,Blog + OWCP page
+OWCP appeal help,Claims Assistance,Transactional,🟡 High,OWCP page
+OWCP case expansion,Case Expansion,Transactional,🔴 Critical,Dedicated case expansion page
+federal workers comp case expansion,Case Expansion,Transactional,🔴 Critical,Case expansion page
+OWCP condition expansion,Case Expansion,Transactional,🔴 Critical,Case expansion page
+OWCP claim expansion doctor,Case Expansion,Transactional,🔴 Critical,Case expansion page
+OWCP case reopening,Case Expansion,Transactional,🔴 Critical,Reopening/expansion page
+OWCP reopen case,Case Expansion,Transactional,🔴 Critical,Case expansion page
+federal workers comp case reopening,Case Expansion,Transactional,🔴 Critical,Reopening page
+OWCP schedule award,Case Expansion,Informational,🟡 High,Schedule award content block
+OWCP impairment rating,Case Expansion,Informational,🟡 High,OWCP page — AMA impairment ratings
+OWCP narrative letter,Case Expansion,Informational,🟡 High,OWCP page
+USPS injury doctor,Agency Specific,Transactional,🔴 Critical,OWCP page — list agencies
+USPS workers comp doctor Kansas City,Agency Specific,Transactional,🔴 Critical,OWCP/agency page
+postal worker injury doctor,Agency Specific,Transactional,🔴 Critical,OWCP/USPS page
+postal worker workers comp doctor,Agency Specific,Transactional,🔴 Critical,OWCP page
+TSA injury doctor,Agency Specific,Transactional,🟡 High,OWCP page
+TSA workers comp doctor,Agency Specific,Transactional,🟡 High,OWCP page
+VA employee injury doctor,Agency Specific,Transactional,🟡 High,OWCP page
+federal law enforcement injury doctor,Agency Specific,Transactional,🟡 High,OWCP page
