@@ -78,7 +78,6 @@ Physical therapy works best when it is part of something larger. An isolated PT 
 
 ## Physical Therapy Reviews
 
-*Verified patient testimonials will appear here once the approved review pool is finalized.*
 Core Medical Center Blue Springs: 4.9 stars across 315 Google reviews.
 
 

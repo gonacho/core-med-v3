@@ -81,7 +81,6 @@ That level of integration is not typical in the Kansas City chiropractic market.
 
 ## Chiropractic Patient Reviews
 
-*Verified patient testimonials will appear here once the approved review pool is finalized.*
 Core Medical Center Blue Springs holds a 4.9-star Google rating across 315 reviews.
 
 

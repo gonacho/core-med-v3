@@ -72,7 +72,6 @@ OWCP claims succeed or fail on documentation quality. The strongest treatment pl
 
 ## Federal Workers' Comp Reviews
 
-*Verified patient testimonials will be displayed here once the approved review pool is finalized.*
 Our Blue Springs location holds a 4.9-star Google rating across 315 reviews.
 
 

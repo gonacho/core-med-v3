@@ -78,7 +78,6 @@ A pain clinic that only offers injections is a procedure shop. A pain clinic tha
 
 ## Pain Management Reviews
 
-*Verified patient testimonials will appear here once the approved review pool is finalized.*
 Core Medical Center Blue Springs: 4.9 stars across 315 Google reviews.
 
 

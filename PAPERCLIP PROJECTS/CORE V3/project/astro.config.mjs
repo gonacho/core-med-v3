@@ -5,9 +5,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://coremedcenter.com',
-  output: 'static',
+  output: 'hybrid',
   adapter: cloudflare({
-    imageService: 'compile',
+    imageService: 'cloudflare',
     platformProxy: {
       enabled: true,
     },
@@ -18,11 +18,6 @@ export default defineConfig({
       filter: (page) => !page.includes('/privacy-policy') && !page.includes('/sitemap'),
     }),
   ],
-  image: {
-    service: {
-      entrypoint: 'astro/assets/services/sharp',
-    },
-  },
   vite: {
     build: {
       cssCodeSplit: false,
