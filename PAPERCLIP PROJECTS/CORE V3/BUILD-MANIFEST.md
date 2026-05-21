@@ -5,10 +5,10 @@
 **Framework:** Astro 5 + Cloudflare Pages
 **Preview URL:** https://preview.core-medical-center.pages.dev
 **Production URL:** https://core-medical-center.pages.dev
-**Cloudflare Deploy Status:** ✅ LIVE — Deployed 2026-05-20 via COR-102 (Gate 3 QA + image fixes)
-**Latest Production Deploy:** https://3ac9865b.core-medical-center.pages.dev
-**Previous Production Deploy:** https://e76e16fa.core-medical-center.pages.dev
-**Latest Preview Deploy:** https://eb5e05b2.core-medical-center.pages.dev
+**Cloudflare Deploy Status:** ✅ LIVE — Deployed 2026-05-21 via COR-110 (Editorial Luxury Design System — full visual rebuild)
+**Latest Production Deploy:** https://fab7e892.core-medical-center.pages.dev
+**Previous Production Deploy:** https://55743247.core-medical-center.pages.dev
+**Latest Preview Deploy:** https://preview.core-medical-center.pages.dev
 **Project:** COR-40
 
 ---
@@ -34,12 +34,14 @@
 
 ## Design
 
-- **Concept:** Concept 3 — Full-Bleed Immersive (approved 2026-05-19)
-- **Background:** `#0A0F1E` dark navy
-- **Primary:** `#0A7E9A` teal / `#14D4EE` electric accent
-- **Typography:** Barlow Condensed 900 (display) + Inter 400/500 (body)
-- **Hero:** Full-viewport video background (`hero-background.mp4`, 32MB)
+- **Concept:** Editorial Luxury Design System (COR-110, 2026-05-21)
+- **Background:** `#F5F5F5` warm white / `#FFFFFF` white / `#1A2332` dark sections
+- **Primary:** `#004A98` Steel Azure / `#DB504A` Rosy Copper CTA / `#C5D5E4` Pale Sky accent
+- **Typography:** DM Serif Display 400 (headings, no uppercase) + DM Sans 300/400/500/600 (body/UI)
+- **Hero:** Full-viewport video background (`hero-background.mp4`) with poster fallback fix
 - **Motion:** GSAP 3 — iris page transition, scroll reveals, CountTo stats, magnetic buttons
+- **Section system:** section-light (#F5F5F5) → section-white (#FFFFFF) → section-dark (#1A2332, max 2/page)
+- **Bug fix:** 101 self-referential `_redirects` rules removed (were causing 404s on /conditions/ and service pages)
 
 ## Image Assets
 
