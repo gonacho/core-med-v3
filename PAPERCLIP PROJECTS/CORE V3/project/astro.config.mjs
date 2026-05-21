@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://coremedcenter.com',
-  output: 'hybrid',
+  output: 'server',
   adapter: cloudflare({
     imageService: 'cloudflare',
     platformProxy: {
