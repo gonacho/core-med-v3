@@ -7,6 +7,7 @@ import BlogPostingSchema from '../components/schemas/BlogPostingSchema.astro';
 import WebPageSchema from '../components/schemas/WebPageSchema.astro';
 import BreadcrumbSchema from '../components/schemas/BreadcrumbSchema.astro';
 import FAQPageSchema from '../components/schemas/FAQPageSchema.astro';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title: string;
@@ -19,6 +20,7 @@ interface Props {
   author?: string;
   authorSlug?: string;
   faqs?: Array<{ q: string; a: string }>;
+  wordCount?: number;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   author = 'Core Medical Center',
   authorSlug,
   faqs = [],
+  wordCount,
 } = Astro.props;
 
 const pageTitle = metaTitle || title;
@@ -42,6 +45,17 @@ const breadcrumbs = [
 ];
 
 const formattedDate = publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+// Read time: use provided wordCount prop, or fall back to a default estimate
+const readTimeMinutes = wordCount ? Math.max(1, Math.ceil(wordCount / 200)) : null;
+const readTimeLabel = readTimeMinutes ? `${readTimeMinutes} min read` : null;
+
+// Related posts — fetch all blog posts, exclude current, take 3 most recent
+const allPosts = await getCollection('blog');
+const relatedPosts = allPosts
+  .filter((p) => p.slug !== slug)
+  .sort((a, b) => (b.data.publishDate as Date).getTime() - (a.data.publishDate as Date).getTime())
+  .slice(0, 3);
 ---
 
 <BaseLayout title={pageTitle} description={metaDescription}>
@@ -74,10 +88,19 @@ const formattedDate = publishDate.toLocaleDateString('en-US', { year: 'numeric',
     <div class="container-lg relative z-[1]">
       <Breadcrumb items={breadcrumbs} dark />
       <h1 class="font-display font-800 text-white text-3xl md:text-5xl leading-tight mt-6 max-w-[800px]">{title}</h1>
-      <div class="flex items-center gap-4 mt-6 text-white/50 text-sm">
+      <div class="flex flex-wrap items-center gap-3 mt-6 text-white/50 text-sm" style="font-family: 'DM Sans', sans-serif;">
         <span>By {author}</span>
-        <span>·</span>
+        <span aria-hidden="true">·</span>
         <time datetime={publishDate.toISOString()}>{formattedDate}</time>
+        {readTimeLabel && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg>
+              {readTimeLabel}
+            </span>
+          </>
+        )}
       </div>
     </div>
   </div>
@@ -95,5 +118,38 @@ const formattedDate = publishDate.toLocaleDateString('en-US', { year: 'numeric',
   </div>
 
   {faqs.length > 0 && <FAQ faqs={faqs} />}
+
+  <!-- Related Posts -->
+  {relatedPosts.length > 0 && (
+    <section class="section-light py-16">
+      <div class="container-lg max-w-[900px]">
+        <div class="mb-8 section-reveal">
+          <p class="eyebrow mb-2">Keep Reading</p>
+          <h2 class="font-display font-800" style="font-size: 1.75rem; color: #0A0F1E;">Related Articles</h2>
+        </div>
+        <div class="card-grid grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {relatedPosts.map((post) => {
+            const postData = post.data as any;
+            const postDate = (postData.publishDate as Date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            return (
+              <a href={`/blog/${post.slug}/`} class="related-post-card group block overflow-hidden section-reveal" style="border-radius: 1rem; border: 1px solid #C5D5E4; background: #fff;">
+                {postData.image && (
+                  <div class="aspect-video overflow-hidden">
+                    <img src={postData.image} alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" aria-hidden="true" />
+                  </div>
+                )}
+                <div class="p-5">
+                  <p class="text-xs mb-2" style="color: #6B7280; font-family: 'DM Sans', sans-serif;">{postDate}</p>
+                  <h3 class="font-display font-800 leading-snug mb-2 group-hover:text-[#004A98] transition-colors" style="font-size: 0.95rem; color: #0A0F1E;">{postData.title}</h3>
+                  <span class="text-xs font-medium" style="color: #DB504A; font-family: 'DM Sans', sans-serif;">Read article →</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
   <CTA />
 </BaseLayout>

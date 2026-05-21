@@ -1,15 +1,17 @@
 ---
 // CategoryLayout.astro — Full visual cascade per DESIGN-SPEC Concept 3
-// Phase 5: full-bleed hero + pinned heading + image-backed service cards + CTA
+// Phase 5: full-bleed hero + Why Core block + Providers + image-backed service cards + CTA
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import ServiceCard from '../components/ServiceCard.astro';
+import ProviderCard from '../components/ProviderCard.astro';
 import WebPageSchema from '../components/schemas/WebPageSchema.astro';
 import BreadcrumbSchema from '../components/schemas/BreadcrumbSchema.astro';
 import FAQPageSchema from '../components/schemas/FAQPageSchema.astro';
+import { getCollection } from 'astro:content';
 
 interface ServiceEntry {
   title: string;
@@ -17,6 +19,12 @@ interface ServiceEntry {
   categorySlug: string;
   description?: string;
   image?: string;
+}
+
+interface WhyCoreItem {
+  icon: string;
+  title: string;
+  desc: string;
 }
 
 interface Props {
@@ -31,6 +39,7 @@ interface Props {
   services: ServiceEntry[];
   publishDate: Date;
   lastEdited: Date;
+  whyCoreItems?: WhyCoreItem[];
 }
 
 const {
@@ -45,7 +54,25 @@ const {
   services = [],
   publishDate,
   lastEdited,
+  whyCoreItems,
 } = Astro.props;
+
+// Default Why Core items — can be overridden per category via prop
+const defaultWhyCoreItems: WhyCoreItem[] = [
+  { icon: '🏥', title: 'Multi-Specialty Team', desc: 'MDs, DCs, PTs, and behavioral health specialists coordinate your care under one roof — no referrals required.' },
+  { icon: '⚡', title: 'Same-Day Appointments', desc: 'Acute injuries and urgent needs seen quickly. We keep slots open daily for new and urgent patients.' },
+  { icon: '✅', title: 'Most Insurance Accepted', desc: 'Medicare, Medicaid, workers comp, auto accident, OWCP, and commercial plans — we handle the paperwork.' },
+  { icon: '📍', title: 'Two KC Metro Locations', desc: 'Blue Springs, MO and Overland Park, KS — convenient access from anywhere in the Kansas City metro.' },
+];
+
+const resolvedWhyCoreItems = whyCoreItems || defaultWhyCoreItems;
+
+// Fetch providers for this category
+const allProviders = await getCollection('providers');
+const categoryProviders = allProviders.filter((p) => {
+  const perfs: string[] = (p.data as any).servicesPerformed || [];
+  return perfs.some((path: string) => path.includes(`/${slug}/`));
+});
 
 const pageTitle = metaTitle || title;
 const pagePath = `/${slug}/`;
@@ -170,11 +197,63 @@ const breadcrumbs = [{ label: title }];
     </>
   )}
 
+  <!-- ─── WHY CORE — light section with differentiator grid ─── -->
+  <SectionDivider variant="diagonal" fromDark={services.length > 0} />
+  <section class="section-light py-20">
+    <div class="container-lg">
+      <div class="text-center mb-12 section-reveal">
+        <p class="eyebrow mb-3">Why Choose Us</p>
+        <h2 class="section-h2 section-heading">Why Core Medical Center for {title}?</h2>
+      </div>
+      <div class="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {resolvedWhyCoreItems.map((item) => (
+          <div class="why-core-card p-6 section-reveal" style="background: #fff; border: 1px solid #C5D5E4; border-radius: 1rem; box-shadow: 0 4px 24px rgba(0,74,152,0.07);">
+            <div class="text-3xl mb-4" aria-hidden="true">{item.icon}</div>
+            <h3 class="font-display font-800 mb-2" style="font-size: 1.05rem; color: #004A98;">{item.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROVIDERS — dark section, shows providers for this category ─── -->
+  {categoryProviders.length > 0 && (
+    <>
+      <SectionDivider variant="wave" fromDark={false} />
+      <section class="section-dark py-20">
+        <div class="container-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 section-reveal">
+            <div>
+              <p class="eyebrow mb-3">Meet the Team</p>
+              <h2 class="section-h2 text-white section-heading">{title} Providers</h2>
+              <p class="mt-3 text-white/60 max-w-lg" style="font-family: 'DM Sans', sans-serif;">Our specialists delivering {title.toLowerCase()} care across both Kansas City metro locations.</p>
+            </div>
+            <a href="/providers/" class="btn-primary text-sm flex-shrink-0">
+              All Providers →
+            </a>
+          </div>
+          <div class="card-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+            {categoryProviders.slice(0, 8).map((p) => (
+              <ProviderCard
+                name={(p.data as any).fullName || p.data.title}
+                credentials={(p.data as any).jobTitle || ''}
+                specialty={(p.data as any).specialty || ''}
+                slug={p.slug}
+                image={(p.data as any).image}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
   <!-- ─── FAQ ─── -->
   {faqs.length > 0 && (
     <>
-      <SectionDivider variant="wave" fromDark={services.length > 0} />
-      <FAQ faqs={faqs} dark={services.length === 0} />
+      <SectionDivider variant="wave" fromDark={categoryProviders.length > 0} />
+      <FAQ faqs={faqs} dark={categoryProviders.length === 0 && services.length === 0} />
     </>
   )}
 

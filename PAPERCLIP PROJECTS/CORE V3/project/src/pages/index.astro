@@ -96,6 +96,52 @@ const whyUsItems = [
           Comprehensive care across all specialties — no referrals, no fragmented treatment.
         </p>
       </div>
+
+      <!-- P0 Featured Services — 2× card treatment with image backdrop -->
+      <div class="mb-16 section-reveal">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1" style="background: #C5D5E4;"></div>
+          <p class="eyebrow">Most Requested</p>
+          <div class="h-px flex-1" style="background: #C5D5E4;"></div>
+        </div>
+        <div class="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {[
+            { name: 'Chiropractic Adjustment', slug: 'chiropractic-adjustment', category: 'chiropractic', image: '/images/services/chiropractic-hero.jpg', desc: 'Precision spinal realignment from licensed DCs.' },
+            { name: 'Physical Therapy', slug: 'physical-therapy', category: 'physical-therapy', image: '/images/services/physical-therapy-hero.jpg', desc: 'Restore strength, mobility, and function.' },
+            { name: 'Pain Management', slug: 'pain-management', category: 'physical-medicine', image: '/images/services/pain-management-hero.jpg', desc: 'Comprehensive, interventional pain relief.' },
+            { name: 'Allergy Testing', slug: 'allergy-testing-immunotherapy', category: 'functional-medicine', image: '/images/services/allergy-testing-hero.jpg', desc: 'Identify triggers and build lasting tolerance.' },
+            { name: 'Weight Management', slug: 'non-medicated-weight-management', category: 'functional-medicine', image: '/images/services/weight-management-hero.jpg', desc: 'Science-backed, non-pharmaceutical approach.' },
+          ].map((svc) => (
+            <a
+              href={`/${svc.category}/${svc.slug}/`}
+              class="p0-service-card group relative overflow-hidden flex flex-col justify-end"
+              style="min-height: 220px; border-radius: 1rem; will-change: transform;"
+            >
+              <!-- Background image -->
+              <img
+                src={svc.image}
+                alt=""
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <!-- Dark overlay -->
+              <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(10,15,30,0.92) 0%, rgba(10,15,30,0.4) 55%, rgba(10,15,30,0.15) 100%);"></div>
+              <!-- Badge -->
+              <div class="absolute top-3 left-3 z-[2]">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider" style="background: #DB504A; color: #fff; font-family: 'DM Sans', sans-serif;">Featured</span>
+              </div>
+              <!-- Content -->
+              <div class="relative z-[2] p-5">
+                <p class="font-display font-800 text-white leading-tight mb-1" style="font-size: 1.05rem;">{svc.name}</p>
+                <p class="text-white/60 text-xs leading-snug mb-3" style="font-family: 'DM Sans', sans-serif;">{svc.desc}</p>
+                <span class="text-xs font-medium" style="color: #14D4EE; font-family: 'DM Sans', sans-serif;">Learn more →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
       {servicesByCategory.map((group) => (
         <div class="mb-14 section-reveal">
           <div class="flex items-center gap-4 mb-6">
@@ -287,38 +333,73 @@ const whyUsItems = [
         <h2 class="section-h2">Blue Springs, MO & Overland Park, KS</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="card p-8 section-reveal" style="border-color: #C5D5E4;">
-          <p class="eyebrow mb-3">Primary Location</p>
-          <h3 class="font-display mb-4" style="font-size: 1.5rem; font-weight: 400; color: #004A98;">Blue Springs, MO</h3>
-          <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{bs.address.street}</p>
-          <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{bs.address.city}, {bs.address.state} {bs.address.zip}</p>
-          <a
-            href={`tel:${bs.phone}`}
-            class="font-display block mt-3 mb-6 transition-colors hover:text-[#DB504A]"
-            style="font-size: 1.5rem; font-weight: 400; color: #004A98;"
-          >
-            {bs.phoneDisplay}
-          </a>
-          <div class="flex gap-4">
-            <a href="/locations/blue-springs-mo/" class="btn-primary text-sm px-6 py-3">Directions →</a>
-            <a href="/request-appointment/" class="btn-secondary-blue text-sm px-6 py-3">Schedule</a>
+        <!-- Blue Springs location -->
+        <div class="card overflow-hidden section-reveal" style="border-color: #C5D5E4; border-radius: 1.25rem;">
+          <!-- Map embed -->
+          <div class="relative" style="height: 220px; overflow: hidden;">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3099.5!2d-94.2787321!3d39.0185894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87c1b34b40af8bed%3A0xf8c2d6b6d20e4439!2sCore%20Medical%20Center%20-%20Blue%20Springs!5e0!3m2!1sen!2sus!4v1716000000000!5m2!1sen!2sus"
+              width="100%"
+              height="220"
+              style="border: 0; display: block; filter: saturate(0.85) contrast(1.05);"
+              allowfullscreen={false}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Core Medical Center Blue Springs on Google Maps"
+              aria-label="Map of Core Medical Center Blue Springs, MO location"
+            ></iframe>
+          </div>
+          <div class="p-8">
+            <p class="eyebrow mb-3">Primary Location</p>
+            <h3 class="font-display mb-4" style="font-size: 1.5rem; font-weight: 400; color: #004A98;">Blue Springs, MO</h3>
+            <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{bs.address.street}</p>
+            <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{bs.address.city}, {bs.address.state} {bs.address.zip}</p>
+            <a
+              href={`tel:${bs.phone}`}
+              class="font-display block mt-3 mb-6 transition-colors hover:text-[#DB504A]"
+              style="font-size: 1.5rem; font-weight: 400; color: #004A98;"
+            >
+              {bs.phoneDisplay}
+            </a>
+            <div class="flex gap-4">
+              <a href="/locations/blue-springs-mo/" class="btn-primary text-sm px-6 py-3">Directions →</a>
+              <a href="/request-appointment/" class="btn-secondary-blue text-sm px-6 py-3">Schedule</a>
+            </div>
           </div>
         </div>
-        <div class="card p-8 section-reveal" style="border-color: #C5D5E4;">
-          <p class="eyebrow mb-3">Overland Park Location</p>
-          <h3 class="font-display mb-4" style="font-size: 1.5rem; font-weight: 400; color: #004A98;">Overland Park, KS</h3>
-          <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{LOCATIONS.overlandParkKs.address.street}</p>
-          <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{LOCATIONS.overlandParkKs.address.city}, {LOCATIONS.overlandParkKs.address.state} {LOCATIONS.overlandParkKs.address.zip}</p>
-          <a
-            href={`tel:${LOCATIONS.overlandParkKs.phone}`}
-            class="font-display block mt-3 mb-6 transition-colors hover:text-[#DB504A]"
-            style="font-size: 1.5rem; font-weight: 400; color: #004A98;"
-          >
-            {LOCATIONS.overlandParkKs.phoneDisplay}
-          </a>
-          <div class="flex gap-4">
-            <a href="/locations/overland-park-ks/" class="btn-primary text-sm px-6 py-3">Directions →</a>
-            <a href="/request-appointment/" class="btn-secondary-blue text-sm px-6 py-3">Schedule</a>
+
+        <!-- Overland Park location -->
+        <div class="card overflow-hidden section-reveal" style="border-color: #C5D5E4; border-radius: 1.25rem;">
+          <!-- Map embed -->
+          <div class="relative" style="height: 220px; overflow: hidden;">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3102.4!2d-94.6652952!3d38.9377883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87c0ebc60424164b%3A0x75c749799b13c275!2sCore%20Medical%20Center%20-%20Overland%20Park!5e0!3m2!1sen!2sus!4v1716000000001!5m2!1sen!2sus"
+              width="100%"
+              height="220"
+              style="border: 0; display: block; filter: saturate(0.85) contrast(1.05);"
+              allowfullscreen={false}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Core Medical Center Overland Park on Google Maps"
+              aria-label="Map of Core Medical Center Overland Park, KS location"
+            ></iframe>
+          </div>
+          <div class="p-8">
+            <p class="eyebrow mb-3">Overland Park Location</p>
+            <h3 class="font-display mb-4" style="font-size: 1.5rem; font-weight: 400; color: #004A98;">Overland Park, KS</h3>
+            <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{LOCATIONS.overlandParkKs.address.street}</p>
+            <p class="text-sm" style="color: #414A4C; font-family: 'DM Sans', sans-serif;">{LOCATIONS.overlandParkKs.address.city}, {LOCATIONS.overlandParkKs.address.state} {LOCATIONS.overlandParkKs.address.zip}</p>
+            <a
+              href={`tel:${LOCATIONS.overlandParkKs.phone}`}
+              class="font-display block mt-3 mb-6 transition-colors hover:text-[#DB504A]"
+              style="font-size: 1.5rem; font-weight: 400; color: #004A98;"
+            >
+              {LOCATIONS.overlandParkKs.phoneDisplay}
+            </a>
+            <div class="flex gap-4">
+              <a href="/locations/overland-park-ks/" class="btn-primary text-sm px-6 py-3">Directions →</a>
+              <a href="/request-appointment/" class="btn-secondary-blue text-sm px-6 py-3">Schedule</a>
+            </div>
           </div>
         </div>
       </div>

@@ -5,6 +5,21 @@ interface Props {
   transparent?: boolean;
 }
 const { transparent = false } = Astro.props;
+
+const pathname = Astro.url.pathname;
+
+// Determine which top-level nav item is active
+function isActive(href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+}
+
+// Determine if any service category or condition is active (for dropdowns)
+const servicesActive = NAV_SERVICES.some((g) => pathname.startsWith(`/${g.slug}/`));
+const conditionsActive = pathname.startsWith('/conditions/');
+const providersActive = pathname.startsWith('/providers/');
+const aboutActive = pathname.startsWith('/about/');
+const contactActive = pathname.startsWith('/contact/');
 ---
 
 <header
@@ -30,17 +45,18 @@ const { transparent = false } = Astro.props;
       <!-- Services mega menu -->
       <div class="nav-dropdown relative group">
         <button
-          class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          class:list={['nav-link flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors', servicesActive ? 'text-white nav-active' : 'text-white/80 hover:text-white']}
           style="font-family: 'DM Sans', sans-serif;"
           aria-expanded="false"
           aria-haspopup="true"
+          aria-current={servicesActive ? 'true' : undefined}
         >
           Services
           <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 rounded-2xl">
+        <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[680px] bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl z-50 rounded-2xl" style="clip-path: inset(0 0 100% 0 round 1rem); opacity: 0; pointer-events: none;">
           <div class="p-6 grid grid-cols-2 gap-x-8 gap-y-2">
             {NAV_SERVICES.map((group) => (
               <div class="mb-4">
@@ -63,17 +79,18 @@ const { transparent = false } = Astro.props;
       <!-- Conditions dropdown -->
       <div class="nav-dropdown relative group">
         <button
-          class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          class:list={['nav-link flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors', conditionsActive ? 'text-white nav-active' : 'text-white/80 hover:text-white']}
           style="font-family: 'DM Sans', sans-serif;"
           aria-expanded="false"
           aria-haspopup="true"
+          aria-current={conditionsActive ? 'true' : undefined}
         >
           Conditions
           <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <div class="absolute top-full left-0 mt-2 w-64 bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-4 rounded-2xl">
+        <div class="nav-dropdown-panel absolute top-full left-0 mt-2 w-64 bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl z-50 p-4 rounded-2xl" style="clip-path: inset(0 0 100% 0 round 1rem); opacity: 0; pointer-events: none;">
           {NAV_CONDITIONS.map((c) => (
             <a href={`/conditions/${c.slug}/`} class="block py-1.5 text-sm text-white/70 hover:text-white transition-colors link-reveal" style="font-family: 'DM Sans', sans-serif;">
               {c.name}
@@ -90,17 +107,18 @@ const { transparent = false } = Astro.props;
       <!-- Programs dropdown -->
       <div class="nav-dropdown relative group">
         <button
-          class="nav-link flex items-center gap-1 px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors"
+          class:list={['nav-link flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors', isActive('/programs/') ? 'text-white nav-active' : 'text-white/80 hover:text-white']}
           style="font-family: 'DM Sans', sans-serif;"
           aria-expanded="false"
           aria-haspopup="true"
+          aria-current={isActive('/programs/') ? 'true' : undefined}
         >
           Programs
           <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <div class="absolute top-full left-0 mt-2 w-60 bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-4 rounded-2xl">
+        <div class="nav-dropdown-panel absolute top-full left-0 mt-2 w-60 bg-[#1A2332]/98 backdrop-blur-xl border border-white/10 shadow-brand-xl z-50 p-4 rounded-2xl" style="clip-path: inset(0 0 100% 0 round 1rem); opacity: 0; pointer-events: none;">
           {NAV_PROGRAMS.map((p) => (
             <a href={`/programs/${p.slug}/`} class="block py-1.5 text-sm text-white/70 hover:text-white transition-colors link-reveal" style="font-family: 'DM Sans', sans-serif;">
               {p.name}
@@ -109,9 +127,9 @@ const { transparent = false } = Astro.props;
         </div>
       </div>
 
-      <a href="/providers/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors" style="font-family: 'DM Sans', sans-serif;">Providers</a>
-      <a href="/about/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors" style="font-family: 'DM Sans', sans-serif;">About</a>
-      <a href="/contact/" class="nav-link px-4 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors" style="font-family: 'DM Sans', sans-serif;">Contact</a>
+      <a href="/providers/" class:list={['nav-link px-4 py-2 text-sm font-medium transition-colors', providersActive ? 'text-white nav-active' : 'text-white/80 hover:text-white']} style="font-family: 'DM Sans', sans-serif;" aria-current={providersActive ? 'page' : undefined}>Providers</a>
+      <a href="/about/" class:list={['nav-link px-4 py-2 text-sm font-medium transition-colors', aboutActive ? 'text-white nav-active' : 'text-white/80 hover:text-white']} style="font-family: 'DM Sans', sans-serif;" aria-current={aboutActive ? 'page' : undefined}>About</a>
+      <a href="/contact/" class:list={['nav-link px-4 py-2 text-sm font-medium transition-colors', contactActive ? 'text-white nav-active' : 'text-white/80 hover:text-white']} style="font-family: 'DM Sans', sans-serif;" aria-current={contactActive ? 'page' : undefined}>Contact</a>
     </nav>
 
     <!-- CTA + mobile hamburger -->
@@ -212,6 +230,53 @@ const { transparent = false } = Astro.props;
       },
     });
 
+    // ── GSAP clip-path reveal on nav dropdowns ──────────────────────────────
+    // Replaces CSS group-hover opacity/visibility approach
+    const dropdowns = header.querySelectorAll<HTMLElement>('.nav-dropdown');
+    dropdowns.forEach((dropdown) => {
+      // Find the panel: either .mega-menu or .nav-dropdown-panel
+      const panel = dropdown.querySelector<HTMLElement>('.mega-menu, .nav-dropdown-panel');
+      if (!panel) return;
+
+      let tween: gsap.core.Tween | null = null;
+      let isOpen = false;
+
+      const openPanel = () => {
+        if (isOpen) return;
+        isOpen = true;
+        panel.style.pointerEvents = 'auto';
+        tween?.kill();
+        tween = gsap.to(panel, {
+          clipPath: 'inset(0 0 0% 0 round 1rem)',
+          opacity: 1,
+          duration: 0.35,
+          ease: 'power3.out',
+        });
+      };
+
+      const closePanel = () => {
+        if (!isOpen) return;
+        isOpen = false;
+        panel.style.pointerEvents = 'none';
+        tween?.kill();
+        tween = gsap.to(panel, {
+          clipPath: 'inset(0 0 100% 0 round 1rem)',
+          opacity: 0,
+          duration: 0.25,
+          ease: 'power3.in',
+        });
+      };
+
+      dropdown.addEventListener('mouseenter', openPanel);
+      dropdown.addEventListener('mouseleave', closePanel);
+      // Accessibility: toggle on button click for keyboard users
+      const btn = dropdown.querySelector<HTMLButtonElement>('button');
+      btn?.addEventListener('click', () => {
+        isOpen ? closePanel() : openPanel();
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+
     // Mobile menu — cinematic radial reveal
     let menuOpen = false;
 
@@ -266,4 +331,20 @@ const { transparent = false } = Astro.props;
   #site-header.is-transparent { background: transparent; }
   #site-header.scrolled { background: rgba(26,35,50,0.95); backdrop-filter: blur(16px); }
   .mega-menu { border-top: 2px solid #004A98; }
+
+  /* Active nav state — underline indicator */
+  .nav-active {
+    position: relative;
+  }
+  .nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    background: #14D4EE;
+    border-radius: 1px;
+  }
 </style>

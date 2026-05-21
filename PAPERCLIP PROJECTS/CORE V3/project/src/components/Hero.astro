@@ -217,6 +217,22 @@ const words = heading.split(' ');
       });
     }, 2000);
 
+    // Ken Burns — infinite slow pan on hero video wrap
+    // Adds subtle cinematic motion; uses scale+translate so it never shows edges
+    const videoWrap = document.querySelector<HTMLElement>('.hero-video-wrap');
+    if (videoWrap) {
+      // Scale up slightly so pan never reveals outside edges
+      gsap.set(videoWrap, { scale: 1.06, transformOrigin: 'center center' });
+      gsap.to(videoWrap, {
+        x: '1.5%',
+        y: '-1%',
+        duration: 18,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      });
+    }
+
     // Magnetic CTAs
     document.querySelectorAll<HTMLElement>('.btn-magnetic').forEach((btn) => {
       const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3' });
