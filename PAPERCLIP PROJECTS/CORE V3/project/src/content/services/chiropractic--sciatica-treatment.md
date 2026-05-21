@@ -2,6 +2,7 @@
 title: Sciatica Treatment in Blue Springs
 slug: sciatica-treatment
 categorySlug: chiropractic
+image: /images/services/sciatica-treatment.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-07
 metaTitle: Sciatica Treatment Blue Springs | Chiropractic

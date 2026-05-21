@@ -2,6 +2,7 @@
 title: Spinal Decompression in Blue Springs
 slug: spinal-decompression
 categorySlug: chiropractic
+image: /images/services/spinal-decompression.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-07
 metaTitle: Spinal Decompression in Blue Springs | Core Medical Center

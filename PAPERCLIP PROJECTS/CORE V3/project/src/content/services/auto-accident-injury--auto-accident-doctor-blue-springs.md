@@ -2,6 +2,7 @@
 title: Auto Accident Doctor in Blue Springs
 slug: auto-accident-doctor-blue-springs
 categorySlug: auto-accident-injury
+image: /images/services/auto-accident-hero.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-04
 metaTitle: Auto Accident Doctor Blue Springs MO | Core Medical Center

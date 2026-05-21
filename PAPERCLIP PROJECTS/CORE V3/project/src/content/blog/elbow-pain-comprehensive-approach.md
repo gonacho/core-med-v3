@@ -1,6 +1,7 @@
 ---
 title: "Elbow Pain: A Comprehensive Approach to Diagnosis and Treatment"
 slug: "elbow-pain-comprehensive-approach"
+image: "/images/blog/pain-clinic.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-05-01
 metaDescription: "Persistent elbow pain interfering with your daily life? Core Medical Center in Blue Springs and Overland Park takes a multidisciplinary approach to diagnosing and treating elbow conditions — without surgery."

@@ -1,6 +1,7 @@
 ---
 title: "How Our Chronic Back Pain Program Works"
 slug: "chronic-pain-program"
+image: "/images/blog/chronic-pain.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-04-15
 metaDescription: "Chronic back pain requires more than pain medication. Core Medical Center's integrated program in Blue Springs and Overland Park addresses the root cause with a team-based approach."

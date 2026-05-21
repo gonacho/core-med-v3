@@ -2,6 +2,7 @@
 title: DOT Physicals in Blue Springs
 slug: dot-physicals
 categorySlug: occupational-medicine
+image: /images/services/dot-physicals.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-09
 metaTitle: DOT Physicals Blue Springs | CDL Medical Exams

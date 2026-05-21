@@ -1,6 +1,7 @@
 ---
 title: "What You Should (and Shouldn't) Do After Botox"
 slug: "what-you-shouldnt-do-after-botox"
+image: "/images/blog/botox.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-05-19
 metaTitle: "What Not to Do After Botox"

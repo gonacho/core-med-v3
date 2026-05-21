@@ -2,6 +2,7 @@
 title: Headache Treatment in Blue Springs
 slug: headache-treatment
 categorySlug: chiropractic
+image: /images/services/headache-treatment.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-07
 metaTitle: Headache Treatment Blue Springs | Chiropractic | Core Medical Center

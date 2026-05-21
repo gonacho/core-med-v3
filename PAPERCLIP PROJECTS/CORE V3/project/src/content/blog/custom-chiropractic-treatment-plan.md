@@ -1,6 +1,7 @@
 ---
 title: "The Importance of a Custom Chiropractic Treatment Plan"
 slug: "custom-chiropractic-treatment-plan"
+image: "/images/blog/chiro-plan.jpg"
 metaTitle: "Custom Chiropractic Treatment Plan"
 publishDate: 2026-05-19
 lastEdited: 2026-04-15

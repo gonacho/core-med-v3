@@ -2,6 +2,7 @@
 title: PRP Injection in Kansas City
 slug: prp-injection-kansas-city
 categorySlug: regenerative-orthopedics
+image: /images/services/prp-injection.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-17
 metaTitle: PRP Injection Kansas City | Core Medical Center

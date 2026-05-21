@@ -1,6 +1,7 @@
 ---
 title: "Pain Management Clinics: What to Expect at Your First Visit"
 slug: "pain-management-clinic-first-visit"
+image: "/images/blog/pain-clinic.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-04-16
 metaDescription: "Not sure what to expect at your first pain management appointment? Core Medical Center walks you through the evaluation process so you can come prepared."

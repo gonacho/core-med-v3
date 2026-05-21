@@ -2,6 +2,7 @@
 title: Injury Rehabilitation in Blue Springs
 slug: injury-rehabilitation
 categorySlug: physical-therapy
+image: /images/services/injury-rehab.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-15
 metaTitle: Injury Rehabilitation Blue Springs | Core Medical Center

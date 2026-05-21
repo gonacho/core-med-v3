@@ -2,6 +2,7 @@
 title: Pain Management in Kansas City
 slug: pain-management
 categorySlug: physical-medicine
+image: /images/services/pain-management-hero.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-14
 metaTitle: Pain Management in Kansas City | Core Medical Center

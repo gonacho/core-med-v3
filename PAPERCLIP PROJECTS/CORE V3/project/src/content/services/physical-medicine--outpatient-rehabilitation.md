@@ -2,6 +2,7 @@
 title: Outpatient Rehabilitation in Blue Springs
 slug: outpatient-rehabilitation
 categorySlug: physical-medicine
+image: /images/services/outpatient-rehab.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-14
 metaTitle: Outpatient Rehabilitation Blue Springs | Core Medical Center

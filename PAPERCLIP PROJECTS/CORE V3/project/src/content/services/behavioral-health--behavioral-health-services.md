@@ -2,6 +2,7 @@
 title: Behavioral Health Services in Blue Springs
 slug: behavioral-health-services
 categorySlug: behavioral-health
+image: /images/services/behavioral-health-hero.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-05
 metaTitle: Behavioral Health Services Kansas City | Core Medical Center

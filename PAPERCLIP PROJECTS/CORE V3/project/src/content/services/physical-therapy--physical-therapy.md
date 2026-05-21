@@ -2,6 +2,7 @@
 title: Physical Therapy in Blue Springs
 slug: physical-therapy
 categorySlug: physical-therapy
+image: /images/services/physical-therapy-hero.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-16
 metaTitle: Physical Therapy Blue Springs & Kansas City | Core Medical

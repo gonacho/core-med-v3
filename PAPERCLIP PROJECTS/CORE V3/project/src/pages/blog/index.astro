@@ -36,7 +36,18 @@ const breadcrumbs = [{ label: 'Blog' }];
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {sorted.map((post) => (
           <a href={`/blog/${post.data.slug}/`} class="card group block border border-neutral-200 hover:border-[#0A7E9A]/40 hover:shadow-brand transition-all bg-white section-reveal">
-            <div class="h-48 img-placeholder"></div>
+            <div class="h-48 overflow-hidden relative">
+              {post.data.image ? (
+                <img
+                  src={post.data.image}
+                  alt={post.data.title}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="img-placeholder w-full h-full"></div>
+              )}
+            </div>
             <div class="p-6">
               <h3 class="font-display font-800 text-[#0A0F1E] text-lg leading-tight mb-2 group-hover:text-[#0A7E9A] transition-colors">
                 {post.data.title}

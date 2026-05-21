@@ -1,6 +1,7 @@
 ---
 title: "Physical Therapy vs. Rehabilitation: What's the Difference?"
 slug: "physical-therapy-vs-rehabilitation"
+image: "/images/blog/pt-vs-rehab.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-04-16
 metaDescription: "Physical therapy and rehabilitation are related but not the same. Core Medical Center explains the difference and how both work together in your recovery."

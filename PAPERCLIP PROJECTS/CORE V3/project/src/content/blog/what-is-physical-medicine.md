@@ -1,6 +1,7 @@
 ---
 title: "What Is Physical Medicine and Rehabilitation?"
 slug: "what-is-physical-medicine"
+image: "/images/blog/physical-medicine.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-04-16
 metaDescription: "Physical medicine and rehabilitation (PM&R) is the specialty focused on restoring function after injury, illness, or surgery. Learn what a physiatrist does and when to see one."

@@ -2,6 +2,7 @@
 title: Concussion Treatment in Kansas City
 slug: concussion-treatment-kansas-city
 categorySlug: behavioral-health
+image: /images/services/concussion-treatment.jpg
 publishDate: 2026-05-19
 lastEdited: 2026-05-06
 metaTitle: Concussion Treatment Kansas City | Core Medical Center

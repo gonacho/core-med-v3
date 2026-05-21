@@ -1,6 +1,7 @@
 ---
 title: "Treatment of Motor Vehicle Accident Injuries at Core Medical Center"
 slug: "motor-vehicle-accident-injuries"
+image: "/images/blog/mva-injuries.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-04-15
 metaDescription: "Injured in a car accident in Kansas City, Blue Springs, or Overland Park? Core Medical Center specializes in diagnosing and treating auto accident injuries with a multidisciplinary team."

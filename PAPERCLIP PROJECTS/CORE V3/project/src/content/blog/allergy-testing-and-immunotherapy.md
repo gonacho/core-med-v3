@@ -1,6 +1,7 @@
 ---
 title: "Allergy Testing and Immunotherapy: What to Expect"
 slug: "allergy-testing-and-immunotherapy"
+image: "/images/blog/allergy-immunotherapy.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-04-15
 metaDescription: "Wondering what allergy testing and immunotherapy involve? Core Medical Center in Blue Springs and Overland Park explains the process and what to expect."

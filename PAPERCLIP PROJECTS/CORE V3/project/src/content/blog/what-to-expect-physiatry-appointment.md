@@ -1,6 +1,7 @@
 ---
 title: "What to Expect at a Physiatry Appointment"
 slug: "what-to-expect-physiatry-appointment"
+image: "/images/blog/physiatry-appointment.jpg"
 publishDate: 2026-05-19
 lastEdited: 2026-04-17
 metaDescription: "Scheduled your first physiatry appointment at Core Medical Center? Here is exactly what will happen during your visit and how to prepare."
