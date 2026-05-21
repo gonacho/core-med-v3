@@ -28,6 +28,9 @@ faqs:
     a: As soon as possible. Early documentation strengthens your OWCP claim. The CA-1 form for traumatic injuries should be filed within 30 days, but medical treatment should begin immediately. Call (913) 386-5581 for urgent scheduling.
   - q: Can Core Medical Center help with an OWCP claim that was denied?
     a: We can provide additional medical documentation, narrative reports, and independent medical opinions that support reconsideration or appeal of a denied OWCP claim. Call our office to discuss your specific situation.
+atAGlance:
+  treats: "All federal workplace injuries under OWCP/FECA"
+  microCta: "Call (913) 386-5581"
 ---
 
 ## Kansas-Side Federal Employees Now Have a Local OWCP Provider

@@ -31,6 +31,11 @@ faqs:
     a: "Yes. Auto accident injuries are accepted at both locations. Workers' compensation cases — including Missouri, Kansas, and federal OWCP cases — are accepted and documented to meet case management requirements. Our clinical team is experienced with the documentation standards, functional terminology, and timeline expectations these cases involve."
   - q: What is the difference between injury rehabilitation and physical therapy?
     a: Physical therapy is the discipline; injury rehabilitation is a specific application of it. Core Medical Center provides physical therapy as a service and injury rehabilitation as a focused treatment pathway within that service — structured specifically for patients recovering from a discrete injury event, using a return-to-function framework rather than a general maintenance or wellness model.
+atAGlance:
+  treats: "Sports injuries, auto accident injuries, work injuries, post-surgical rehab, acute musculoskeletal injury"
+  approach: "Manual therapy + therapeutic exercise + cross-specialty coordination"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941"
 ---
 
 ## Injury Rehabilitation That Addresses the Whole Problem

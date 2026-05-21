@@ -26,6 +26,9 @@ faqs:
     a: "An FCE is a standardized physical evaluation that measures a patient's safe maximum functional capacities, including lift capacity (floor-to-waist, waist-to-overhead, carry), positional tolerances (sitting, standing, walking, bending, stooping), hand and grip strength, and overall physical work capacity. Results are compared to the physical demands of the patient's job and reported using standardized work demand categories (sedentary, light, medium, heavy, very heavy). The FCE report supports return-to-work decisions, MMI determinations, and disability ratings."
   - q: Who provides work conditioning and FCE at Core Medical Center?
     a: "Carleigh Emanuel, OTD, OTR/L, leads work conditioning and FCE services at Core Medical Center. As a doctoral-level occupational therapist with expertise in functional capacity and work rehabilitation, she provides both the clinical programming and the documentation required for workers' compensation and OWCP cases. Matt Elniff, PT, MPT, FAAOMPT, provides physical therapy support within the program as clinically indicated."
+atAGlance:
+  locations: "Blue Springs, MO"
+  microCta: "Call (816) 229-1941"
 ---
 
 ## There Is a Difference Between Functional and Work-Ready

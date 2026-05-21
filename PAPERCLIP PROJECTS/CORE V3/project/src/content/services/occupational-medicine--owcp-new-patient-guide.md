@@ -23,6 +23,10 @@ faqs:
     a: Yes. You can begin treatment before your claim is accepted. Your CA-1 or CA-2 filing date and your early treatment documentation are important to establishing the timeline and causation of your injury. OWCP reimburses authorized treatment once the claim is accepted. Come in as soon as possible after your injury.
   - q: Does Core Medical Center handle all the OWCP paperwork, or do I have to manage it myself?
     a: We handle the medical documentation side of your claim, including CA-17 duty status reports, narrative medical reports, referral requests, and causation statements. We do not file your initial CA-1 or CA-2 for you, but we will help you understand what those forms require and review what you have prepared. For complex claim disputes, appeals, or legal representation, we can refer you to OWCP-experienced advocates in the Kansas City area.
+atAGlance:
+  treats: "Federal workplace injuries covered under OWCP/FECA"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941 to schedule"
 ---
 
 ## Federal Workers' Compensation Is Different. Here Is How It Works.

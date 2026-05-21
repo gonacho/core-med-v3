@@ -25,6 +25,11 @@ faqs:
     a: Acute disc-related sciatica may show meaningful improvement within 6-12 chiropractic sessions. Spinal decompression protocols are typically designed as courses of 15-24 sessions over several weeks, depending on the severity of the disc pathology and clinical response. Your chiropractor will assess your progress regularly and modify the plan based on how you respond.
   - q: What sciatica symptoms require immediate medical evaluation?
     a: Seek prompt medical evaluation for sciatica accompanied by progressive leg weakness, inability to control the bladder or bowel, loss of sensation in the groin or inner thighs (saddle anesthesia), or rapid worsening despite rest. These may indicate cauda equina syndrome — a medical emergency requiring urgent evaluation. Core Medical Center will refer immediately when these signs are present.
+atAGlance:
+  providers: "Dr. Aston Goldsworthy, DC, MSN, FNP-BC | Dr. Patrick Goldsworthy, DC | Dr. Paul Doskey, MD"
+  approach: "Non-surgical, addressing the nerve compression source"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941"
 ---
 
 ## Sciatica Is Not a Diagnosis. It Is a Symptom With a Source.

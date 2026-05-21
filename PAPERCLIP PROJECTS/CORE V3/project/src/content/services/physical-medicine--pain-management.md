@@ -32,6 +32,11 @@ faqs:
     a: "Most health insurance plans, Medicare, workers' compensation, and OWCP cover pain management treatment. Auto accident patients may use medical liens. Call (816) 229-1941 to verify your specific coverage."
   - q: How long does a pain management program last?
     a: Treatment duration varies by condition. Some patients improve within 4 to 6 weeks of coordinated care. Complex chronic pain conditions may require a longer program with periodic reassessment. Dr. Doskey sets functional milestones and adjusts your plan as you progress.
+atAGlance:
+  treats: "Chronic pain, back pain, neck pain, neuropathy, joint pain, headaches"
+  approach: "Multi-specialty coordinated care (not medication-only)"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941 to start"
 ---
 
 ## Pain Management That Actually Addresses the Problem

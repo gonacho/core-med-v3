@@ -26,6 +26,11 @@ faqs:
     a: Clinical research suggests chiropractic care may reduce migraine frequency in some patients, particularly those with a cervical component to their migraine pattern. Chiropractic is not a replacement for medical migraine management in patients with established migraine disorder. Our approach is to evaluate what can be addressed structurally and coordinate with Dr. Doskey for the medical dimensions of migraine management when needed.
   - q: My headaches started after a car accident. Can Core Medical Center help?
     a: Yes. Post-accident headaches — whether from whiplash, concussion, or both — are a common presentation at our clinic. The chiropractic team evaluates the cervical structural contribution while Dr. Doskey assesses for neurological components including post-concussion syndrome when indicated. Personal injury documentation is supported through the coordinated clinical records generated in our multi-specialty environment.
+atAGlance:
+  providers: "Dr. Aston Goldsworthy, DC, MSN, FNP-BC | Dr. Patrick Goldsworthy, DC | Dr. Devyn Chapman, DC"
+  approach: "Chiropractic spinal manipulation + soft tissue therapy + trigger point release + coordination with physical medicine"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941"
 ---
 
 ## Most Headaches Have a Location. Cervicogenic Headaches Have a Source.

@@ -54,6 +54,15 @@ const services = defineCollection({
     faqs: faqSchema,
     testimonials: testimonialSchema,
     hasVideo: z.boolean().default(false),
+    // AIDA — At a Glance structured data (optional, from content-deliverables)
+    atAGlance: z.object({
+      providers: z.string().optional(),
+      treats: z.string().optional(),
+      session: z.string().optional(),
+      approach: z.string().optional(),
+      locations: z.string().optional(),
+      microCta: z.string().optional(),
+    }).optional(),
   }),
 });
 

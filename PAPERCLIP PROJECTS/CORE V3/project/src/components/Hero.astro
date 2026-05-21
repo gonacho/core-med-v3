@@ -20,7 +20,7 @@ const {
   secondaryCta,
   eyebrow,
   showStats = true,
-  posterImage = '/images/hero-poster.jpg',
+  posterImage = '/images/homepage-hero.jpg',
 } = Astro.props;
 
 // Split heading into words for GSAP word-by-word reveal
@@ -40,8 +40,8 @@ const words = heading.split(' ');
       style="opacity: 0.65;"
       aria-hidden="true"
     >
-      <source src="https://clinicboom.co/wp-content/uploads/2025_CoreMedicalCenter_Video_Header_v7.mp4" type="video/mp4" />
       <source src="/video/hero-background.mp4" type="video/mp4" />
+      <source src="https://clinicboom.co/wp-content/uploads/2025_CoreMedicalCenter_Video_Header_v7.mp4" type="video/mp4" />
     </video>
     <!-- Gradient overlay — stacks above video -->
     <div
@@ -49,12 +49,12 @@ const words = heading.split(' ');
       style="background: linear-gradient(to top, #0A0F1E 30%, rgba(10,15,30,0.55) 65%, rgba(10,15,30,0.2) 100%);"
       aria-hidden="true"
     ></div>
-    <!-- Fallback for reduced motion / no video -->
+    <!-- Fallback for reduced motion / no video / slow connections -->
     <img
       src={posterImage}
       alt=""
       class="hero-poster-fallback absolute inset-0 w-full h-full object-cover"
-      style="display: none;"
+      style="opacity: 1; z-index: -1;"
       aria-hidden="true"
       fetchpriority="high"
       loading="eager"

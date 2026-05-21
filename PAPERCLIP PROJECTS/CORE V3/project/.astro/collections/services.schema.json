@@ -143,6 +143,30 @@
           "type": "boolean",
           "default": false
         },
+        "atAGlance": {
+          "type": "object",
+          "properties": {
+            "providers": {
+              "type": "string"
+            },
+            "treats": {
+              "type": "string"
+            },
+            "session": {
+              "type": "string"
+            },
+            "approach": {
+              "type": "string"
+            },
+            "locations": {
+              "type": "string"
+            },
+            "microCta": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
         "$schema": {
           "type": "string"
         }

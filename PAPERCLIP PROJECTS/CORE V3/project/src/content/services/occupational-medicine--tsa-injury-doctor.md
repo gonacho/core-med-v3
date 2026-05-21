@@ -26,6 +26,10 @@ faqs:
     a: "Your supervisor's failure to file does not prevent you from filing your own OWCP claim. You have the right to file a CA-1 directly. Contact your employing office or HR to obtain the form. Core Medical Center can help you understand what documentation to gather and how to support your claim with medical evidence from your treatment."
   - q: My shoulder injury developed slowly over time. Can I still file an OWCP claim?
     a: Yes. Conditions that develop over time due to cumulative job demands are filed as occupational diseases on a CA-2. Shoulder impingement, rotator cuff degeneration, and other repetitive stress injuries qualify when you can document the connection between your duties and your diagnosis. Core Medical Center writes the medical rationale that CA-2 claims require.
+atAGlance:
+  treats: "TSA workplace injuries covered under OWCP/FECA"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941 to schedule"
 ---
 
 ## TSA Officers Carry a Physical and Psychological Load Most People Do Not See

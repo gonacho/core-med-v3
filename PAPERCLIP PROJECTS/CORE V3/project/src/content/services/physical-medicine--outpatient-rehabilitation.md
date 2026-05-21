@@ -30,6 +30,10 @@ faqs:
     a: Hospital-based outpatient rehabilitation is often highly structured, protocol-driven, and managed primarily by the therapy team with limited physician involvement unless a specific issue arises. Core Medical Center provides a clinic-based model with active physiatric oversight, the full range of rehabilitation disciplines under one roof, and the ability to adjust pain management and medical co-management in real time — without requiring a hospital setting.
   - q: "Can outpatient rehabilitation at Core Medical Center support my workers' compensation case?"
     a: "Yes. Workers' compensation rehabilitation cases are a significant part of Core Medical Center's clinical practice. The program includes the documentation, functional measurement, and progress reporting that case managers, claims examiners, and employers require. Dr. Doskey has extensive experience as a workers' compensation treating physician and understands the clinical and administrative demands these cases involve."
+atAGlance:
+  approach: "Physician-coordinated, interdisciplinary, function-focused"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941"
 ---
 
 ## Rehabilitation That Is Directed by a Physician, Not Handed Off to One

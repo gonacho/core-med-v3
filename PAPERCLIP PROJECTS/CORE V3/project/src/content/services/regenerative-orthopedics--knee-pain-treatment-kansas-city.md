@@ -26,6 +26,8 @@ faqs:
     a: In most cases, yes, with modifications. Staying active is generally beneficial for knee osteoarthritis and soft tissue injuries, as long as you avoid movements that significantly aggravate your symptoms. Our physical therapists will guide you on which activities to continue, modify, or temporarily avoid.
   - q: Do you treat both knees if both are painful?
     a: Yes. Bilateral knee pain is common, especially with osteoarthritis. We will evaluate both knees and build a plan that addresses each side. Injections to both knees may be performed on the same visit depending on the treatment selected.
+atAGlance:
+  locations: "[\"Blue Springs, MO\", \"Overland Park, KS\"]"
 ---
 
 ## Knee Pain Is Common. Suffering Through It Is Not Inevitable.

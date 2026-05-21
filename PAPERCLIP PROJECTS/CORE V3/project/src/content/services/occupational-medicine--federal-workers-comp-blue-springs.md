@@ -29,6 +29,9 @@ faqs:
     a: Bring your federal employee ID, any OWCP claim number (if assigned), CA-1 or CA-2 form (if filed), and details about how the injury occurred including date, time, location, and witnesses. If you have prior medical records related to the injury, bring those as well.
   - q: Does Core Medical Center handle OWCP case expansion?
     a: Yes. If your original work injury caused new or secondary conditions, we document the medical connection and file for case expansion with OWCP. Consequential injuries are compensable under FECA, and many federal employees do not realize they can add conditions to an existing claim.
+atAGlance:
+  treats: "Federal workplace injuries (USPS, TSA, VA, DOD, and all government agencies)"
+  microCta: "Call (816) 229-1941"
 ---
 
 ## Blue Springs Federal Employees Have a Local OWCP Option

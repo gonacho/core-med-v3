@@ -30,6 +30,10 @@ faqs:
     a: Yes. We treat USPS mail carriers, clerks, and other postal employees for injuries including repetitive stress, back pain, slip-and-fall injuries, and motor vehicle accidents on route. We understand the specific demands of postal work and document accordingly.
   - q: What is OWCP case expansion?
     a: Case expansion allows you to add new medical conditions to an existing OWCP claim when those conditions developed as a consequence of your original work injury. Core Medical Center documents consequential injuries and files expansion requests with OWCP on your behalf.
+atAGlance:
+  treats: "Federal workplace injuries covered under OWCP/FECA"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941 to schedule"
 ---
 
 ## Federal Employees Deserve a Doctor Who Understands OWCP

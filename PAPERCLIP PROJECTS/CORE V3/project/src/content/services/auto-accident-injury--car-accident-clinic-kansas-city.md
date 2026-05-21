@@ -28,6 +28,8 @@ faqs:
     a: Yes. We see patients injured in accidents in both Missouri and Kansas. Our Blue Springs location primarily serves Missouri patients, and our Overland Park location serves Johnson County and Kansas patients, but you are welcome to visit either location based on convenience.
   - q: What should I bring to my first appointment?
     a: "Bring your photo ID, auto insurance information, the other driver's insurance information if available, your health insurance card if you have one, a police or accident report number if one was filed, and your personal injury attorney's contact information if applicable."
+atAGlance:
+  locations: "[\"Blue Springs, MO\", \"Overland Park, KS\"]"
 ---
 
 ## Injured in a Car Accident? You Need a Doctor Today

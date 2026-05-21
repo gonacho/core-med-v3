@@ -26,6 +26,10 @@ faqs:
     a: A CA-1 is for traumatic injuries, meaning something that happened at a specific moment on a specific date, such as a fall, a dog bite, or a vehicle accident. A CA-2 is for occupational diseases, meaning conditions that developed over time due to your job duties, such as carpal tunnel syndrome, tendonitis, or chronic back pain from years of carrying mail. Filing the wrong form can delay your claim. Core Medical Center helps determine which form applies to your injury.
   - q: Can I add a new condition to my existing USPS OWCP claim?
     a: Yes. If a new medical condition developed as a direct consequence of your original work injury, you can file for case expansion with OWCP. For example, a carrier who injured a knee may later develop hip or back problems from altered gait. Those consequential conditions are compensable. Core Medical Center documents and files OWCP case expansion requests as part of your ongoing care.
+atAGlance:
+  treats: "USPS workplace injuries covered under OWCP/FECA"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941 to schedule"
 ---
 
 ## Postal Workers Deserve a Doctor Who Understands Their Job

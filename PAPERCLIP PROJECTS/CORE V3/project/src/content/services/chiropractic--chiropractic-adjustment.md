@@ -28,6 +28,13 @@ faqs:
     a: "Most health insurance plans cover chiropractic care. We also accept workers' compensation (MO and KS), OWCP federal workers' comp, auto accident liens, and personal injury cases. Call (816) 229-1941 to verify your coverage."
   - q: What is the cracking sound during an adjustment?
     a: The sound is called cavitation. It occurs when gas bubbles in the joint fluid are released during manipulation. It is not bones cracking. The sound is harmless and not necessary for the adjustment to be effective.
+atAGlance:
+  providers: "Dr. Aston Goldsworthy (DC, MSN, FNP-BC), Dr. Patrick Goldsworthy (DC), Dr. Devyn Chapman (DC)"
+  treats: "Back pain, neck pain, headaches, sciatica, auto accident injuries, work injuries"
+  session: "15-30 minutes per visit"
+  approach: "Spinal manipulation + soft tissue therapy + corrective exercise"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941"
 ---
 
 ## Chiropractic Care That Fits Into a Bigger Plan

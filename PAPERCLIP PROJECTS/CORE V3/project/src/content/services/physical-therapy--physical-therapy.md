@@ -31,6 +31,11 @@ faqs:
     a: "Yes. We treat work injuries under Missouri workers' compensation, Kansas workers' compensation, and OWCP federal workers' compensation. We also offer work conditioning and work hardening programs for return-to-duty preparation."
   - q: What is the difference between physical therapy and occupational therapy?
     a: Physical therapy focuses on restoring movement, strength, and function for your whole body. Occupational therapy focuses on fine motor skills, hand therapy, and the ability to perform specific daily or job-related tasks. Core Medical Center offers both under one roof.
+atAGlance:
+  treats: "Back pain, neck pain, post-surgical rehab, work injuries, auto accidents, balance disorders"
+  approach: "Manual therapy + exercise prescription + coordination with MD and DC"
+  locations: "Blue Springs, MO and Overland Park, KS"
+  microCta: "Call (816) 229-1941"
 ---
 
 ## Physical Therapy Should Be More Than Exercises

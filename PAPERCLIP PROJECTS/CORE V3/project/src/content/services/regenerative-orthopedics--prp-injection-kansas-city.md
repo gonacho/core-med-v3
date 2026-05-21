@@ -29,6 +29,8 @@ faqs:
     a: Good candidates generally have mild to moderate joint degeneration or a tendon injury that has not responded well to conservative treatment. Patients with severe joint destruction, active infection, blood disorders, or certain other medical conditions may not be appropriate candidates. Dr. Doskey will review your history, examination, and imaging to make that determination.
   - q: Can PRP help me avoid knee replacement surgery?
     a: For some patients with mild to moderate knee osteoarthritis, PRP can reduce pain and improve function significantly enough to delay or avoid surgery. It is not a replacement for surgery in advanced cases. Dr. Doskey will be honest with you about whether PRP is a realistic option given the state of your joint.
+atAGlance:
+  locations: "[\"Blue Springs, MO\", \"Overland Park, KS\"]"
 ---
 
 ## What Is PRP and Why Do Patients Choose It?
