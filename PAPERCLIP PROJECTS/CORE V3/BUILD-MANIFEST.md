@@ -5,8 +5,9 @@
 **Framework:** Astro 5 + Cloudflare Pages
 **Preview URL:** https://preview.core-medical-center.pages.dev
 **Production URL:** https://core-medical-center.pages.dev
-**Cloudflare Deploy Status:** ✅ LIVE — Deployed 2026-05-20 via COR-100
-**Latest Production Deploy:** https://e76e16fa.core-medical-center.pages.dev
+**Cloudflare Deploy Status:** ✅ LIVE — Deployed 2026-05-20 via COR-102 (Gate 3 QA + image fixes)
+**Latest Production Deploy:** https://3ac9865b.core-medical-center.pages.dev
+**Previous Production Deploy:** https://e76e16fa.core-medical-center.pages.dev
 **Latest Preview Deploy:** https://eb5e05b2.core-medical-center.pages.dev
 **Project:** COR-40
 
