@@ -1,96 +1,93 @@
-# DESIGN-SPEC — Concept 3: Full-Bleed Immersive
+# DESIGN-SPEC — Editorial Luxury Design System
+*(Approved and implemented — COR-110. Supersedes Concept 3: Full-Bleed Immersive.)*
 
 ## Aesthetic Direction
 
-Maximum visual presence — the hero is the entire viewport, with the existing Core Medical Center brand video playing edge-to-edge beneath a dark opacity overlay, giving way to the headline layer above. The video plays silently on autoplay/loop, creating ambient motion that no static photograph can match. A deep gradient sits between the video and the text to ensure legibility at all lighting conditions in the footage. The headline is centered, oversized, and placed at optical-center vertical. A horizontal stats bar locks to the bottom of the viewport, creating a natural anchor and reducing scroll anxiety. This is a kinetic, cinematic concept: every scroll interaction reveals something new — sticky section headers that pin and swap, counter animations that feel like scoreboard reveals. It makes an immediate visual statement that works especially well for patients searching on mobile who encounter it mid-scroll on Google. The video tells the "this is real care, with real people" story before a single word is read.
-
-**Hero video asset:** `https://clinicboom.co/wp-content/uploads/2025_CoreMedicalCenter_Video_Header_v7.mp4`
-**Self-host path (Phase 2):** `/public/video/hero-background.mp4` — download and self-host; do not load from external CDN in production.
+Editorial authority meets clinical warmth. The system draws from luxury print publishing — DM Serif Display headlines at large scale, generous white space, a restrained two-accent color system (navy + brick red), and an alternating section rhythm that creates breathing room without visual monotony. The hero uses a full-viewport dark navy field with an editorial headline at optical-center, a stats bar anchored at the bottom, and a photography overlay at reduced opacity for depth without distraction. Every interaction is purposeful: GSAP entrance reveals are quick and confident, not theatrical. The result reads as authoritative to both patients and referring physicians — premium without being cold.
 
 ## Typography
 
-- **Display font:** Barlow Condensed (Google Fonts) — weight 700/800/900 — uppercase tracking for hero
-- **Body font:** Inter (Google Fonts) — weight 400/500
-- **Type scale (rem):** 0.75 / 0.875 / 1.0 / 1.125 / 1.5 / 2.0 / 3.0 / 4.0 / 6.0 / 8.0
-- **Hero H1 size class:** `text-8xl` (96px desktop, 48px mobile) — Barlow Condensed — weight 900 — ALL CAPS — `letter-spacing: 0.04em`
-- **Section H2 size class:** `text-5xl` (48px desktop, 28px mobile) — Barlow Condensed — weight 800
-- **H3:** 26px — Barlow 700
-- **Body:** 18px — Inter 400 — line-height 1.65
-- **Letter-spacing:** `0.04em` hero (positive tracking, expansive) / `0.01em` H2 / `0` body / `0.15em` uppercase eyebrow labels
-- **Line-height:** `1.0` hero / `1.65` body
-- **Eyebrow:** All caps, Inter 500, 12px, 0.15em spacing — appears above every H2 in teal
+- **Display font:** DM Serif Display (Google Fonts) — `ital@0;1` — weight 400 (the font has no variable weight; italic variant used for pull-quotes and accent headings)
+- **Body font:** DM Sans (Google Fonts) — opsz 9..40 — weights 300 / 400 / 500 / 600
+- **Type scale (rem):** 0.6875 / 0.75 / 0.875 / 1.0 / 1.125 / 1.5 / 2.0 / 3.0 / 4.0 / 5.0
+- **Hero H1 class:** `.hero-h1` — DM Serif Display — weight 400 — `font-size: clamp(48px, 6vw, 80px)` — `line-height: 1.1` — `letter-spacing: -0.01em` — no uppercase transform
+- **Section H2 class:** `.section-h2` — DM Serif Display — weight 400 — `font-size: clamp(30px, 4vw, 52px)` — `line-height: 1.15` — color `#004A98`
+- **H3:** DM Serif Display — weight 400 — `font-size: clamp(22px, 2.5vw, 32px)`
+- **Body:** DM Sans — weight 400 — 18px — `line-height: 1.65` — color `#414A4C`
+- **Eyebrow class:** `.eyebrow` — DM Sans — weight 500 — 11px — `letter-spacing: 0.2em` — ALL CAPS — color `#DB504A`
+- **Letter-spacing:** `-0.01em` hero / `0` H2 and body / `0.2em` eyebrow / `0.01em` buttons
+- **Font smoothing:** `-webkit-font-smoothing: antialiased`
 
 ## Color System
 
-- **Hero video opacity:** video element at `opacity: 0.65` — Bobbee confirmed video plays beneath an opacity overlay. Adjust between `0.55–0.75` based on footage brightness; target: text readable at WCAG AA without needing to darken the gradient further.
-- **Hero overlay gradient:** `linear-gradient(to top, #0A0F1E 30%, rgba(10, 15, 30, 0.55) 65%, rgba(10, 15, 30, 0.2) 100%)` — stacks on top of the video layer; bottom-heavy anchor ensures stats bar and headline legibility
-- **Dark background:** `#0A0F1E` — for scroll sections below hero
-- **Primary teal accent:** `#0A7E9A` — CTAs, stat highlights, icon accents
-- **Bright electric accent:** `#14D4EE` — stat numbers, hover states, underline reveals, progress indicators
-- **Card overlay background:** `rgba(10, 15, 30, 0.85)` + `backdrop-blur-md` — glass-morphism cards on photography sections
-- **Light section background:** `#F5F8FA` — alternating sections to give visual relief from dark
-- **Text on dark:** `#FFFFFF`
-- **Text on light:** `#0A0F1E`
-- **Muted text:** `#94A3B8`
-- **Stats bar background:** `#0A0F1E/95 backdrop-blur-lg` — the bottom anchored stats ribbon
-- **Brand-colored shadow:** `rgba(10, 126, 154, 0.2)` / `rgba(20, 212, 238, 0.15)` electric variant for hover glow
-- **Color-emphasis pattern:** accent-led — photography dominates visually; teal + electric are the guiding accent system
+- **Brand primary:** `#004A98` — navy blue — primary buttons, H2 color, left-border accents, schema sameAs link color
+- **Brand accent:** `#DB504A` — brick red — eyebrow labels, CTA buttons, star fills, category accent lines
+- **Brand soft:** `#C5D5E4` — powder blue — dividers, card borders, muted metadata text
+- **Brand dark:** `#1A2332` — dark navy — hero background, dark section backgrounds, nav scrolled state
+- **Brand body:** `#414A4C` — warm charcoal — all body text on light backgrounds
+- **Section light:** `#F5F5F5` — warm off-white — alternating light section background
+- **Section white:** `#FFFFFF` — card backgrounds, alternating pure-white sections
+- **Section dark:** `#1A2332` — dark section bg, white text on dark
+- **Color-emphasis pattern:** primary-heavy — navy dominates structural elements; brick red is the attention accent used sparingly (eyebrows, stars, CTA buttons)
+- **CSS custom properties:**
+  ```css
+  --brand-primary: #004A98;
+  --brand-accent: #DB504A;
+  --brand-soft: #C5D5E4;
+  --brand-dark: #1A2332;
+  --brand-body: #414A4C;
+  --color-primary-rgb: 0, 74, 152;
+  --color-accent-rgb: 219, 80, 74;
+  --header-height: 72px;
+  --stats-bar-height: 72px;
+  ```
 
 ## Motion Vocabulary (emilkowalski-inspired, GSAP-implemented)
 
-- **Hero video implementation:**
-  ```html
-  <div class="hero-video-wrap" style="position:absolute;inset:0;overflow:hidden;z-index:0">
-    <video autoplay muted loop playsinline preload="auto"
-           style="width:100%;height:100%;object-fit:cover;opacity:0.65">
-      <source src="/video/hero-background.mp4" type="video/mp4">
-    </video>
-    <!-- gradient overlay sits on top of video -->
-    <div class="hero-overlay" style="position:absolute;inset:0;
-      background:linear-gradient(to top,#0A0F1E 30%,rgba(10,15,30,.55) 65%,rgba(10,15,30,.2) 100%);
-      z-index:1"></div>
-  </div>
-  ```
-  Content (headline, CTAs, stats bar) sits at `z-index: 2` above both layers.
-- **Hero entrance:** Video is already playing on load (no scale animation needed — avoid fighting the video motion). Overlay gradient fades in from `opacity: 0 → 1`, `duration: 0.6`, `ease: 'power2.out'`. H1 words enter from `y: 48, autoAlpha: 0` → target, `stagger: 0.07`, `ease: 'power4.out'`, `duration: 0.8`, `delay: 0.4`. CTA buttons: `y: 24, autoAlpha: 0` → target, `stagger: 0.1`, `delay: 0.9`. Stats bar slides up: `y: 40, autoAlpha: 0` → target, `duration: 0.6`, `delay: 1.1`.
-- **Hero scroll:** Video stays fixed — no parallax on the video itself (parallax + video = jank). Instead: headline text gets a gentle `y: '15%'` parallax scrub on scroll via `gsap.to('.hero-content', { y: '15%', ease: 'none', scrollTrigger: { start: 'top top', end: 'bottom top', scrub: true } })`.
-- **Reduced motion fallback:** `@media (prefers-reduced-motion: reduce)` — pause video, disable all GSAP entrance tweens, show content at full opacity immediately.
-- **Scroll reveals:** Glass-morphism cards enter from `y: 40, autoAlpha: 0` → target, `duration: 0.6`, `ease: 'power3.out'`, `scrollTrigger: { start: 'top 85%', stagger: 0.08 }`. Section headings enter with `y: 24, autoAlpha: 0`, slightly faster.
-- **Pinned section headers:** Category section headings use `ScrollTrigger` pin — H2 sticks to viewport top while service cards scroll beneath it (`pin: true`, `pinSpacing: false`, `end: 'bottom top+=64'`).
+- **Hero entrance:** H1 words enter from `y: 48, autoAlpha: 0` → target, `stagger: 0.07`, `ease: 'power4.out'`, `duration: 0.8`, `delay: 0.3`. Subtitle/eyebrow: `y: 24, autoAlpha: 0` → target, `delay: 0.7`. CTA buttons: `y: 20, autoAlpha: 0` → target, `stagger: 0.1`, `delay: 0.9`. Stats bar: `y: 32, autoAlpha: 0` → target, `duration: 0.6`, `delay: 1.1`.
+- **Scroll reveals:** `.section-reveal` / `.reveal-item` elements — `y: 30, autoAlpha: 0` → target, `duration: 0.65`, `ease: 'power3.out'`, `scrollTrigger: { start: 'top 88%' }`. Card grids stagger `0.08`. Section headings `0.04`.
+- **Page transitions:** Blue iris — `clip-path: circle(0% at 50% 50%) → circle(150%)` on navigate, `duration: 0.5`, `ease: 'power4.inOut'`. Handled by `.page-transition-iris` div with `background: #004A98`.
+- **Nav scroll behavior:** Header starts transparent. After 80px scroll, transitions to `rgba(26, 35, 50, 0.95)` + `backdrop-filter: blur(16px)` via ScrollTrigger or scroll listener. Class `.scrolled` applied to `#site-header`.
 - **Hover micro-interactions:**
-  - Primary buttons: Glow pulse on hover — `gsap.to('.btn-glow', { boxShadow: '0 0 30px rgba(14, 212, 238, 0.5)', duration: 0.3, ease: 'power2.out' })`. Also magnetic: `gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3' })` and `gsap.quickTo(el, 'y', ...)` respond to cursor proximity.
-  - Cards: Scale `1.0 → 1.025` + electric border glow `box-shadow: 0 0 0 2px #14D4EE` on hover.
-  - Stat numbers: On hover, bounce to `scale: 1.1 → 1.0`, `ease: 'back.out(2)'`, `duration: 0.35`.
-- **Section transitions:** Full-bleed gradient fade between photography sections and dark content sections. SVG wave divider (gentle, not diagonal) between light alternating sections.
-- **Modal / Drawer:** Mobile menu — cinematic reveal: overlay expands from top-right corner `clip-path: circle(0% at 95% 5%) → circle(150% at 95% 5%)`, `duration: 0.55`, `ease: 'power4.inOut'`. Nav links stagger in from `y: 30, autoAlpha: 0` → target, `stagger: 0.06`, `delay: 0.4`.
-- **Toast / Notification:** Form success — enters from bottom `y: 100, autoAlpha: 0` → `y: 0, autoAlpha: 1`, `ease: 'back.out(1.7)'`. Stack of cards positioning (like Sonner).
-- **Page transitions:** Cinematic iris — teal circle expands from click point to fill screen `clip-path: circle(0% at X Y) → circle(150%)` on `before-swap`, contracts `circle(150%) → circle(0%)` on `after-swap`. `duration: 0.5`, `ease: 'power4.inOut'`.
-- **Stats counter:** Count up with prefix/suffix (`20+`, `5,000+`) — `gsap.to(counter, { textContent: targetNum, snap: { textContent: 1 }, duration: 2.0, ease: 'power2.out' })`.
+  - Primary buttons (`.btn-primary`): `background: #003a7a` + `box-shadow: 0 4px 20px rgba(0,74,152,0.3)`, `transition: 0.25s ease`.
+  - CTA buttons (`.btn-cta`): `background: #c2403a` + `box-shadow: 0 4px 20px rgba(219,80,74,0.3)`.
+  - Service cards: scale `1.0 → 1.02` + `box-shadow` depth increase, `ease: 'power2.out'`, `duration: 0.3`.
+  - Image-backed cards: subtle `y: -4` lift, `duration: 0.25`.
+- **Mobile menu:** Drawer slides in from right — `x: '100%' → 0`, `ease: 'power3.inOut'`, `duration: 0.45`. Overlay fades `autoAlpha: 0 → 1`. Nav links stagger from `x: 20, autoAlpha: 0` → target, `stagger: 0.06`, `delay: 0.3`.
+- **Form success toast:** Enters from bottom `y: 80, autoAlpha: 0` → `y: 0, autoAlpha: 1`, `ease: 'back.out(1.7)'`.
+- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` — all GSAP tweens skipped, elements shown at `opacity: 1, transform: none` immediately.
 
 ## Section Spacing Rules
 
 - **Base grid:** 8px
-- **Hero:** 100svh height — no padding, image fills edge to edge
-- **Section padding:** `py-32` (128px) desktop / `py-20` (80px) tablet / `py-14` (56px) mobile — generous, cinematic
-- **Container max-width:** `max-w-[1280px]` for grids / `max-w-[700px]` for body copy / `max-w-[900px]` for hero H1
-- **Card gap:** `gap-6` (24px) — glass-morphism cards should breathe
-- **Stats bar:** Fixed height 72px, full-width, `z-index: 50`
-- **Photography section overlay:** minimum `py-40` (160px) padding inside gradient-overlaid sections
+- **Hero:** `100svh` or `min-h-[100svh]` — no top padding (nav is fixed and transparent)
+- **Section padding:** `py-24` (96px) desktop standard / `py-20` (80px) for tighter sections / `py-32` (128px) for feature sections
+- **Container max-width:** `.container-lg` → `max-w-[1280px] mx-auto px-6 lg:px-8` for grids / `.container-prose` → `max-w-[700px]` for body copy
+- **Card gap:** `gap-6` (24px) standard / `gap-8` (32px) for feature card grids
+- **Stats bar:** Fixed height `72px` (`--stats-bar-height`), anchored to hero bottom or below hero, `z-index: 50`
+- **Section alternation rhythm:** dark (hero) → light → white → dark → light → white → ... Sections never repeat the same background consecutively
 
 ## Component Pattern Library
 
-- **Glass-morphism cards:** `bg-white/10 backdrop-blur-xl border border-white/20` on photography backgrounds. `bg-[#111827]/90 backdrop-blur-md` on dark solid backgrounds. On hover: border brightens to `border-white/40`, subtle inner glow.
-- **Primary buttons (magnetic):** `bg-gradient-to-r from-[#0A7E9A] to-[#14D4EE]` — sharp corners, electric glow on hover. GSAP `quickTo` magnetic tracking responds to cursor within 80px radius.
-- **Secondary buttons (outline):** `border-2 border-white/50` → hover: `border-white` + `bg-white/5`. No magnetic effect on secondary.
-- **Stats bar component:** 4 stats inline — `|` separator — number in `text-3xl font-900 text-[#14D4EE]`, label in `text-sm text-white/60 uppercase`.
-- **Nav:** Fixed, starts transparent over hero image, transitions to `bg-[#0A0F1E]/95 backdrop-blur-xl` after 80px scroll via ScrollTrigger. Logo brightens when background appears.
-- **Footer:** Full-bleed dark, teal gradient bar at very top. Two-column locations block. Social links with hover glow.
-- **FAQ accordion:** Height animation with GSAP. On open: question text turns teal, plus rotates to minus, content fades in with `delay: 0.2` after height opens.
-- **Service cards:** Photography background with gradient overlay — service name, icon, 1-line desc, "Learn More →". Glass-morphism card style over imagery.
-- **Provider grid:** Headshots at 3:4 portrait ratio. On hover: electric border glow, name/credentials overlay slides up from bottom via GSAP `y: 100% → 0`.
+- **Standard cards (`.card`):** `background: #FFFFFF; border: 1px solid #C5D5E4; box-shadow: 0 2px 20px rgba(0,74,152,0.08); border-radius: 16px`
+- **Glass cards (`.glass-card`):** Used on dark section backgrounds — `background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(8px); border-radius: 16px`
+- **Accent-border cards:** `border-left: 4px solid #004A98` on white background — used for testimonials and feature highlights
+- **Primary buttons (`.btn-primary`):** `background: #004A98; color: #fff; border-radius: 9999px; padding: 14px 32px; font: 600 15px DM Sans`
+- **CTA buttons (`.btn-cta`):** `background: #DB504A; color: #fff; border-radius: 9999px; padding: 14px 32px; font: 600 15px DM Sans`
+- **Secondary buttons (`.btn-secondary`):** Outline, `border: 1.5px solid rgba(255,255,255,0.6)` — for use on dark backgrounds
+- **Secondary on light (`.btn-secondary-blue`):** `border: 1.5px solid #004A98; color: #004A98` → hover fills navy
+- **Stats bar (`.stats-bar`):** `background: rgba(26,35,50,0.95); backdrop-filter: blur(12px); height: 72px` — stat number in `font-display text-white text-3xl`, label in `text-xs uppercase text-white/60`
+- **Service category cards:** Image-backed hero at `min-h-[280px]` with `linear-gradient(to top, #1A2332 25%, transparent 70%)` overlay — service name at bottom, icon top-right
+- **Provider cards:** Headshot at `aspect-[3/4]`, `object-fit: cover`, name + credentials overlay slides from `y: 20` on hover
+- **FAQ accordion:** Height animates open/close via GSAP. Question turns navy on open, chevron rotates 180°. Answer fades in `delay: 0.1` after height animates.
+- **Section dividers (`.SectionDivider`):** SVG wave variant (`variant="wave"`) — `fromDark` prop controls wave color for clean light↔dark transitions
+- **At-a-glance bar:** Horizontal row of 4–5 stats below hero — icon + label + value, separated by vertical `|` dividers, `background: #1A2332`
 
-## Anti-patterns for Concept 3
+## Anti-patterns for Editorial Luxury
 
-1. **No static hero** — this concept requires motion at load time (parallax scale + word reveal). A static hero without GSAP entrance animations kills the immersive premise.
-2. **No solid color buttons without gradient** — the electric teal-to-bright gradient is the signature button system; flat buttons or outline-only buttons feel static and break the energy.
-3. **No centered card grids without photography** — glass-morphism cards require a photography or gradient background to read correctly; placed on a flat dark background without imagery they look unfinished.
+1. **No uppercase hero H1** — DM Serif Display is designed for mixed-case editorial headlines; all-caps kills the serif character.
+2. **No gradient buttons** — solid navy (`#004A98`) and solid brick red (`#DB504A`) are the button system; gradient buttons belong to Concept 3 (Full-Bleed Immersive) and must not bleed in.
+3. **No teal or electric-cyan accents** — the `#0A7E9A` / `#14D4EE` palette is Concept 3. Only `#004A98` (navy) and `#DB504A` (brick red) are the two-accent palette.
+4. **No fabricated testimonials** — testimonials section only renders when real GBP reviews are injected via content frontmatter (COR-112 HF-1).
+5. **No `src/utils/schema.ts`** — schemas are individual `.astro` components in `src/components/schemas/`.
+6. **No motion/react or framer-motion** — GSAP only for all animations.
